@@ -17,7 +17,7 @@ jobs:
       matrix:
         include:
           - name: macOS arm64
-            os: macos-14
+            os: macos-15
             args: --target aarch64-apple-darwin --bundles app,dmg
           - name: Windows x64
             os: windows-latest
@@ -53,7 +53,7 @@ jobs:
         with:
           toolchain: 1.93.1
           components: clippy, rustfmt
-          targets: ${{ matrix.os == 'macos-14' && 'aarch64-apple-darwin' || '' }}
+          targets: ${{ startsWith(matrix.os, 'macos') && 'aarch64-apple-darwin' || '' }}
 
       - name: Cache Rust build artifacts
         uses: Swatinem/rust-cache@v2
