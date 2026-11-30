@@ -655,7 +655,9 @@ mod tests {
         let infos = handle.finish().unwrap();
 
         let err = error_vs_wall(&handle, &ended, &infos[0]);
-        assert!(err.abs() < 0.05, "track off the wall clock by {err:.3} s");
+        // The field bug was seconds off (half length). Shared CI VMs detect the switch a few
+        // scheduler ticks late (macos-15: -0.064 s), so 0.05 s was flaky; 0.15 s still catches it.
+        assert!(err.abs() < 0.15, "track off the wall clock by {err:.3} s");
         let evs: Vec<_> = events.try_iter().collect();
         assert!(
             evs.contains(&RecorderEvent::RateChanged {
