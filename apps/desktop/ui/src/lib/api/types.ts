@@ -277,6 +277,9 @@ export type PermissionState = "granted" | "denied" | "notDetermined";
 export interface Permissions { microphone: PermissionState; systemAudio: PermissionState; screenRecording: PermissionState }
 export type PermissionKind = "microphone" | "systemAudio" | "screenRecording";
 
+/** A recording whose meeting never reached the library (a failed save, a crash): the audio is still on disk. */
+export interface PendingRecording { id: string; title: string; startedAt: string; source: "recording" | "import" | "retranscribe"; audioMs: Ms; liveSegments: number }
+
 /** Everything the UI can ask of the engine. Implemented by Tauri `invoke` and by the browser mock. */
 export interface Api {
   // meetings
@@ -284,6 +287,12 @@ export interface Api {
   getMeeting(id: string): Promise<MeetingDetail>;
   renameMeeting(id: string, title: string): Promise<void>;
   deleteMeeting(id: string): Promise<void>;
+  /** Unfinished recordings, newest first. */
+  listRecoveries(): Promise<PendingRecording[]>;
+  /** Returns at once; the meeting appears in the library with its processing status. */
+  recoverRecording(id: string): Promise<void>;
+  /** Deletes the audio of a pending recording for good. */
+  discardRecording(id: string): Promise<void>;
   /** Re-runs recognition on the kept audio (`meeting_retranscribe`, engine branch). */
   retranscribeMeeting(id: string): Promise<void>;
   /** `mergedInto` is set when the name already belonged to another voice: the two were merged. */

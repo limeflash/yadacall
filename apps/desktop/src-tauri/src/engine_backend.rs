@@ -534,6 +534,19 @@ impl Backend for EngineBackend {
         Ok(())
     }
 
+    async fn list_recoveries(&self) -> Result<Vec<PendingRecovery>> {
+        self.engine.pending_recoveries()
+    }
+
+    async fn recover_recording(&self, id: &str) -> Result<()> {
+        self.engine.recover(mid(id)?).await?;
+        Ok(())
+    }
+
+    async fn discard_recording(&self, id: &str) -> Result<()> {
+        self.engine.discard_recovery(mid(id)?).await
+    }
+
     async fn rename_speaker(&self, id: &str, key: &str, name: &str) -> Result<RenameOutcome> {
         self.engine
             .rename_speaker(mid(id)?, key.to_owned(), name.to_owned())
@@ -635,9 +648,11 @@ impl Backend for EngineBackend {
     }
 
     async fn recorder_stop(&self) -> Result<String> {
-        let id = self.engine.stop_recording().await?;
+        // The engine takes the session out before it finalises, so even a failed stop leaves it idle:
+        // drop our side of the recording too (the audio stays on disk as a pending recovery).
+        let stopped = self.engine.stop_recording().await;
         self.lock().rec = None;
-        Ok(id.to_string())
+        Ok(stopped?.to_string())
     }
 
     async fn recorder_cancel(&self) -> Result<()> {

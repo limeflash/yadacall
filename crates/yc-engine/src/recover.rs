@@ -16,7 +16,8 @@ use crate::livelog::{LiveLine, read_live};
 use crate::meta::{LIVE_FILE, SessionMeta, Source};
 
 /// A recording folder the engine found at startup without a finished meeting.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone, PartialEq, serde::Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct PendingRecovery {
     pub id: MeetingId,
     pub title: String,

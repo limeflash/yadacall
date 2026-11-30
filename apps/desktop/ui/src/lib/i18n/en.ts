@@ -89,6 +89,11 @@ export const en: Record<string, string> = {
   "Всё готово к первой записи": "Everything is ready for the first recording", "Готово": "Done", "готов": "ready", "Готов · расшифровка на компьютере": "Ready · transcribing on this computer", "загрузка": "downloading",
   "вкл": "on", "выключен": "off", "выключены": "off", "звук системы · вкл": "system audio · on", "итоги": "summary",
   // integrations: calendar, connections, accounts, before the call
+  // unfinished recordings
+  "Незавершённые записи": "Unfinished recordings", "Запись не сохранилась в библиотеку — аудио цело": "The recording didn't make it into the library — the audio is intact",
+  "Восстановить": "Recover", "Удалить навсегда": "Delete permanently", "Запись удалена": "Recording deleted",
+  "Аудио удалится насовсем — вернуть нельзя": "The audio is deleted permanently — no undo",
+  "Восстанавливаю «{title}» — встреча появится в списке": "Recovering “{title}” — the meeting will appear in the list",
   "Календарь": "Calendar",
   "Ранее": "Earlier",
   "записаны": "recorded",

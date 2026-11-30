@@ -3,7 +3,7 @@
  * same demo library, a simulated recorder (levels, live phrases), processing progress and model downloads.
  */
 import type {
-  Api, AskEvent, BenchmarkResult, Bookmark, Folder, EngineEvent, ImportJob, InputDevice, MeetingDetail, MeetingListItem, ModelEntry, ModelsOverview,
+  Api, AskEvent, PendingRecording, BenchmarkResult, Bookmark, Folder, EngineEvent, ImportJob, InputDevice, MeetingDetail, MeetingListItem, ModelEntry, ModelsOverview,
   OllamaBase, OllamaStatus, Permissions, ProviderTest, SummaryMode, RecorderSnapshot, RecorderStartOptions, SearchHit, Settings, SettingsPatch, Summary, TaskItem, Turn, Meeting,
 } from "./types";
 import { mergeSummaries, noKeys } from "./summaries";
@@ -65,6 +65,11 @@ export function createMockApi(): Api {
   const freshInstall = typeof location !== "undefined" && /onboarding/.test(location.hash);
   const models: ModelEntry[] = mockCatalog(freshInstall);
   const imports: ImportJob[] = [];
+  // One recording that failed to save, so the browser preview shows the recovery card.
+  const pending: PendingRecording[] = (() => {
+    const d = new Date(); d.setHours(13, 1, 0, 0);
+    return [{ id: "0199d1a0-0000-7000-8000-5ec0be5ec0be", title: "NB//Design//Week", startedAt: d.toISOString(), source: "recording", audioMs: 30 * 60_000 + 12_000, liveSegments: 357 }];
+  })();
   let perms: Permissions = { microphone: freshInstall ? "notDetermined" : "granted", systemAudio: "notDetermined", screenRecording: "granted" };
 
   // ---- processing meeting: progress loops as in the design ------------------------------------------
@@ -147,6 +152,17 @@ export function createMockApi(): Api {
     },
     async renameMeeting(id, title) { const m = find(id); m.meeting.title = title; m.list.title = title; },
     async deleteMeeting(id) { const i = meetings.findIndex((m) => m.meeting.id === id); if (i >= 0) meetings.splice(i, 1); },
+    async listRecoveries() { return structuredClone(pending); },
+    async recoverRecording(id) {
+      const i = pending.findIndex((p) => p.id === id);
+      if (i < 0) throw new AppError("Запись не найдена");
+      const [p] = pending.splice(i, 1);
+      const meeting: Meeting = { id: p.id, title: p.title, startedAt: p.startedAt, durationMs: p.audioMs, language: "ru", tracks: [], bookmarks: [], favorite: false, participants: [], status: { state: "processing", stage: "transcribe", progress: 0 } };
+      const dm: DemoMeeting = { list: { id: p.id, title: p.title, startedAt: p.startedAt, durationMs: p.audioMs, status: meeting.status, snippet: "Собираю итоги…", favorite: false }, meeting, turns: [], hasAudio: true };
+      meetings.unshift(dm);
+      emit({ type: "status", meeting: p.id, status: meeting.status });
+    },
+    async discardRecording(id) { const i = pending.findIndex((p) => p.id === id); if (i >= 0) pending.splice(i, 1); },
     async retranscribeMeeting() { await sleep(600); },
     async renameSpeaker(id, key, name) {
       const m = find(id); const p = m.meeting.participants.find((x) => x.key === key);
