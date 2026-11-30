@@ -190,6 +190,115 @@ fn hesitation_and_loop_cleanup_also_removes_dropped_word_timings() {
     assert_eq!(result.kept[0].words[0].start_ms, 400);
 }
 
+fn timed_words(words: &[&str]) -> Vec<Word> {
+    words
+        .iter()
+        .enumerate()
+        .map(|(index, text)| Word {
+            start_ms: index as u64 * 100,
+            end_ms: index as u64 * 100 + 80,
+            text: (*text).to_owned(),
+        })
+        .collect()
+}
+
+/// Two real recordings (0.1.5–0.1.6) failed to save: a dash timing entry followed by a
+/// hesitation pushed the word cursor past the end of the text and the filter panicked.
+#[test]
+fn a_dash_before_a_hesitation_keeps_every_other_word_timing() {
+    let cases: [(&str, &[&str], &[&str]); 3] = [
+        (
+            "Флагс 25-го года — говно. А флагс 3, э-э, ну",
+            &[
+                "Флагс",
+                "25-го",
+                "года",
+                "—",
+                "говно.",
+                "А",
+                "флагс",
+                "3,",
+                "э-э,",
+                "ну",
+            ],
+            &[
+                "Флагс",
+                "25-го",
+                "года",
+                "—",
+                "говно.",
+                "А",
+                "флагс",
+                "3,",
+                "ну",
+            ],
+        ),
+        (
+            "это просто нагенерировать, а-а, хм, интерфейсики.",
+            &[
+                "это",
+                "просто",
+                "нагенерировать,",
+                "а-а,",
+                "хм,",
+                "интерфейсики.",
+            ],
+            &["это", "просто", "нагенерировать,", "интерфейсики."],
+        ),
+        (
+            "Одна из первых операций — это просто, а-а, интерфейсики.",
+            &[
+                "Одна",
+                "из",
+                "первых",
+                "операций",
+                "—",
+                "это",
+                "просто,",
+                "а-а,",
+                "интерфейсики.",
+            ],
+            &[
+                "Одна",
+                "из",
+                "первых",
+                "операций",
+                "—",
+                "это",
+                "просто,",
+                "интерфейсики.",
+            ],
+        ),
+    ];
+    for (text, words, expected) in cases {
+        let mut transcript_segment = segment(0, 1_000, TrackKind::Mic, SPEAKER_ME, text);
+        transcript_segment.words = timed_words(words);
+        let result = filter_hallucinations(&[transcript_segment], HallucinationConfig::default());
+        let kept: Vec<&str> = result.kept[0]
+            .words
+            .iter()
+            .map(|w| w.text.as_str())
+            .collect();
+        assert_eq!(kept, expected, "{text}");
+    }
+}
+
+#[test]
+fn word_timings_that_do_not_match_the_text_never_panic_or_drop_later_words() {
+    let mut transcript_segment =
+        segment(0, 1_000, TrackKind::Mic, SPEAKER_ME, "мы э-э пойдём домой");
+    transcript_segment.words =
+        timed_words(&["мы", "—", "...", "сюда", "э-э", "э-э", "пойдём", "домой"]);
+    let result = filter_hallucinations(&[transcript_segment], HallucinationConfig::default());
+    assert_eq!(result.kept[0].text, "мы пойдём домой");
+    let kept: Vec<&str> = result.kept[0]
+        .words
+        .iter()
+        .map(|w| w.text.as_str())
+        .collect();
+    assert_eq!(kept, ["мы", "—", "...", "сюда", "пойдём", "домой"]);
+}
+
 #[test]
 fn collapses_identical_adjacent_hallucinated_phrases_across_segments() {
     let repeated = (0..3)

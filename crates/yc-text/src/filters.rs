@@ -210,24 +210,29 @@ pub fn filter_hallucinations(
             let spans = word_spans(&original.text);
             let mut span_index = 0usize;
             segment.words.retain(|word| {
-                let word_spans = word_spans(&word.text);
-                let word_token = word_spans
-                    .first()
-                    .map(|span| span.token.clone())
-                    .unwrap_or_default();
-                if is_hesitation(&word_token) {
-                    span_index = span_index.saturating_add(1);
-                    return false;
+                let tokens = word_spans(&word.text);
+                // Punctuation-only timing entries ("—") have no word to align; keep them.
+                let Some(first) = tokens.first() else {
+                    return true;
+                };
+                let hesitation = is_hesitation(&first.token);
+                // Align with the next matching word of the text. A word that cannot be found
+                // keeps its timing and does not move the cursor, so later words still align.
+                let Some(found) =
+                    (span_index..spans.len()).find(|&i| spans[i].token == first.token)
+                else {
+                    return !hesitation;
+                };
+                span_index = found + 1;
+                for token in &tokens[1..] {
+                    if spans
+                        .get(span_index)
+                        .is_some_and(|s| s.token == token.token)
+                    {
+                        span_index += 1;
+                    }
                 }
-                while span_index < spans.len() && spans[span_index].token != word_token {
-                    span_index += 1;
-                }
-                if span_index == spans.len() {
-                    return false;
-                }
-                let keep = retained[span_index];
-                span_index = span_index.saturating_add(1);
-                keep
+                !hesitation && retained.get(found).copied().unwrap_or(true)
             });
         }
         if normalize_tokens(&segment.text).is_empty() {
