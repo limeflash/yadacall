@@ -14,8 +14,8 @@ use yc_core::meeting::{
 use yc_core::transcript::{SPEAKER_THEM, Segment, Transcript};
 use yc_core::{Error, Result, samples_to_ms};
 use yc_text::{
-    EchoFilterConfig, HallucinationConfig, filter_echo_duplicates, filter_hallucinations,
-    merge_tracks,
+    EchoFilterConfig, HallucinationConfig, TermDictionary, filter_echo_duplicates,
+    filter_hallucinations, merge_tracks,
 };
 
 use crate::engine::Engine;
@@ -111,11 +111,7 @@ impl Engine {
             asr_model: read_asr_model(dir),
             status: MeetingStatus::Ready,
         };
-        let mut segments = build_transcript(dir, &meeting, &pauses)?;
-        let terms = self.term_dictionary();
-        for segment in &mut segments {
-            terms.correct_segment(segment);
-        }
+        let segments = build_transcript(dir, &meeting, &pauses, &self.term_dictionary())?;
         let has_system_speech = segments.iter().any(|s| s.track == TrackKind::System);
 
         let plan = self.plan_pipeline(
@@ -400,6 +396,7 @@ fn build_transcript(
     dir: &Path,
     meeting: &Meeting,
     pauses: &HashMap<TrackKind, Vec<PauseSpan>>,
+    terms: &TermDictionary,
 ) -> Result<Vec<Segment>> {
     let lines = read_live(&dir.join(LIVE_FILE))?;
     let mut per_track: HashMap<TrackKind, Vec<Segment>> = HashMap::new();
@@ -415,9 +412,24 @@ fn build_transcript(
     mic.sort_by_key(|s| s.start_ms);
     them.sort_by_key(|s| s.start_ms);
     let merged = merge_tracks(&mic, &them, meeting);
-    let echo = filter_echo_duplicates(&merged, EchoFilterConfig::default());
-    let clean = filter_hallucinations(&echo.kept, HallucinationConfig::default());
-    Ok(clean.kept)
+    Ok(clean_transcript(merged, terms))
+}
+
+/// Echo, hallucination and term cleanup. It only polishes text, so a bug in it must never cost
+/// the user the meeting: on a panic the uncleaned transcript is saved instead.
+fn clean_transcript(merged: Vec<Segment>, terms: &TermDictionary) -> Vec<Segment> {
+    let cleaned = std::panic::catch_unwind(|| {
+        let echo = filter_echo_duplicates(&merged, EchoFilterConfig::default());
+        let mut kept = filter_hallucinations(&echo.kept, HallucinationConfig::default()).kept;
+        for segment in &mut kept {
+            terms.correct_segment(segment);
+        }
+        kept
+    });
+    cleaned.unwrap_or_else(|_| {
+        tracing::error!("transcript cleanup panicked; saving the transcript uncleaned");
+        merged
+    })
 }
 
 /// Renames, falling back to copy + delete across file systems.

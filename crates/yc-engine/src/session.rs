@@ -590,14 +590,24 @@ impl Engine {
                 return Err(e);
             }
         };
-        self.finalize_dir(
-            &finished.dir,
-            crate::finalize::FinalizeOpts {
-                language: finished.language,
-                fill_tail: false,
-            },
-        )
-        .await?;
+        let saved = self
+            .finalize_dir(
+                &finished.dir,
+                crate::finalize::FinalizeOpts {
+                    language: finished.language,
+                    fill_tail: false,
+                },
+            )
+            .await;
+        if let Err(e) = &saved {
+            tracing::error!("saving recording {id} failed: {e}");
+            self.notice(
+                NoticeLevel::Error,
+                &format!("Не удалось сохранить встречу: {e}. Аудио цело — восстановите запись на главном экране."),
+                &format!("Could not save the meeting: {e}. The audio is safe; recover it from the main screen."),
+            );
+        }
+        saved?;
         Ok(id)
     }
 
