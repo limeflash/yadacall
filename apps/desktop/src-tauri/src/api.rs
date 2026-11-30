@@ -15,7 +15,7 @@ use yc_core::events::{DownloadState, EngineEvent};
 use yc_core::meeting::{Meeting, MeetingStatus};
 use yc_core::summary::Summary;
 use yc_core::transcript::Turn;
-pub use yc_engine::RenameOutcome;
+pub use yc_engine::{PendingRecovery, RenameOutcome};
 
 /// Pushes engine events to the UI (global `engine` event, a Tauri `Channel`, …).
 pub type EventSink = Arc<dyn Fn(EngineEvent) + Send + Sync>;
@@ -728,6 +728,12 @@ pub trait Backend: Send + Sync + 'static {
     async fn get_meeting(&self, id: &str) -> Result<MeetingDetail>;
     async fn rename_meeting(&self, id: &str, title: &str) -> Result<()>;
     async fn delete_meeting(&self, id: &str) -> Result<()>;
+    /// Recordings whose meeting never reached the library (a failed stop, a crash), newest first.
+    async fn list_recoveries(&self) -> Result<Vec<PendingRecovery>>;
+    /// Rebuilds the meeting of one pending recording; returns at once, progress arrives as status events.
+    async fn recover_recording(&self, id: &str) -> Result<()>;
+    /// Deletes a pending recording's audio for good.
+    async fn discard_recording(&self, id: &str) -> Result<()>;
     async fn set_meeting_folder(&self, id: &str, folder_id: Option<String>) -> Result<()>;
     async fn set_meeting_favorite(&self, id: &str, favorite: bool) -> Result<()>;
     async fn add_bookmark(

@@ -4,6 +4,7 @@
   import FolderBar from "../components/FolderBar.svelte";
   import FolderScope from "../components/FolderScope.svelte";
   import MeetingMenu from "../components/MeetingMenu.svelte";
+  import PendingRecordings from "../components/PendingRecordings.svelte";
   import { folders, filters, loadFolders, matchesFilter, setFavorite, moveToFolder, folderById, folderColor } from "../folders.svelte";
   import { drag, startMeetingDrag, wasDragged } from "../dragMeeting.svelte";
   import { api, integrations } from "../api";
@@ -91,6 +92,8 @@
   <div class="yc-scroll" style="flex: 1; min-height: 0">
     <div class="yc-in col">
       <h1>{t("Встречи")}</h1>
+
+      <PendingRecordings />
 
       {#if loaded && items.length === 0}
         <p class="empty">{t("Пока пусто. Запиши первую встречу или загрузи готовую запись.")}</p>

@@ -1014,6 +1014,18 @@ impl Backend for DemoBackend {
         Ok(())
     }
 
+    async fn list_recoveries(&self) -> Result<Vec<PendingRecovery>> {
+        Ok(Vec::new())
+    }
+
+    async fn recover_recording(&self, id: &str) -> Result<()> {
+        Err(Error::NotFound(format!("recording {id}")))
+    }
+
+    async fn discard_recording(&self, id: &str) -> Result<()> {
+        Err(Error::NotFound(format!("recording {id}")))
+    }
+
     async fn rename_speaker(&self, id: &str, key: &str, name: &str) -> Result<RenameOutcome> {
         let mut g = self.lock();
         let m = g.find_mut(id)?;

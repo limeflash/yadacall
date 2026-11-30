@@ -155,7 +155,7 @@ function onEvent(e: EngineEvent) {
       if (e.state.state === "done") setTimeout(() => delete app.downloads[e.item], 1500);
       break;
     case "notice":
-      if (e.level === "error") toast.error(e.message); else toast(e.message);
+      if (e.level === "error") { lastErrorNoticeAt = Date.now(); toast.error(e.message); } else toast(e.message);
       break;
   }
   handlers.forEach((h) => h(e));
@@ -207,9 +207,22 @@ export async function startRecording(opts: { title?: string; expectedSpeakers?: 
     app.rev++;
   } catch (e) { toast.error(t("Не удалось начать запись") + ": " + errText(e)); }
 }
+/** When the engine last pushed an error notice; lets a failed stop tell whether the user was already told why. */
+let lastErrorNoticeAt = 0;
 export async function stopRecording(): Promise<string | undefined> {
+  const began = Date.now();
   try { const id = await api.recorderStop(); setRecorder({ phase: "idle", elapsedMs: 0, bookmarks: [] }); app.rev++; return id; }
-  catch (e) { toast.error(e); }
+  catch (e) {
+    // The engine takes the session out before it saves, so after a failed save the recorder is idle and the
+    // audio waits in «Незавершённые записи» (the card on the meetings screen, refetched by `app.rev`).
+    // Ask the backend rather than assume: an IPC failure may have left a recording running.
+    try { setRecorder(await api.recorderState()); } catch { setRecorder({ phase: "idle", elapsedMs: 0, bookmarks: [] }); }
+    app.rev++;
+    // A failed save already comes with an engine notice that says "the audio is intact, recover it"; the event
+    // can trail the rejected call by a tick, so give it a moment before adding a generic toast of our own.
+    await new Promise((r) => setTimeout(r, 250));
+    if (lastErrorNoticeAt < began) toast.error(e);
+  }
 }
 export async function togglePause() {
   if (app.recorder.phase === "recording") { await api.recorderPause(); app.recorder = { ...app.recorder, phase: "paused", elapsedMs: elapsedMs() }; }
