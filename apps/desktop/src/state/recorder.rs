@@ -251,7 +251,9 @@ impl State {
 
     /// Without the permission macOS gives silence in place of the other side, and no error.
     fn check_call_sound(&mut self) {
-        match system_audio_state() {
+        let allowed = system_audio_state();
+        tracing::info!(?allowed, "system audio");
+        match allowed {
             Some(PermissionState::NotDetermined) => request_system_audio(),
             Some(PermissionState::Denied) => self.offer(
                 self.tr(

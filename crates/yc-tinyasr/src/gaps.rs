@@ -12,6 +12,8 @@ const SAMPLE_RATE: f32 = 16_000.0;
 /// In shorter audio the model makes words up.
 const GAP: f32 = 3.0;
 const SILENT: f32 = 1.0;
+/// Seconds around a gap that help to hear it: cut out alone, a few words are easily missed.
+const CONTEXT: f32 = 1.5;
 /// Shorter audio, in seconds, is not divided any further.
 const DIVISIBLE: f32 = 4.0;
 
@@ -47,14 +49,39 @@ pub fn fill_gaps(
 
 fn hear_gap(model: &mut dyn Hear, pcm: &[f32], from: f32, to: f32) -> Result<Vec<HeardWord>> {
     let sample = |at: f32| ((at * SAMPLE_RATE) as usize).min(pcm.len());
-    if to - from < GAP {
+    if to - from < GAP - 0.05 {
         return Ok(Vec::new());
     }
     let gap = &pcm[sample(from)..sample(to)];
     if gap.len() == pcm.len() {
         return Ok(Vec::new());
     }
-    Ok(moved(hear_again(model, gap)?, from))
+    let words = moved(hear_again(model, gap)?, from);
+    if words.is_empty() {
+        hear_in_context(model, pcm, from, to)
+    } else {
+        Ok(words)
+    }
+}
+
+fn hear_in_context(
+    model: &mut dyn Hear,
+    pcm: &[f32],
+    from: f32,
+    to: f32,
+) -> Result<Vec<HeardWord>> {
+    let start = (from - CONTEXT).max(0.0);
+    let sample = |at: f32| ((at * SAMPLE_RATE) as usize).min(pcm.len());
+    let around = &pcm[sample(start)..sample(to + CONTEXT)];
+    for mode in [Mode::File, Mode::Greedy] {
+        let (words, _) = model.hear(mode, around, AUTO)?;
+        let mut words = moved(words, start);
+        words.retain(|word| word.start >= from && word.end <= to);
+        if !words.is_empty() {
+            return Ok(words);
+        }
+    }
+    Ok(Vec::new())
 }
 
 fn hear_again(model: &mut dyn Hear, pcm: &[f32]) -> Result<Vec<HeardWord>> {
