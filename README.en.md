@@ -180,9 +180,15 @@ Download the file for your system from the [Releases](https://github.com/limefla
 
 | System | File | Notes |
 |---|---|---|
-| **macOS** 14.2+ (Apple Silicon) | `YadaCall_*_aarch64.dmg` | The build isn't signed with an Apple certificate yet: on first launch right-click the app → “Open”, or run `xattr -dr com.apple.quarantine /Applications/YadaCall.app`. |
+| **macOS** 14.2+ (Apple Silicon) | `YadaCall_*_aarch64.dmg` | The build isn't signed with an Apple certificate yet: after the first launch, allow it in System Settings → Privacy & Security. The command below skips this step. |
 | **Windows** 10/11 x64 | `YadaCall_*_x64-setup.exe` | SmartScreen will warn about an unknown publisher: “More info” → “Run anyway”. |
 | **Linux** x64 (Ubuntu 24.04+ and similar) | `.AppImage` or `.deb` | Needs PulseAudio or PipeWire. Only the `.AppImage` updates itself; with the `.deb` the app points you to the download. |
+
+On a Mac, one command in Terminal does the same. It downloads the latest version, checks its signature and replaces the earlier one:
+
+```sh
+curl -fsSL https://limeflash.github.io/yadacall/install.sh | sh
+```
 
 Transcription works right after installing, with nothing to download. More accurate models and Gemma 4 E2B for local summaries (≈ 2.8 GB) are optional. Updates arrive inside the app.
 

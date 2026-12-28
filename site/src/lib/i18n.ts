@@ -50,7 +50,7 @@ export interface Dict {
   limits: [string, string][];
   dlTitle: string; dlText: string; yours: string; btn: string;
   req: { mac: string; win: string; linux: string };
-  allVersions: string;
+  allVersions: string; terminal: string; copy: string; copied: string;
   footer: string; footLinks: string; releases: string; policy: string;
 }
 
@@ -145,14 +145,14 @@ const T_RAW = {
     keepLabel: 'Хранить звук:', keep: ['не хранить', '7 дней', '30 дней', 'всегда'], keepNote: 'Текст и итоги остаются всегда',
     limitsTitle: 'Честно о том, что пока не идеально',
     limits: [
-      ['Сборки пока без подписи', 'На Mac при первом запуске — правый клик → «Открыть». На Windows — SmartScreen → «Выполнить в любом случае».'],
+      ['Сборки пока без подписи Apple и Microsoft', 'Mac не откроет приложение сразу: разреши его в «Системные настройки → Конфиденциальность и безопасность». На Windows — SmartScreen → «Выполнить в любом случае».'],
       ['Mac — только Apple Silicon', 'macOS 14.2 и новее. Intel пока не поддерживается.'],
       ['Вход в Google — в тестовом режиме', 'Пока Google проверяет приложение, круг аккаунтов ограничен. Календарь по ICS-ссылке работает у всех.'],
       ['Linux — Ubuntu 24.04+', 'Или другой дистрибутив такой же свежести.']
     ],
     dlTitle: 'Попробуй на следующем созвоне', dlText: 'Бесплатно. Без регистрации. Установщик — 21 МБ.', yours: 'твоя система', btn: 'Скачать',
     req: { mac: 'macOS 14.2 и новее', win: 'Windows 10 и 11', linux: 'Ubuntu 24.04 и новее' },
-    allVersions: 'Все версии и заметки к релизам',
+    allVersions: 'Все версии и заметки к релизам', terminal: 'На Mac можно и одной командой в Терминале, без предупреждений при запуске', copy: 'Скопировать', copied: 'Скопировано',
     footer: 'Записывает и расшифровывает созвоны на твоём компьютере. MIT · 2026', footLinks: 'Ссылки', releases: 'Релизы', policy: 'Политика конфиденциальности'
   },
   en: {
@@ -229,14 +229,14 @@ const T_RAW = {
     keepLabel: 'Keep audio:', keep: ['don’t keep', '7 days', '30 days', 'forever'], keepNote: 'Text and summaries always stay',
     limitsTitle: 'What’s not perfect yet — honestly',
     limits: [
-      ['Builds aren’t signed yet', 'On a Mac, first launch: right-click → Open. On Windows: SmartScreen → Run anyway.'],
+      ['No Apple or Microsoft signature yet', 'A Mac won’t open the app at first: allow it in System Settings → Privacy & Security. On Windows: SmartScreen → Run anyway.'],
       ['Mac: Apple Silicon only', 'macOS 14.2 or later. Intel isn’t supported yet.'],
       ['Google sign-in is in testing', 'Until Google verifies the app, only a limited set of accounts can sign in. Calendars via ICS link work for everyone.'],
       ['Linux: Ubuntu 24.04+', 'Or another distro that recent.']
     ],
     dlTitle: 'Try it on your next call', dlText: 'Free. No sign-up. 21 MB installer.', yours: 'your system', btn: 'Download',
     req: { mac: 'macOS 14.2 or later', win: 'Windows 10 and 11', linux: 'Ubuntu 24.04 or later' },
-    allVersions: 'All versions and release notes',
+    allVersions: 'All versions and release notes', terminal: 'On a Mac, one command in Terminal works too, with no first-launch warning', copy: 'Copy', copied: 'Copied',
     footer: 'Records and transcribes calls on your computer. MIT · 2026', footLinks: 'Links', releases: 'Releases', policy: 'Privacy policy'
   }
 };

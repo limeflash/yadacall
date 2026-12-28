@@ -56,6 +56,7 @@ changes, change `RUNE_REV` in `.github/workflows/release.yml` too.
 | Secret | Purpose |
 | --- | --- |
 | `RUNE_UPDATE_KEY` | Private key that signs `update.json`, a base64 Ed25519 seed. |
+| `MACOS_SIGN_P12`, `MACOS_SIGN_PASSWORD` | The macOS signing certificate in base64 and its password. |
 | `YADACALL_GOOGLE_CLIENT_ID` | Google OAuth client ID compiled into the app. May be empty. |
 | `YADACALL_GOOGLE_CLIENT_SECRET` | Google OAuth client secret compiled into the app. May be empty. |
 
@@ -65,16 +66,19 @@ everyone. A new pair comes from `rune-update-sign keygen`.
 
 ## Signing certificates
 
-There is no Developer ID or Windows publisher certificate yet, so macOS signatures are ad-hoc. On the
-first launch macOS asks for approval (right-click the app and choose **Open**), or run:
+macOS builds are signed with the project's own certificate, named YadaCall. macOS knows an app by its
+certificate, so the microphone and Accessibility permissions stay after an update. The certificate and its
+password are `macos-signing.p12` and `macos-signing.password` in `~/.config/yadacall`; `bundle.sh` takes
+them from there, or from the secrets below. Back them up: with another certificate everyone has to give the
+permissions again, and `SIGNED` in `site/public/install.sh` has to change.
+
+Apple does not know this certificate, so a downloaded `.dmg` has to be allowed once in **System Settings →
+Privacy & Security**. `site/public/install.sh` avoids that:
 
 ```sh
-xattr -dr com.apple.quarantine /Applications/YadaCall.app
+curl -fsSL https://limeflash.github.io/yadacall/install.sh | sh
 ```
 
-An ad-hoc signature changes with every build, so macOS may ask for the microphone, system audio and
-Accessibility permissions again after an update.
-
-`rune bundle` reads credentials from the environment. Once they exist, pass them to the bundle step as
-secrets: `APPLE_SIGN_IDENTITY` and `APPLE_NOTARY_KEY`, `APPLE_NOTARY_KEY_ID`, `APPLE_NOTARY_ISSUER_ID` with
+There is no Developer ID or Windows publisher certificate yet. `rune bundle` reads credentials from
+the environment. Once they exist, pass them to the bundle step as secrets: `APPLE_SIGN_IDENTITY` and `APPLE_NOTARY_KEY`, `APPLE_NOTARY_KEY_ID`, `APPLE_NOTARY_ISSUER_ID` with
 `--notarize` for macOS; `WINDOWS_SIGN_PFX` and `WINDOWS_SIGN_PFX_PASS` with `--sign` for Windows.

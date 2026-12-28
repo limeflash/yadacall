@@ -9,7 +9,7 @@ import { CALLS, LINES, T, TECH, type Lang } from '../lib/i18n';
 import { X } from '../lib/strings';
 import { clock, demoVals, h1Words, heroVals } from '../lib/hero-state';
 import { FALLBACK_MB, dlUrl, mb, type ReleaseData } from '../lib/release';
-import { REPO, RELEASES_LATEST } from '../lib/site';
+import { REPO, INSTALL_COMMAND, RELEASES_LATEST } from '../lib/site';
 import { getRelease } from '../lib/release-build';
 import shotRec from '../assets/shots/shot-recording.webp';
 import shotTr from '../assets/shots/shot-transcript.webp';
@@ -470,6 +470,13 @@ const title = x.title;
             </div>
           );
         })}
+      </div>
+      <div data-terminal hidden={!rel.macZip} style="width: 100%; max-width: 900px">
+        <p style="margin: 6px 0 10px; font-size: 14px; color: var(--muted)">{t.terminal}</p>
+        <div style="display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface)">
+          <code class="mg-mono" style="flex: 1; min-width: 0; overflow-x: auto; white-space: nowrap; text-align: left; font-size: 13px">{INSTALL_COMMAND}</code>
+          <button type="button" data-copy={INSTALL_COMMAND} data-copied={t.copied} style="flex: none; height: 36px; padding: 0 14px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer">{t.copy}</button>
+        </div>
       </div>
       <a class="yl-link" href={RELEASES_LATEST} style="margin-top: 6px; display: inline-flex; align-items: center; gap: 6px; font-size: 14px">{t.allVersions}<Icon name="externalLink" size={12} /></a>
     </div>

@@ -10,8 +10,13 @@ version="$(sed -n '/^\[workspace\.package\]/,/^\[/s/^version *= *"\(.*\)"/\1/p' 
 
 "$root/scripts/tinyasr.sh"
 
+signed=(env)
+if [ "$(uname -s)" = Darwin ]; then
+  signed=("$root/scripts/macos-signing.sh")
+fi
+
 bundle() {
-  (cd "$app" && rune bundle --out-dir "$bundled" "$@")
+  (cd "$app" && "${signed[@]}" rune bundle --out-dir "$bundled" "$@")
 }
 
 rm -rf "$bundled"

@@ -73,9 +73,9 @@ jobs:
           echo "APPIMAGE_EXTRACT_AND_RUN=1" >> "$GITHUB_ENV"
       - name: Build the installers
         shell: bash
-        # Signing: once the certificates exist, set APPLE_SIGN_IDENTITY and the APPLE_NOTARY_KEY
-        # variables for macOS and WINDOWS_SIGN_PFX with its password for Windows.
         env:
+          MACOS_SIGN_P12: ${{ runner.os == 'macOS' && secrets.MACOS_SIGN_P12 || '' }}
+          MACOS_SIGN_PASSWORD: ${{ runner.os == 'macOS' && secrets.MACOS_SIGN_PASSWORD || '' }}
           YADACALL_GOOGLE_CLIENT_ID: ${{ secrets.YADACALL_GOOGLE_CLIENT_ID }}
           YADACALL_GOOGLE_CLIENT_SECRET: ${{ secrets.YADACALL_GOOGLE_CLIENT_SECRET }}
         run: ./scripts/bundle.sh
