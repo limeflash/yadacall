@@ -9,6 +9,7 @@
 <br>
 
 **Records calls on two separate tracks and transcribes them while you're still talking.**<br>
+And types what you dictate in any app.<br>
 All on your computer: audio never leaves it — no bot in the call, no account, no telemetry.
 
 <br>
@@ -96,6 +97,18 @@ Answers come with citations [1][2], each linking to the right meeting and moment
 Several Google accounts at once — work and personal. A reminder 1, 2 or 5 minutes ahead opens Meet in the right account and starts recording. Any other calendar via an ICS link: Yandex, Outlook, iCloud.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/shot-dictation.webp" alt="Dictation: a held key, the voice waveform and recognized words, with the dictation history below">
+<br><b>Dictation in any app</b><br>
+Hold a key, speak, and the text lands at the cursor in a chat, an email or a code editor. It works offline, the sound is never stored, and earlier dictations are there to search and copy again.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/shot-calls.webp" alt="Main screen: the next call on top, all recorded calls by day below">
+<br><b>All your calls on one screen</b><br>
+The next call from your calendar on top, then everything recorded, by day, and your tasks. The single field at the bottom both searches and answers questions.
+</td>
+</tr>
 </table>
 
 <details>
@@ -103,7 +116,6 @@ Several Google accounts at once — work and personal. A reminder 1, 2 or 5 minu
 
 <br>
 
-- **Dictation in any app** — hold a key, speak, and the text lands at the cursor. Works offline, and the sound is never stored.
 - **On-device transcription during the call** — TinyASR is built in and works right away; add GigaAM v3 for Russian (≈ 20–26× faster than real time on an M1 Pro), or Parakeet and Fluid Speech Pro for 25 languages. Hit Stop and the text is ready in seconds; an hour of audio transcribed afterwards takes 2–3 minutes.
 - **Two tracks, no virtual drivers** — Core Audio taps on macOS, WASAPI loopback on Windows, PulseAudio/PipeWire on Linux. A recording survives an app crash (a couple of seconds lost at most) and swapping headphones mid-call. With Bluetooth headphones it records the built-in mic, so the call doesn't drop into low-quality headset mode.
 - **Term dictionary** — “Google Mit” → “Google Meet”, “jira” → “Jira”: a built-in list plus your own words. Filters for recognition “hallucinations” and echo.

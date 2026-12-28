@@ -7,13 +7,15 @@ mod recording;
 mod settings;
 mod welcome;
 
+use std::time::Duration;
+
 use rune::{Cx, El, TextEdit, el};
 use yc_app::api::{PendingRecovery, Source, ThemeChoice};
 use yc_core::meeting::MeetingId;
 
 use crate::components::shell::shell;
 use crate::components::toast::toast;
-use crate::state::{LibraryView, MeetingTab, Phase, Search, SettingsTab, State};
+use crate::state::{LibraryView, Line, Mark, MeetingTab, Phase, Search, SettingsTab, State};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Route {
@@ -53,7 +55,13 @@ pub const SCENES: &[Scene] = &[
     ("calls", |_| {}),
     ("calendar", |s| s.stage(|s| s.go(Route::Calendar))),
     ("new-recording", |s| s.stage(State::open_recording)),
-    ("recording", |s| s.stage(State::start_from_form)),
+    ("recording", |s| {
+        s.stage(|s| {
+            s.recorder.title = TextEdit::new("Ревью дизайна личного кабинета");
+            s.start_from_form();
+            s.stage(mid_call);
+        });
+    }),
     ("calls-recording", |s| {
         s.stage(|s| {
             s.start_from_form();
@@ -223,6 +231,31 @@ pub const SCENES: &[Scene] = &[
         });
     }),
 ];
+
+fn mid_call(s: &mut State) {
+    let mut snapshot = s.recorder.snapshot.clone();
+    snapshot.elapsed_ms = 772_000;
+    s.set_recorder(snapshot);
+    s.recorder.marks = [194, 598]
+        .map(|at| Mark {
+            at: Duration::from_secs(at),
+            label: None,
+        })
+        .into();
+    s.recorder.live = [
+        (false, "А на мобильной кнопка не уезжает под клавиатуру?"),
+        (
+            true,
+            "Проверю на айфоне, но по макету она должна оставаться на месте.",
+        ),
+    ]
+    .map(|(mine, text)| Line {
+        mine,
+        text: text.into(),
+    })
+    .into();
+    s.meters.ring.set([0.75, 0.35, 3.1, 1.0]);
+}
 
 fn lights_on(s: &mut State) {
     s.settings.theme = ThemeChoice::Light;

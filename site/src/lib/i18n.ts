@@ -115,12 +115,12 @@ const T_RAW = {
     calText: 'Несколько аккаунтов Google сразу — рабочий и личный. Напомнит за 1, 2 или 5 минут, откроет Meet в нужном аккаунте и начнёт запись. Любой календарь — по ICS-ссылке.',
     altCal: 'Календарь: ближайший звонок с обратным отсчётом и кнопкой «Войти и записать»',
     small: [
+      ['mic', 'Диктовка в любом приложении', 'Зажал клавишу, сказал — текст встал под курсор. Работает без интернета, звук не сохраняется.'],
       ['text', 'Словарь терминов', '«Google Mit» → «Google Meet», «джира» → «Jira». Встроенный список плюс свои слова.'],
       ['refresh', 'Переживёт сбой', 'Упало приложение или сменились наушники посреди звонка — теряется не больше пары секунд.'],
       ['pulse', 'AirPods не испортят звук', 'С Bluetooth-наушниками пишет встроенный микрофон — звонок не проваливается в «режим гарнитуры».'],
       ['warn', 'Скажет, если дорожка молчит', 'Не тот микрофон или звонок ушёл на телефон — предупредит сразу, а не после встречи.'],
-      ['upload', 'И старые записи', 'Импорт аудио и видео популярных форматов. «Распознать заново» — новой моделью из сохранённого звука.'],
-      ['bolt', 'Всё под рукой', 'Запись из трея, мини-плеер поверх окон, тёмная и светлая тема, русский и английский.']
+      ['bolt', 'Всё под рукой', 'Запись из трея, мини-плеер поверх окон, импорт аудио и видео, тёмная и светлая тема, русский и английский.']
     ],
     modEyebrow: 'Модели', modTitle: '«Потянет ли?» — ещё до скачивания',
     modText: 'YadaCall замеряет процессор, память и Neural Engine и для каждой модели заранее говорит, как она пойдёт на твоём железе. После загрузки делает реальный прогон и уточняет прогноз. Если не потянет — скажет честно.',
@@ -138,9 +138,9 @@ const T_RAW = {
     stay: ['Звук обеих дорожек — обрабатывается только на компьютере', 'Встречи — обычными файлами: расшифровка, итоги и звук', 'Ключи API и токены — в Связке ключей или Credential Manager'],
     go: ['Загрузка моделей и обновлений', 'Запросы к календарю — если подключён, только чтение', 'Текст расшифровки — только при облачном провайдере итогов'],
     ossTitle: 'Лёгкое, открытое и твоё',
-    ossText: 'Rust и системный WebView — без Electron, ffmpeg и Python. Установщик весит 21 МБ, обновляется прямо в приложении. Каждая встреча — обычная папка с файлами: забери, открой в любом редакторе, экспортируй в Markdown или JSON.',
+    ossText: 'Целиком на Rust, интерфейс рисует видеокарта — без браузера внутри, Electron, ffmpeg и Python. Установщик весит 21 МБ, обновляется прямо в приложении. Каждая встреча — обычная папка с файлами: забери, открой в любом редакторе, экспортируй в Markdown или JSON.',
     hood: 'Под капотом',
-    ossModels: ['GigaAM v3 · Сбер', 'Parakeet TDT v3 · NVIDIA', 'Silero VAD', 'CAM++ · 3D-Speaker', 'multilingual-E5', 'Gemma 4 · Google'],
+    ossModels: ['TinyASR · dkaraush', 'GigaAM v3 · Сбер', 'Parakeet TDT v3 · NVIDIA', 'Fluid Speech Pro · FluidVoice', 'Silero VAD', 'CAM++ · 3D-Speaker', 'multilingual-E5', 'Gemma 4 · Google'],
     folder: '~/Созвоны', f1: 'Синк по запуску онбординга', f2: 'Стендап дизайн-команды', f3: '1:1 с Аней', fSummary: 'итоги', fAudio: 'звук · FLAC',
     keepLabel: 'Хранить звук:', keep: ['не хранить', '7 дней', '30 дней', 'всегда'], keepNote: 'Текст и итоги остаются всегда',
     limitsTitle: 'Честно о том, что пока не идеально',
@@ -199,12 +199,12 @@ const T_RAW = {
     calText: 'Several Google accounts at once — work and personal. A reminder 1, 2 or 5 minutes ahead opens Meet in the right account and starts recording. Any other calendar via an ICS link.',
     altCal: 'Calendar: the next call with a countdown and a Join and record button',
     small: [
+      ['mic', 'Dictation in any app', 'Hold a key, speak, and the text lands at the cursor. Works offline, and the sound is never stored.'],
       ['text', 'Term dictionary', '“Google Mit” → “Google Meet”, “jira” → “Jira”. A built-in list plus your own words.'],
       ['refresh', 'Survives crashes', 'If the app crashes or you swap headphones mid-call, you lose a couple of seconds at most.'],
       ['pulse', 'AirPods won’t ruin the audio', 'With Bluetooth headphones it records the built-in mic, so the call doesn’t drop into low-quality headset mode.'],
       ['warn', 'Warns about a silent track', 'Wrong mic, or the call moved to your phone — you’ll know right away, not after the meeting.'],
-      ['upload', 'Old recordings too', 'Import audio and video in popular formats. Re-transcribe saved audio with a newer model.'],
-      ['bolt', 'Everything at hand', 'Record from the tray, a mini player on top of windows, dark and light themes, English and Russian UI.']
+      ['bolt', 'Everything at hand', 'Record from the tray, a mini player on top of windows, audio and video import, dark and light themes, English and Russian UI.']
     ],
     modEyebrow: 'Models', modTitle: '“Will it run?” — before you download',
     modText: 'YadaCall measures your CPU, memory and Neural Engine and predicts how each model will run on your hardware. After download it runs a real benchmark and refines the forecast. If it won’t run well, it tells you.',
@@ -222,9 +222,9 @@ const T_RAW = {
     stay: ['Audio from both tracks — processed only on your computer', 'Meetings — as plain files: transcript, summary and audio', 'API keys and tokens — in Keychain or Credential Manager'],
     go: ['Model and app update downloads', 'Calendar requests — if connected, read-only', 'Transcript text — only with a cloud summary provider'],
     ossTitle: 'Light, open, and yours',
-    ossText: 'Rust and the system WebView — no Electron, ffmpeg or Python. The installer is 21 MB and updates itself in the app. Every meeting is a plain folder of files: take it, open it in any editor, export to Markdown or JSON.',
+    ossText: 'All Rust, with the interface drawn by the GPU — no browser inside, no Electron, ffmpeg or Python. The installer is 21 MB and updates itself in the app. Every meeting is a plain folder of files: take it, open it in any editor, export to Markdown or JSON.',
     hood: 'Under the hood',
-    ossModels: ['GigaAM v3 · Sber', 'Parakeet TDT v3 · NVIDIA', 'Silero VAD', 'CAM++ · 3D-Speaker', 'multilingual-E5', 'Gemma 4 · Google'],
+    ossModels: ['TinyASR · dkaraush', 'GigaAM v3 · Sber', 'Parakeet TDT v3 · NVIDIA', 'Fluid Speech Pro · FluidVoice', 'Silero VAD', 'CAM++ · 3D-Speaker', 'multilingual-E5', 'Gemma 4 · Google'],
     folder: '~/Calls', f1: 'Onboarding launch sync', f2: 'Design team stand-up', f3: '1:1 with Anya', fSummary: 'summary', fAudio: 'audio · FLAC',
     keepLabel: 'Keep audio:', keep: ['don’t keep', '7 days', '30 days', 'forever'], keepNote: 'Text and summaries always stay',
     limitsTitle: 'What’s not perfect yet — honestly',
@@ -241,7 +241,7 @@ const T_RAW = {
   }
 };
 export const CALLS: Record<Lang, string[]> = { ru: ['Google Meet', 'Zoom', 'Telegram', 'Teams', 'Slack', 'Discord', 'Телемост'], en: ['Google Meet', 'Zoom', 'Telegram', 'Teams', 'Slack', 'Discord', 'Telemost'] };
-export const TECH: string[] = ['Rust', 'Tauri 2', 'Svelte 5', 'ONNX Runtime', 'llama.cpp', 'SQLite FTS5', 'sqlite-vec'];
+export const TECH: string[] = ['Rust', 'Rune', 'ONNX Runtime', 'llama.cpp', 'SQLite FTS5', 'sqlite-vec'];
 
 export const LINES = LINES_RAW as Record<Lang, Line[]>;
 export const T = T_RAW as unknown as Record<Lang, Dict>;

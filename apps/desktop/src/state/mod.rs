@@ -49,7 +49,7 @@ pub use meters::{BARS, Meters};
 pub use models::{Models, is_built_in};
 pub use places::Places;
 pub use playback::{BARS as WAVE_BARS, Playback};
-pub use recorder::{Finished, Recorder};
+pub use recorder::{Finished, Line, Mark, Recorder};
 pub use settings::{Hotkey, SettingsPage, SettingsTab};
 pub use summaries::{CLAUDE_MODELS, Trial, Writer};
 pub use toast::Toast;
