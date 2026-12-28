@@ -3182,8 +3182,8 @@ mod tests {
                             tokio::spawn(async move {
                                 let active = state.active.fetch_add(1, Ordering::AcqRel) + 1;
                                 state.peak_active.fetch_max(active, Ordering::AcqRel);
-                                let _guard = ActiveConnection(state.clone());
-                                let _ = serve_connection(stream, state).await;
+                                let active = ActiveConnection(state.clone());
+                                let _ = serve_connection(stream, state, active).await;
                             });
                         }
                     }
@@ -3214,6 +3214,7 @@ mod tests {
     async fn serve_connection(
         mut stream: TcpStream,
         state: Arc<TestServerState>,
+        active: ActiveConnection,
     ) -> std::io::Result<()> {
         let request = read_headers(&mut stream).await?;
         let request_path = request.split_whitespace().nth(1).unwrap_or("/").to_owned();
@@ -3271,7 +3272,7 @@ mod tests {
             if is_probe {
                 return Ok(());
             }
-            return write_body(&mut stream, &state.bytes, state.options.body_delay).await;
+            return write_body(&mut stream, &state.bytes, state.options.body_delay, active).await;
         }
 
         if let Some((start, end_inclusive)) = range {
@@ -3293,7 +3294,7 @@ mod tests {
                 state.bytes.len()
             );
             stream.write_all(headers.as_bytes()).await?;
-            return write_body(&mut stream, body, state.options.body_delay).await;
+            return write_body(&mut stream, body, state.options.body_delay, active).await;
         }
 
         let headers = format!(
@@ -3301,15 +3302,22 @@ mod tests {
             state.bytes.len()
         );
         stream.write_all(headers.as_bytes()).await?;
-        write_body(&mut stream, &state.bytes, state.options.body_delay).await
+        write_body(&mut stream, &state.bytes, state.options.body_delay, active).await
     }
 
     async fn write_body(
         stream: &mut TcpStream,
         bytes: &[u8],
         delay: Duration,
+        active: ActiveConnection,
     ) -> std::io::Result<()> {
-        for chunk in bytes.chunks(64 * 1024) {
+        let mut active = Some(active);
+        let mut chunks = bytes.chunks(64 * 1024).peekable();
+        while let Some(chunk) = chunks.next() {
+            // The client may open its next connection as soon as it has the last bytes.
+            if chunks.peek().is_none() {
+                active.take();
+            }
             stream.write_all(chunk).await?;
             if !delay.is_zero() {
                 tokio::time::sleep(delay).await;
