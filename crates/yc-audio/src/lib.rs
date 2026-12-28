@@ -16,6 +16,7 @@ pub mod decode;
 pub mod devices;
 pub mod disk;
 pub mod flac;
+pub mod loudness;
 pub mod meter;
 pub mod microphone;
 pub mod recorder;
@@ -38,6 +39,7 @@ pub use devices::{
     output_is_builtin_speakers, resolve_default_mic, system_audio_support,
 };
 pub use flac::{Repair, encode_flac, repair_flac};
+pub use loudness::{Leveler, raise_quiet};
 pub use microphone::Microphone;
 pub use pipeline::LEVEL_HZ;
 pub use recorder::{Levels, Recorder, RecorderHandle};

@@ -26,6 +26,8 @@ const QUIET_AFTER: Duration = Duration::from_secs(4);
 const LEVELS: u32 = 25;
 /// Peaks below this are the room, not a voice.
 const VOICE: f32 = 0.012;
+/// Below this even a voice held down by a call app is not there.
+const FAINT: f32 = 0.003;
 /// What a shout reaches, so that ordinary speech fills the waves.
 const LOUD: f32 = 0.18;
 
@@ -314,7 +316,7 @@ impl Worker {
         let Some(speech) = &mut self.speech else {
             return self.report(Outcome::Failed(Problem::Speech("no model".into())));
         };
-        if take.peak < VOICE {
+        if take.peak < FAINT {
             speech.cancel();
             let outcome = if take.peak == 0.0 {
                 Outcome::Failed(Problem::Microphone("no sound at all".into()))

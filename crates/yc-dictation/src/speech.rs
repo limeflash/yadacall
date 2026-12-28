@@ -1,6 +1,8 @@
+use std::borrow::Cow;
 use std::sync::mpsc::{Receiver, RecvTimeoutError, channel};
 use std::time::Duration;
 
+use yc_audio::raise_quiet;
 use yc_core::ports::SpeechRecognizer;
 use yc_core::{Error, Result, SAMPLE_RATE};
 use yc_tinyasr::{Helper, Mode, Pack, Program, Reply, Request, join_words};
@@ -108,11 +110,9 @@ impl TinySpeech {
         }
     }
 
-    fn again(&mut self) -> Result<Heard> {
-        self.running = None;
-        self.open(Mode::File)?;
-        let take = std::mem::take(&mut self.take);
-        self.helper()?.0.audio(&take)?;
+    fn hear(&mut self, mode: Mode, take: &[f32]) -> Result<Heard> {
+        self.open(mode)?;
+        self.helper()?.0.audio(take)?;
         self.answer()
     }
 }
@@ -169,9 +169,19 @@ impl Speech for TinySpeech {
     }
 
     fn finish(&mut self) -> Result<Heard> {
-        self.answer().or_else(|error| {
+        let take = std::mem::take(&mut self.take);
+        let take = raise_quiet(&take);
+        let heard = match &take {
+            Cow::Borrowed(_) => self.answer(),
+            Cow::Owned(raised) => {
+                self.cancel();
+                self.hear(Mode::Live, raised)
+            }
+        };
+        heard.or_else(|error| {
             tracing::warn!("{error}, trying once more");
-            self.again()
+            self.running = None;
+            self.hear(Mode::File, &take)
         })
     }
 
@@ -206,7 +216,7 @@ impl WholeSpeech {
     }
 
     fn recognize(&mut self, pcm: &[f32]) -> Result<()> {
-        for part in self.model.recognize(pcm, AUTO)? {
+        for part in self.model.recognize(&raise_quiet(pcm), AUTO)? {
             let text = part.text.trim();
             if !text.is_empty() {
                 if !self.text.is_empty() {

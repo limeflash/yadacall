@@ -1,13 +1,14 @@
 //! Turns a stream of audio blocks into closed speech regions with their audio, for both the live
 //! path (frames from the recorder) and the offline path (pcm read from disk).
 
+use yc_audio::{Leveler, raise_quiet};
 use yc_core::Result;
 use yc_core::SAMPLE_RATE;
 use yc_core::meeting::TrackKind;
 use yc_core::ports::VoiceActivityDetector;
 
 /// A closed region of speech with its samples. Positions are absolute sample indices in the track
-/// file (16 kHz).
+/// file (16 kHz). Quiet speech is raised for the recogniser.
 #[derive(Debug, Clone)]
 pub struct Region {
     pub track: TrackKind,
@@ -25,6 +26,7 @@ const TRIM_AT: usize = 2 * KEEP_SAMPLES;
 pub struct RegionExtractor {
     track: TrackKind,
     vad: Box<dyn VoiceActivityDetector>,
+    leveler: Leveler,
     /// Absolute index of the first sample the VAD saw.
     origin: u64,
     buf: Vec<f32>,
@@ -38,6 +40,7 @@ impl RegionExtractor {
         Self {
             track,
             vad,
+            leveler: Leveler::default(),
             origin,
             buf: Vec::new(),
             buf_start: origin,
@@ -52,7 +55,7 @@ impl RegionExtractor {
     /// Feeds contiguous audio; returns regions that closed.
     pub fn feed(&mut self, samples: &[f32]) -> Result<Vec<Region>> {
         self.buf.extend_from_slice(samples);
-        let closed = self.vad.push(samples)?;
+        let closed = self.vad.push(&self.leveler.push(samples))?;
         let regions = closed
             .into_iter()
             .map(|r| self.cut(r.start, r.end))
@@ -84,7 +87,7 @@ impl RegionExtractor {
             track: self.track,
             start,
             end,
-            pcm: self.buf[a..b].to_vec(),
+            pcm: raise_quiet(&self.buf[a..b]).into_owned(),
         }
     }
 

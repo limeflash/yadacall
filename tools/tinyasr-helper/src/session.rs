@@ -94,6 +94,8 @@ fn detect(
     }
 }
 
+/// The words appear at once, and each finished sentence is heard again behind them: a live session
+/// now and then loses the first word of a sentence.
 struct Said {
     words: Vec<Word>,
     audio: Vec<f32>,
@@ -118,12 +120,16 @@ fn live(
         },
     )?;
     session.set_context_phrases(&words(open), 0.0);
+    let mut careful = Transcription::new(models, language, DEFAULT_BEAM)?;
+    careful.set_context_phrases(&words(open), 0.0);
+    let mut careful_words = Vec::new();
     let mut committed = Vec::new();
     let mut audio = Vec::new();
     let mut pcm = heard;
     loop {
         if !pcm.is_empty() {
             audio.extend_from_slice(&pcm);
+            careful.push(&pcm);
             let mut pending = None;
             for event in session.push(&pcm) {
                 match event {
@@ -147,6 +153,7 @@ fn live(
         if over {
             break;
         }
+        careful_words.extend(careful.by_ref().flatten());
         match queue.next() {
             Step::Audio(more) => pcm = more,
             Step::End => {
@@ -162,6 +169,11 @@ fn live(
             Event::Replace(words) => committed = words,
             Event::Partial { .. } | Event::Eou { .. } => {}
         }
+    }
+    careful.finish();
+    careful_words.extend(careful.flatten());
+    if careful_words.len() >= committed.len() {
+        committed = careful_words;
     }
     Ok(Some(Said {
         words: committed,
