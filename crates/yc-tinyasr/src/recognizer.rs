@@ -10,6 +10,11 @@ use crate::{HeardWord, Helper, Mode, Pack, Program, Reply, Request, join_words};
 
 const AUTO: &str = "auto";
 const MAX_CHUNK_MS: u64 = 25_000;
+const SAMPLE_RATE: f32 = 16_000.0;
+/// Seconds without a word that are listened to again: between words, and when there are none at all.
+/// In shorter audio the simpler search makes words up.
+const GAP: f32 = 3.0;
+const SILENT: f32 = 1.0;
 /// Far longer than a chunk takes, even on a busy computer.
 const TIMEOUT: Duration = Duration::from_secs(120);
 
@@ -56,16 +61,17 @@ impl TinyAsr {
             .ok_or_else(|| failed("the program did not start"))
     }
 
-    fn hear(&mut self, pcm: &[f32], language: &str) -> Result<Vec<HeardWord>> {
-        self.run(pcm, language).inspect_err(|_| self.running = None)
+    fn hear(&mut self, mode: Mode, pcm: &[f32], language: &str) -> Result<Vec<HeardWord>> {
+        self.run(mode, pcm, language)
+            .inspect_err(|_| self.running = None)
     }
 
-    fn run(&mut self, pcm: &[f32], language: &str) -> Result<Vec<HeardWord>> {
+    fn run(&mut self, mode: Mode, pcm: &[f32], language: &str) -> Result<Vec<HeardWord>> {
         let packs = self.packs.clone();
         let words = self.words.clone();
         let (helper, replies) = self.helper()?;
         let current = helper.open(&Request {
-            mode: Mode::File,
+            mode,
             packs: &packs,
             language,
             words: &words,
@@ -88,6 +94,37 @@ impl TinyAsr {
             }
         }
     }
+
+    /// Listens again to the parts without words: they may be unclear or in another language.
+    fn fill_gaps(&mut self, pcm: &[f32], words: Vec<HeardWord>) -> Result<Vec<HeardWord>> {
+        let mut filled = Vec::with_capacity(words.len());
+        let mut covered = 0.0;
+        for word in words {
+            filled.extend(self.hear_gap(pcm, covered, word.start)?);
+            covered = word.end.max(covered);
+            filled.push(word);
+        }
+        filled.extend(self.hear_gap(pcm, covered, pcm.len() as f32 / SAMPLE_RATE)?);
+        Ok(filled)
+    }
+
+    fn hear_gap(&mut self, pcm: &[f32], from: f32, to: f32) -> Result<Vec<HeardWord>> {
+        let sample = |at: f32| ((at * SAMPLE_RATE) as usize).min(pcm.len());
+        if to - from < GAP {
+            return Ok(Vec::new());
+        }
+        let gap = &pcm[sample(from)..sample(to)];
+        if gap.len() == pcm.len() {
+            return Ok(Vec::new());
+        }
+        let mut words = self.hear(Mode::Greedy, gap, AUTO)?;
+        words = self.fill_gaps(gap, words)?;
+        for word in &mut words {
+            word.start += from;
+            word.end += from;
+        }
+        Ok(words)
+    }
 }
 
 impl SpeechRecognizer for TinyAsr {
@@ -100,11 +137,15 @@ impl SpeechRecognizer for TinyAsr {
     }
 
     fn recognize(&mut self, pcm: &[f32], language: &str) -> Result<Vec<Recognized>> {
-        let mut words = self.hear(pcm, language)?;
+        let mut words = self.hear(Mode::File, pcm, language)?;
         if words.is_empty() && language != AUTO {
             // Told one language, the model is silent about every other.
-            words = self.hear(pcm, AUTO)?;
+            words = self.hear(Mode::File, pcm, AUTO)?;
         }
+        if words.is_empty() && pcm.len() as f32 >= SILENT * SAMPLE_RATE {
+            words = self.hear(Mode::Greedy, pcm, AUTO)?;
+        }
+        let words = self.fill_gaps(pcm, words)?;
         Ok(sentence(&words).into_iter().collect())
     }
 }

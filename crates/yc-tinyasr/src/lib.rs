@@ -32,6 +32,8 @@ pub enum Mode {
     Live,
     /// A finished recording, slower and more accurate.
     File,
+    /// A simpler search that still hears the unclear speech `File` gives up on.
+    Greedy,
 }
 
 #[derive(Debug, Clone, Serialize)]

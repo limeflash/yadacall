@@ -20,7 +20,7 @@ pub fn run(
 ) -> Result<Option<Reply>, String> {
     let mut heard = Vec::new();
     let mut over = false;
-    let language = if open.language == AUTO {
+    let mut language = if open.language == AUTO {
         match detect(library, open, queue, &mut heard, &mut over)? {
             Detected::Language(language) => language,
             Detected::Silence => {
@@ -39,8 +39,16 @@ pub fn run(
         pack_for(&open.packs, &language).ok_or_else(|| format!("no model for `{language}`"))?;
     let models = library.model(&pack.path, open.mode == Mode::Live)?;
     let words = match open.mode {
-        Mode::Live => live(&models, &language, open, queue, heard, over, &mut reply)?,
-        Mode::File => file(&models, &language, open, queue, heard, over)?,
+        Mode::Live => match live(&models, &language, open, queue, heard, over, &mut reply)? {
+            Some(said) if open.language == AUTO => {
+                let (words, spoken) = settle(library, open, queue, said, language)?;
+                language = spoken;
+                words
+            }
+            said => said.map(|said| said.words),
+        },
+        Mode::File => file(&models, &language, open, queue, heard, over, DEFAULT_BEAM)?,
+        Mode::Greedy => file(&models, &language, open, queue, heard, over, 1)?,
     };
     Ok(words.map(|words| Reply::Done {
         session: open.session,
@@ -69,7 +77,7 @@ fn detect(
     }
     let mut enough = DETECT_AFTER;
     loop {
-        while !*over && (open.mode == Mode::File || heard.len() < enough) {
+        while !*over && (open.mode != Mode::Live || heard.len() < enough) {
             match queue.next() {
                 Step::Audio(pcm) => heard.extend(pcm),
                 Step::End => *over = true,
@@ -86,6 +94,11 @@ fn detect(
     }
 }
 
+struct Said {
+    words: Vec<Word>,
+    audio: Vec<f32>,
+}
+
 fn live(
     models: &Rc<Models>,
     language: &str,
@@ -94,7 +107,7 @@ fn live(
     heard: Vec<f32>,
     mut over: bool,
     reply: &mut impl FnMut(Reply),
-) -> Result<Option<Vec<Word>>, String> {
+) -> Result<Option<Said>, String> {
     let started = Instant::now();
     let mut session = Session::new(
         models,
@@ -106,9 +119,11 @@ fn live(
     )?;
     session.set_context_phrases(&words(open), 0.0);
     let mut committed = Vec::new();
+    let mut audio = Vec::new();
     let mut pcm = heard;
     loop {
         if !pcm.is_empty() {
+            audio.extend_from_slice(&pcm);
             let mut pending = None;
             for event in session.push(&pcm) {
                 match event {
@@ -148,7 +163,36 @@ fn live(
             Event::Partial { .. } | Event::Eou { .. } => {}
         }
     }
-    Ok(Some(committed))
+    Ok(Some(Said {
+        words: committed,
+        audio,
+    }))
+}
+
+/// The language was guessed from the first moments. Now that all is said, a wrong guess shows,
+/// and the take is recognised again in the right language.
+fn settle(
+    library: &mut Library,
+    open: &Open,
+    queue: &Queue,
+    Said { words, audio }: Said,
+    guessed: String,
+) -> Result<(Option<Vec<Word>>, String), String> {
+    let spoken = library
+        .detect(&audio, &open.packs)?
+        .unwrap_or_else(|| guessed.clone());
+    if spoken == guessed && !words.is_empty() {
+        return Ok((Some(words), guessed));
+    }
+    let pack = pack_for(&open.packs, &spoken).ok_or_else(|| format!("no model for `{spoken}`"))?;
+    let models = library.model(&pack.path, false)?;
+    for beam in [DEFAULT_BEAM, 1] {
+        match file(&models, &spoken, open, queue, audio.clone(), true, beam)? {
+            Some(again) if again.is_empty() => {}
+            again => return Ok((again, spoken)),
+        }
+    }
+    Ok((Some(words), guessed))
 }
 
 fn file(
@@ -158,8 +202,9 @@ fn file(
     queue: &Queue,
     heard: Vec<f32>,
     mut over: bool,
+    beam: usize,
 ) -> Result<Option<Vec<Word>>, String> {
-    let mut transcription = Transcription::new(models, language, DEFAULT_BEAM)?;
+    let mut transcription = Transcription::new(models, language, beam)?;
     transcription.set_context_phrases(&words(open), 0.0);
     transcription.push(&heard);
     drop(heard);

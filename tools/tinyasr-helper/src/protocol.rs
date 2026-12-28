@@ -22,6 +22,7 @@ pub struct Load {
 pub enum Mode {
     Live,
     File,
+    Greedy,
 }
 
 #[derive(Deserialize)]
