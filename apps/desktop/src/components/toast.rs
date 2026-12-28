@@ -3,7 +3,12 @@ use rune::{El, Transition, el, row, text};
 use crate::state::{State, Toast};
 use crate::theme::{Ui, fonts, settle};
 
-pub fn toast(ui: Ui, toast: &Toast, lift: f32) -> El {
+pub enum Place {
+    Top(f32),
+    Bottom(f32),
+}
+
+pub fn toast(ui: Ui, toast: &Toast, place: Place) -> El {
     let mut card = row()
         .key("toast")
         .role("status")
@@ -32,8 +37,12 @@ pub fn toast(ui: Ui, toast: &Toast, lift: f32) -> El {
                 .on_press(|s: &mut State, tx: &mut rune::Tx| s.take_toast_action(tx)),
         );
     }
+    let (top, bottom) = match place {
+        Place::Top(gap) => (Some(gap), None),
+        Place::Bottom(gap) => (None, Some(gap)),
+    };
     el().key("toasts")
-        .pin(Some(24.0), None, Some(24.0), Some(lift))
+        .pin(Some(24.0), top, Some(24.0), bottom)
         .justify_center()
         .child(card)
 }

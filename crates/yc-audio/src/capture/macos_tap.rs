@@ -10,6 +10,11 @@
 //! getters for device name/uid/transport type — so the only `unsafe` left in this crate is the
 //! `extern "C"` IOProc entry point and one pointer read of the callback's `AudioBufferList`.
 //!
+//! # Silence
+//!
+//! `tapautostart` stays off: with it the device waits for the first sound of another program, and the
+//! supervisor takes the missing callbacks for a dead stream.
+//!
 //! # TCC behaviour
 //!
 //! The first capture makes macOS show the "System Audio Recording Only" prompt for the *hosting app*
@@ -119,7 +124,6 @@ impl Backend for TapBackend {
             &[
                 agg_keys::is_private(),
                 agg_keys::is_stacked(),
-                agg_keys::tap_auto_start(),
                 agg_keys::name(),
                 agg_keys::main_sub_device(),
                 agg_keys::uid(),
@@ -129,7 +133,6 @@ impl Backend for TapBackend {
             &[
                 cf::Boolean::value_true().as_type_ref(),
                 cf::Boolean::value_false(),
-                cf::Boolean::value_true(),
                 cf::str!(c"YadaCall system audio"),
                 &out_uid,
                 &cf::Uuid::new().to_cf_string(),
@@ -168,6 +171,10 @@ impl Backend for TapBackend {
             },
             info,
         ))
+    }
+
+    fn mute_until_allowed(&self) -> bool {
+        true
     }
 
     /// `<output uid>@<nominal rate>`: a Bluetooth headset switching A2DP ↔ HFP keeps its uid but

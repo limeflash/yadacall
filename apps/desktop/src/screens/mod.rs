@@ -14,7 +14,7 @@ use yc_app::api::{PendingRecovery, Source, ThemeChoice};
 use yc_core::meeting::MeetingId;
 
 use crate::components::shell::shell;
-use crate::components::toast::toast;
+use crate::components::toast::{Place, toast};
 use crate::state::{LibraryView, Line, Mark, MeetingTab, Phase, Search, SettingsTab, State};
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -273,8 +273,11 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         return el().w_full().h_full().fill(ui.c.bg);
     }
     if s.welcome.open {
-        return welcome::view(s, ui, cx)
-            .children(s.toast.as_ref().map(|shown| toast(ui, shown, 24.0)));
+        return welcome::view(s, ui, cx).children(
+            s.toast
+                .as_ref()
+                .map(|shown| toast(ui, shown, Place::Bottom(24.0))),
+        );
     }
     let mut layer = Vec::new();
     let screen = match s.route {
@@ -286,12 +289,12 @@ pub fn view(s: &State, cx: &mut Cx<State>) -> El {
         Route::Settings => settings::view(s, ui, &mut layer),
         Route::Dictation => dictation::view(s, ui),
     };
-    let lift = if s.route == Route::Meeting {
-        134.0
-    } else {
-        84.0
+    let place = match s.route {
+        Route::Meeting => Place::Bottom(134.0),
+        Route::Recording => Place::Top(54.0),
+        _ => Place::Bottom(84.0),
     };
     shell(s, ui, cx, screen)
-        .children(s.toast.as_ref().map(|shown| toast(ui, shown, lift)))
+        .children(s.toast.as_ref().map(|shown| toast(ui, shown, place)))
         .children(layer)
 }

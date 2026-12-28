@@ -438,6 +438,7 @@ impl Engine {
                 russian,
                 warned_drop: false,
                 silent_noticed: [false; 2],
+                devices: [None, None],
             };
             std::thread::Builder::new()
                 .name("yc-monitor".into())
@@ -824,6 +825,7 @@ struct Monitor {
     warned_drop: bool,
     /// Tracks the user was already told are silent (the recorder re-raises the warning).
     silent_noticed: [bool; 2],
+    devices: [Option<String>; 2],
 }
 
 impl Monitor {
@@ -866,6 +868,10 @@ impl Monitor {
         };
         match ev {
             RecorderEvent::DeviceChanged { track, device } => {
+                let before = self.devices[idx(track)].replace(device.clone());
+                if before.as_ref() == Some(&device) {
+                    return;
+                }
                 (self.notify)(
                     NoticeLevel::Info,
                     if ru {
@@ -913,17 +919,21 @@ impl Monitor {
             RecorderEvent::PermissionSuspected { track, .. } => {
                 (self.notify)(
                     NoticeLevel::Warning,
-                    if ru {
-                        format!(
-                            "Нет сигнала: {}. Проверьте разрешения YadaCall в системных настройках.",
-                            who(track)
-                        )
-                    } else {
-                        format!(
-                            "No signal from {}. Check YadaCall's permissions in system settings.",
-                            who(track)
-                        )
-                    },
+                    match (track, ru) {
+                        (TrackKind::Mic, true) => {
+                            "Микрофон молчит. Проверь доступ YadaCall к микрофону в настройках системы."
+                        }
+                        (TrackKind::Mic, false) => {
+                            "The microphone is silent. Check YadaCall's microphone access in system settings."
+                        }
+                        (TrackKind::System, true) => {
+                            "Собеседников пока не слышно. Если звонок уже идёт, проверь доступ YadaCall к звуку системы."
+                        }
+                        (TrackKind::System, false) => {
+                            "Nobody else is heard yet. If the call is on, check YadaCall's access to system audio."
+                        }
+                    }
+                    .to_owned(),
                 );
             }
             RecorderEvent::Error { track, message } => {
@@ -973,8 +983,10 @@ impl Monitor {
                     );
                 }
             }
-            RecorderEvent::TrackStarted { .. } | RecorderEvent::Paused | RecorderEvent::Resumed => {
+            RecorderEvent::TrackStarted { track, device } => {
+                self.devices[idx(track)] = Some(device);
             }
+            RecorderEvent::Paused | RecorderEvent::Resumed => {}
         }
     }
 }

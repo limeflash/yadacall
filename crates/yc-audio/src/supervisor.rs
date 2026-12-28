@@ -18,6 +18,8 @@ pub(crate) const RING_SAMPLES: usize = 1 << 19;
 
 /// A stream with no callbacks for this long is considered dead and rebuilt.
 const STALL_AFTER: Duration = Duration::from_secs(5);
+/// How long a stream that may lack its permission delivers pure zeros before it is opened again.
+const MUTE_AFTER: Duration = Duration::from_secs(5);
 /// How often the default device is re-resolved.
 const TARGET_POLL: Duration = Duration::from_secs(1);
 /// Pause between failed (re)open attempts.
@@ -32,6 +34,8 @@ pub(crate) struct StreamShared {
     pub dropped: AtomicU64,
     /// Number of data callbacks so far (stall detection).
     pub callbacks: AtomicU64,
+    /// Something other than digital silence has arrived.
+    pub heard: AtomicBool,
 }
 
 /// Producer end handed to a capture callback. Everything here is allocation- and lock-free.
@@ -49,6 +53,9 @@ impl Sink {
     #[inline]
     pub(crate) fn push_mono(&mut self, mono: &[f32]) {
         self.shared.callbacks.fetch_add(1, Ordering::Relaxed);
+        if !self.shared.heard.load(Ordering::Relaxed) && mono.iter().any(|s| *s != 0.0) {
+            self.shared.heard.store(true, Ordering::Relaxed);
+        }
         let n = mono.len().min(self.producer.slots());
         if n > 0
             && let Ok(chunk) = self.producer.write_chunk_uninit(n)
@@ -132,6 +139,11 @@ pub(crate) trait Backend {
         true
     }
 
+    /// Whether a stream opened without permission stays mute after the permission is given.
+    fn mute_until_allowed(&self) -> bool {
+        false
+    }
+
     /// Whether the source stops delivering during silence (WASAPI loopback), so the worker must
     /// synthesise silence from the wall clock.
     fn idle_fill(&self) -> bool {
@@ -167,6 +179,7 @@ pub(crate) fn supervise<B: Backend>(
     let mut ready = Some(ready);
     let mut last_error: Option<String> = None;
     let mut opened_before = false;
+    let mut heard = !backend.mute_until_allowed();
 
     while !stop.load(Ordering::Relaxed) {
         let (producer, consumer) = RingBuffer::<f32>::new(RING_SAMPLES);
@@ -209,6 +222,7 @@ pub(crate) fn supervise<B: Backend>(
                     let _ = r.send(Ok(device));
                 }
 
+                let opened_at = Instant::now();
                 let mut last_cb = 0;
                 let mut last_progress = Instant::now();
                 let mut last_poll = Instant::now();
@@ -224,6 +238,11 @@ pub(crate) fn supervise<B: Backend>(
                         last_progress = Instant::now();
                     } else if backend.stall_detect() && last_progress.elapsed() > STALL_AFTER {
                         tracing::warn!(?kind, "capture stream stalled; rebuilding");
+                        break;
+                    }
+                    heard |= shared.heard.load(Ordering::Relaxed);
+                    if !heard && opened_at.elapsed() > MUTE_AFTER {
+                        tracing::debug!(?kind, "nothing but digital silence yet; reopening");
                         break;
                     }
                     if last_poll.elapsed() >= TARGET_POLL {
