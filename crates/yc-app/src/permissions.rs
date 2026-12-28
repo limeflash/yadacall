@@ -148,6 +148,14 @@ pub fn probe_system_audio() -> Result<SystemAudioProbe> {
     }
 }
 
+/// Opens the pane where macOS keeps who may put text into other apps.
+pub fn open_accessibility_settings() {
+    #[cfg(target_os = "macos")]
+    let _ = std::process::Command::new("open")
+        .arg("x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")
+        .spawn();
+}
+
 /// Opens the OS privacy pane of a permission.
 pub fn open_system_settings(kind: PermissionKind) {
     #[cfg(target_os = "macos")]

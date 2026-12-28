@@ -44,10 +44,11 @@ pub fn view(s: &State, ui: Ui) -> El {
     col()
         .key("stage")
         .w_full()
-        .h(HEIGHT)
+        .min_h(HEIGHT)
         .shrink_by(0.0)
         .items_center()
         .pt(4.0)
+        .pb(16.0)
         .px(24.0)
         .child(key(s, ui))
         .child(
@@ -197,6 +198,10 @@ fn words(s: &State, ui: Ui) -> Vec<El> {
             hint(ui.tr(
                 "Включи YadaCall в «Универсальном доступе»",
                 "Turn YadaCall on under Accessibility",
+            )),
+            hint(ui.tr(
+                "Уже включён? Удали его из списка кнопкой «−» и добавь снова",
+                "Already on? Remove it from the list with “−” and add it again",
             )),
             el().pt(8.0).child(tiny_button(
                 ui,

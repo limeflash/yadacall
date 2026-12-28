@@ -137,6 +137,12 @@ pub const SCENES: &[Scene] = &[
         });
     }),
     ("dictation", |s| s.stage(State::open_dictation)),
+    ("dictation-locked", |s| {
+        s.stage(|s| {
+            s.open_dictation();
+            s.dictation.locked = true;
+        });
+    }),
     ("dictation-lavender", |s| {
         s.stage(|s| {
             s.pick_accent("#b8acf2");

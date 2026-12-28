@@ -15,8 +15,15 @@ use crate::api::{DictationPress, Settings};
 pub use yc_audio::Chime;
 pub use yc_dictation::{
     Access, Config, Dictation, Entry, Event, EventSink, History, Lone, Outcome, Problem,
-    SharedHistory, access, refresh_layout, request_access,
+    SharedHistory, access, refresh_layout,
 };
+
+/// Puts the app on the system's list and shows that list: the system's own question does not come
+/// when it already knows an earlier build.
+pub fn request_access() {
+    yc_dictation::request_access();
+    crate::permissions::open_accessibility_settings();
+}
 
 const HISTORY: &str = "dictation.json";
 

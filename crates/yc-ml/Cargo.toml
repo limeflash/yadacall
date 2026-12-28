@@ -12,13 +12,14 @@ cuda = ["ort/cuda"]
 [dependencies]
 yc-core.workspace = true
 tracing.workspace = true
-ort = { version = "2.0.0-rc.13" }
+# Without `copy-dylibs`: it does not know where Cargo 1.100 keeps the build output.
+ort = { version = "2.0.0-rc.13", default-features = false, features = ["std", "ndarray", "tracing", "download-binaries", "tls-native", "api-27"] }
 rustfft = "6.4"
 tokenizers = { version = "0.21.4", default-features = false, features = ["fancy-regex"] }
 num_cpus = "1.17"
 
 [target.'cfg(target_os = "macos")'.dependencies]
-ort = { version = "2.0.0-rc.13", features = ["coreml"] }
+ort = { version = "2.0.0-rc.13", default-features = false, features = ["coreml"] }
 
 [target.'cfg(target_os = "windows")'.dependencies]
-ort = { version = "2.0.0-rc.13", features = ["directml"] }
+ort = { version = "2.0.0-rc.13", default-features = false, features = ["directml"] }
