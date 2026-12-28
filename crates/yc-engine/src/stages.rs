@@ -25,6 +25,7 @@ use crate::jobs::JobPayload;
 use crate::meta::{SessionMeta, Source};
 use crate::participants::resolve_speakers;
 use crate::ports::SummaryInput;
+use crate::settings::MeetingLanguage;
 use crate::timeline::track_to_file_time;
 use crate::voices::VoiceEmailIndex;
 
@@ -326,11 +327,15 @@ impl Engine {
                 name,
             })
             .collect();
+        let language = match self.settings().summary_language {
+            MeetingLanguage::Auto => rec.meeting.language.clone(),
+            chosen => chosen.code().to_owned(),
+        };
         let input = SummaryInput {
             meeting_id: id,
             title: rec.meeting.title.clone(),
             started_at: rec.meeting.started_at,
-            language: rec.meeting.language.clone(),
+            language,
             duration_ms: rec.meeting.duration_ms,
             turns,
             participants,

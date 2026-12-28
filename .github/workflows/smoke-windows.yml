@@ -7,7 +7,7 @@ on:
     inputs:
       tag:
         description: Release tag to test
-        default: v0.1.1
+        default: v0.2.0
 
 jobs:
   smoke:
@@ -23,7 +23,7 @@ jobs:
         shell: pwsh
         run: |
           $exe = Get-ChildItem dl\*_x64-setup.exe | Select-Object -First 1
-          Start-Process $exe.FullName -ArgumentList '/S' -Wait
+          Start-Process $exe.FullName -ArgumentList '--quiet','--no-launch' -Wait
           Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter yadacall-desktop.exe | Select-Object FullName
       - name: Launch app and watch for 45 s
         shell: pwsh
@@ -35,6 +35,8 @@ jobs:
           Start-Sleep 45
           if ($p.HasExited) { "APP EXITED with code $($p.ExitCode)" } else { "APP STILL RUNNING"; Stop-Process $p -Force }
       - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.0
       - uses: Swatinem/rust-cache@v2
       - name: CLI probes (hw, devices, detect-call)
         shell: pwsh

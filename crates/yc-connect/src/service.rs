@@ -12,7 +12,7 @@ use tokio_util::sync::CancellationToken;
 
 use crate::agenda::merge_agenda;
 use crate::clock::Clock;
-use crate::detect::{CallSources, Detector};
+use crate::detect::{CallSources, DetectionScan, Detector, MicState};
 use crate::error::{ConnectError, ConnectResult};
 use crate::google::calendar::{CalendarClient, CalendarSync};
 use crate::google::oauth::DEFAULT_LOGIN_TIMEOUT;
@@ -71,11 +71,17 @@ pub struct RefreshReport {
     pub errors: Vec<(String, ConnectError)>,
 }
 
+/// How long a recorded call must be out of sight to count as over.
+const CALL_OVER_AFTER: chrono::Duration = chrono::Duration::seconds(20);
+
 struct State {
     scheduler: Scheduler,
     google_sync: HashMap<String, HashMap<String, CalendarSync>>,
     per_account: HashMap<String, Vec<AgendaEvent>>,
     recording: bool,
+    /// The call being recorded was seen holding the microphone, and since when it no longer does.
+    call_seen: bool,
+    call_gone: Option<DateTime<Utc>>,
 }
 
 struct Inner {
@@ -143,6 +149,8 @@ impl ConnectService {
                     google_sync: HashMap::new(),
                     per_account: HashMap::new(),
                     recording: false,
+                    call_seen: false,
+                    call_gone: None,
                 }),
                 wake: Notify::new(),
                 refresh_lock: tokio::sync::Mutex::new(()),
@@ -265,9 +273,29 @@ impl ConnectService {
         self.state().scheduler.note_recording(event_id, until);
     }
 
-    /// While the app itself records, the microphone is in use by definition: pause detection.
+    /// While the app itself records, no new call is announced; the recorded one is watched for its end.
     pub fn set_recording(&self, recording: bool) {
-        self.state().recording = recording;
+        let mut state = self.state();
+        if state.recording != recording {
+            state.recording = recording;
+            state.call_seen = false;
+            state.call_gone = None;
+        }
+    }
+
+    fn watch_recorded_call(&self, scan: &DetectionScan) {
+        let now = self.inner.clock.now();
+        let mut state = self.state();
+        if scan.call.is_some() {
+            state.call_seen = true;
+            state.call_gone = None;
+        } else if state.call_seen && scan.microphone != MicState::Unknown {
+            let gone = *state.call_gone.get_or_insert(now);
+            drop(state);
+            if now - gone >= CALL_OVER_AFTER {
+                self.publish(ConnectEvent::CallOver);
+            }
+        }
     }
 
     /// The merged agenda as of the last refresh.
@@ -435,7 +463,7 @@ impl ConnectService {
     }
 
     /// Runs call detection every `interval` until cancelled (the blocking OS probes run on the
-    /// blocking pool). Skipped while the app itself is recording.
+    /// blocking pool).
     pub fn start_detection<S>(
         &self,
         detector: Detector<S>,
@@ -472,9 +500,6 @@ impl ConnectService {
                     () = cancel.cancelled() => break,
                     _ = timer.tick() => {}
                 }
-                if svc.state().recording {
-                    continue;
-                }
                 let detector = detector.clone();
                 let scan =
                     tokio::task::spawn_blocking(move || detector.lock().ok().map(|d| d.scan()))
@@ -484,6 +509,10 @@ impl ConnectService {
                 let Some(scan) = scan else {
                     continue;
                 };
+                if svc.state().recording {
+                    svc.watch_recorded_call(&scan);
+                    continue;
+                }
                 let permission = scan
                     .call
                     .as_ref()

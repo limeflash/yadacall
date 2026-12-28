@@ -1,0 +1,3 @@
+"NSMicrophoneUsageDescription" = "YadaCall hears your voice while a call is recorded or you dictate. The sound and the text stay on this computer.";
+"NSAudioCaptureUsageDescription" = "YadaCall hears the other people in Zoom, Meet, Telegram and other programs to transcribe the call. Everything stays on this computer.";
+"NSAppleEventsUsageDescription" = "YadaCall looks at the tab addresses of the browser that is using the microphone to find the page of the call. Page contents are never read.";

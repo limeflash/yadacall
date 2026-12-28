@@ -3,6 +3,7 @@
 use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
+use yc_text::UserTerm;
 
 /// Key under which [`Settings`] is stored in the yc-store settings table.
 pub const SETTINGS_KEY: &str = "settings";
@@ -61,7 +62,7 @@ impl KeepAudio {
     }
 }
 
-/// Global shortcut accelerators (Tauri syntax); empty = unset.
+/// Global shortcut accelerators (`CmdOrCtrl+Shift+R`); empty = unset.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Hotkeys {
@@ -122,7 +123,9 @@ pub struct Settings {
     /// merged into one person.
     pub speaker_merge_similarity: f32,
     /// The user's own terms (product names, jargon) that the recogniser should spell correctly.
-    pub terms: Vec<String>,
+    pub terms: Vec<UserTerm>,
+    /// Language of the summaries; [`MeetingLanguage::Auto`] follows the call.
+    pub summary_language: MeetingLanguage,
 }
 
 impl Default for Settings {
@@ -146,6 +149,7 @@ impl Default for Settings {
             speaker_cluster_threshold: 0.55,
             speaker_merge_similarity: crate::diarize::DEFAULT_MERGE_SIMILARITY,
             terms: Vec::new(),
+            summary_language: MeetingLanguage::Auto,
         }
     }
 }

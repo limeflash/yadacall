@@ -1,0 +1,45 @@
+[package]
+name = "yc-app"
+description = "YadaCall application layer: backend over the engine, integrations, permissions and paths"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+yc-core.workspace = true
+yc-audio.workspace = true
+yc-connect = { path = "../yc-connect" }
+yc-dictation.workspace = true
+yc-engine.workspace = true
+yc-hub.workspace = true
+yc-llm.workspace = true
+yc-ml.workspace = true
+yc-store.workspace = true
+yc-text.workspace = true
+yc-tinyasr.workspace = true
+async-trait = "0.1"
+chrono.workspace = true
+fs2 = "0.4"
+image = { version = "0.25", default-features = false, features = ["jpeg"] }
+serde.workspace = true
+serde_json.workspace = true
+sys-locale = "0.3"
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+# Bookmark screenshots: macOS and Windows only (on Linux xcap needs PipeWire dev libs and Wayland capture is unreliable).
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+xcap = { version = "0.9.8", default-features = false }
+device_query = "4.0.1"
+
+[target.'cfg(target_os = "macos")'.dependencies]
+objc2 = "0.6"
+block2 = "0.6"
+objc2-foundation = { version = "0.3", default-features = false, features = ["NSString", "NSObject"] }
+
+[dev-dependencies]
+tempfile = "3"

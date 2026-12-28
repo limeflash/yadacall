@@ -20,7 +20,9 @@ pub use ollama::{
 };
 pub use openai::OpenAiCompatibleProvider;
 pub use rag::{Answer, AnswerCitation, ContextHit, EgressNote, answer_question, context_hit};
-pub use secrets::{delete as delete_secret, get as get_secret, set as set_secret};
+pub use secrets::{
+    delete as delete_secret, exists as has_secret, get as get_secret, set as set_secret,
+};
 pub use summary::{
     MeetingMetadata, SummaryInput, SummaryOptions, SummaryProgress, SummaryTemplate, SummaryTurn,
     summarize,

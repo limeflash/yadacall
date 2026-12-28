@@ -17,7 +17,7 @@ All on your computer: audio never leaves it — no bot in the call, no account, 
 
 <br>
 
-<a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/github/v/release/limeflash/yadacall?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=release" alt="Latest release"></a> <a href="https://github.com/limeflash/yadacall/releases"><img src="https://img.shields.io/github/downloads/limeflash/yadacall/total?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=downloads" alt="Downloads"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7dd3a0?style=flat-square&labelColor=1d1d22" alt="MIT license"></a> <img src="https://img.shields.io/badge/platforms-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-7dd3a0?style=flat-square&labelColor=1d1d22" alt="Platforms: macOS, Windows, Linux"> <img src="https://img.shields.io/badge/Rust%20%2B%20Tauri%202-7dd3a0?style=flat-square&labelColor=1d1d22&logo=rust&logoColor=white" alt="Rust and Tauri 2"> <img src="https://img.shields.io/badge/Svelte%205-7dd3a0?style=flat-square&labelColor=1d1d22&logo=svelte&logoColor=white" alt="Svelte 5">
+<a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/github/v/release/limeflash/yadacall?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=release" alt="Latest release"></a> <a href="https://github.com/limeflash/yadacall/releases"><img src="https://img.shields.io/github/downloads/limeflash/yadacall/total?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=downloads" alt="Downloads"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7dd3a0?style=flat-square&labelColor=1d1d22" alt="MIT license"></a> <img src="https://img.shields.io/badge/platforms-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-7dd3a0?style=flat-square&labelColor=1d1d22" alt="Platforms: macOS, Windows, Linux"> <img src="https://img.shields.io/badge/Rust%20%2B%20Rune-7dd3a0?style=flat-square&labelColor=1d1d22&logo=rust&logoColor=white" alt="Rust and Rune">
 
 <br>
 
@@ -28,7 +28,7 @@ All on your computer: audio never leaves it — no bot in the call, no account, 
 <br>
 
 <p align="center">
-  <img src="docs/assets/shot-recording.webp" alt="YadaCall during a call: timer, two tracks — microphone and Zoom audio, bookmarks and a live transcript" width="860">
+  <img src="docs/assets/shot-recording.webp" alt="YadaCall during a call: timer, two tracks — microphone and Zoom audio, bookmarks and a live transcript" width="620">
   <br>
   <sub>Screenshots show the Russian interface; the app is available in English too.</sub>
 </p>
@@ -52,7 +52,7 @@ No account, no telemetry, no bot in your call. The other side sees nothing — n
 <td width="33%" valign="top">
 
 **Light and open**<br>
-Rust and the system WebView — no Electron, ffmpeg or Python. Every meeting is a plain folder of files. Free, MIT.
+All Rust, with the interface drawn by the GPU — no browser inside, no Electron, ffmpeg or Python. Every meeting is a plain folder of files. Free, MIT.
 
 </td>
 </tr>
@@ -60,7 +60,7 @@ Rust and the system WebView — no Electron, ffmpeg or Python. Every meeting is 
 
 <table align="center">
 <tr align="center">
-<td><b>21&nbsp;MB</b><br><sub>macOS installer</sub></td>
+<td><b>83&nbsp;MB</b><br><sub>macOS installer, speech model included</sub></td>
 <td><b>20–26×</b><br><sub>faster than real time (Russian)</sub></td>
 <td><b>25</b><br><sub>languages, offline</sub></td>
 <td><b>0</b><br><sub>accounts, telemetry or bots</sub></td>
@@ -103,7 +103,8 @@ Several Google accounts at once — work and personal. A reminder 1, 2 or 5 minu
 
 <br>
 
-- **On-device transcription during the call** — GigaAM v3 for Russian (≈ 20–26× faster than real time on an M1 Pro), Parakeet v3 for 25 languages. Hit Stop and the text is ready in seconds; an hour of audio transcribed afterwards takes 2–3 minutes.
+- **Dictation in any app** — hold a key, speak, and the text lands at the cursor. Works offline, and the sound is never stored.
+- **On-device transcription during the call** — TinyASR is built in and works right away; add GigaAM v3 for Russian (≈ 20–26× faster than real time on an M1 Pro), or Parakeet and Fluid Speech Pro for 25 languages. Hit Stop and the text is ready in seconds; an hour of audio transcribed afterwards takes 2–3 minutes.
 - **Two tracks, no virtual drivers** — Core Audio taps on macOS, WASAPI loopback on Windows, PulseAudio/PipeWire on Linux. A recording survives an app crash (a couple of seconds lost at most) and swapping headphones mid-call. With Bluetooth headphones it records the built-in mic, so the call doesn't drop into low-quality headset mode.
 - **Term dictionary** — “Google Mit” → “Google Meet”, “jira” → “Jira”: a built-in list plus your own words. Filters for recognition “hallucinations” and echo.
 - **Warns about a silent track** — wrong mic, or the call moved to your phone.
@@ -134,6 +135,7 @@ YadaCall measures your CPU, memory and Neural Engine and predicts how each model
 
 | Model | Purpose | Forecast |
 |---|---|---|
+| TinyASR · 40 MB | Russian, Ukrainian, English | built in |
 | GigaAM v3 · ~230 MB | Russian transcription | ≈ 26× real time |
 | Parakeet TDT v3 | 25 languages | ≈ 22× real time |
 | Gemma 4 E2B · ~2.8 GB | summaries on your computer | ≈ 39 tok/s · 3.5 of 16 GB |
@@ -149,7 +151,7 @@ Everything inside the “Your computer” box happens locally. Only text can go 
 flowchart LR
     subgraph PC["Your computer — all of this happens locally"]
         direction LR
-        REC["Two tracks<br/>microphone: me<br/>call audio: others"] --> ASR["Live transcription<br/>Silero VAD +<br/>GigaAM v3 / Parakeet v3"]
+        REC["Two tracks<br/>microphone: me<br/>call audio: others"] --> ASR["Live transcription<br/>Silero VAD +<br/>TinyASR / GigaAM v3 / Parakeet"]
         ASR --> SPK["Who is speaking<br/>CAM++"]
         SPK --> SUM["Summary, decisions, tasks<br/>Gemma 4 · llama.cpp"]
         SUM --> FILES["Meeting folder<br/>text · summary · audio<br/>+ search across all meetings"]
@@ -179,22 +181,27 @@ Download the file for your system from the [Releases](https://github.com/limefla
 | System | File | Notes |
 |---|---|---|
 | **macOS** 14.2+ (Apple Silicon) | `YadaCall_*_aarch64.dmg` | The build isn't signed with an Apple certificate yet: on first launch right-click the app → “Open”, or run `xattr -dr com.apple.quarantine /Applications/YadaCall.app`. |
-| **Windows** 10/11 x64 | `YadaCall_*_x64-setup.exe` or `.msi` | SmartScreen will warn about an unknown publisher: “More info” → “Run anyway”. |
-| **Linux** x64 (Ubuntu 24.04+ and similar) | `.AppImage` or `.deb` | Needs PulseAudio or PipeWire. |
+| **Windows** 10/11 x64 | `YadaCall_*_x64-setup.exe` | SmartScreen will warn about an unknown publisher: “More info” → “Run anyway”. |
+| **Linux** x64 (Ubuntu 24.04+ and similar) | `.AppImage` or `.deb` | Needs PulseAudio or PipeWire. Only the `.AppImage` updates itself; with the `.deb` the app points you to the download. |
 
-Models are downloaded on first launch (transcription ≈ 230 MB; Gemma 4 E2B for local summaries ≈ 2.8 GB — optional). Updates arrive inside the app.
+Transcription works right after installing, with nothing to download. More accurate models and Gemma 4 E2B for local summaries (≈ 2.8 GB) are optional. Updates arrive inside the app.
+
+> [!IMPORTANT]
+> **Moving from 0.1.x to 0.2 is a manual step, once:** download the installer and install it over the old version. Your calls, settings and models stay. After that, updates arrive by themselves again. On Windows, then remove the previous version in “Installed apps”; on Linux, remove the old `.deb` package. When removing it, do not agree to delete the app data.
 
 > [!NOTE]
 > Google Calendar sign-in is currently in testing mode on Google's side (a limited set of accounts). Everyone else can subscribe to a calendar via an ICS link — that works for everyone.
 
 ## Under the hood
 
-**Stack:** Rust · Tauri 2 · Svelte 5 · ONNX Runtime · llama.cpp · SQLite (FTS5 + sqlite-vec). Builds for all three OSes run in GitHub Actions.
+**Stack:** Rust · [Rune](https://github.com/anomalyco/rune) · ONNX Runtime · llama.cpp · SQLite (FTS5 + sqlite-vec). Builds for all three OSes run in GitHub Actions.
 
 | Job | Model | Author |
 |---|---|---|
+| Transcription out of the box | **[TinyASR](https://github.com/dkaraush/tinyasr)** | dkaraush |
 | Russian transcription | **GigaAM v3** | Sber |
-| Transcription, 25 European languages | **Parakeet TDT v3** | NVIDIA |
+| Transcription, 25 European languages | **Parakeet TDT v3**, Parakeet Ultra | NVIDIA, Moondream |
+| Transcription, 25 European languages | **Fluid Speech Pro** | FluidVoice |
 | Speech boundaries | **Silero VAD** | Silero |
 | Who is speaking | **CAM++** | 3D-Speaker |
 | Search by meaning | **multilingual-E5** | Microsoft |
@@ -209,7 +216,7 @@ Models are downloaded on first launch (transcription ≈ 230 MB; Gemma 4 E2B for
 
 | Path | What's inside |
 |---|---|
-| `apps/desktop` | Tauri 2 shell + Svelte 5 UI |
+| `apps/desktop` | the app and its interface, on Rune |
 | `apps/cli` | command-line version on the same engine |
 | `crates/yc-audio` | audio capture, resampling, crash-safe recording |
 | `crates/yc-ml` | ONNX adapters: VAD, transcription, speakers, embeddings |
@@ -217,6 +224,9 @@ Models are downloaded on first launch (transcription ≈ 230 MB; Gemma 4 E2B for
 | `crates/yc-store` | SQLite index: full-text and vectors |
 | `crates/yc-hub` | model catalog, hardware probe, downloader |
 | `crates/yc-engine` | orchestration: recording, live transcription, job queue |
+| `crates/yc-dictation` | dictation: the key, short recordings, pasting text |
+| `crates/yc-app` | the layer between the engine and the interface |
+| `tools/tinyasr-helper` | the separate TinyASR program (GPL-3.0) |
 | `site/` | Astro landing page ([limeflash.github.io/yadacall](https://limeflash.github.io/yadacall/en/)) |
 
 </details>
@@ -251,11 +261,12 @@ No telemetry, no analytics, no account. More in the [privacy policy](https://lim
 ## Build from source
 
 ```bash
-git clone https://github.com/limeflash/yadacall && cd yadacall/apps/desktop
-pnpm install && pnpm tauri build --bundles app
+git clone https://github.com/limeflash/yadacall && cd yadacall
+./scripts/tinyasr.sh
+cargo run --release -p yadacall-desktop
 ```
 
-You need Rust (the version is pinned in `rust-toolchain.toml`), Node LTS and pnpm; no C++ toolchain required.
+You only need Rust (the version is pinned in `rust-toolchain.toml`). On Linux, also `libasound2-dev libpulse-dev libxkbcommon-dev libwayland-dev`. Building an installer is described in [docs/RELEASING.md](docs/RELEASING.md).
 
 **CLI** for experiments:
 
@@ -271,4 +282,6 @@ Commands: `transcribe`, `bench-asr`, `models`, `hw`, `summarize`, `record`, `goo
 
 ## License
 
-[MIT](LICENSE) — free and open source.
+[MIT](LICENSE) — free and open source. The app ships with a separate program, `yadacall-tinyasr`, that runs the TinyASR model under GPL-3.0; its source is in [`tools/tinyasr-helper`](tools/tinyasr-helper).
+
+Fluid Speech Pro by FluidVoice. Built on NVIDIA Parakeet TDT 0.6B v3 and Moondream Parakeet Ultra (CC BY 4.0).

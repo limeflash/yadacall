@@ -292,6 +292,7 @@ mod tests {
                 ConnectEvent::AccountAuthExpired { .. } => "expired",
                 ConnectEvent::AgendaChanged => "changed",
                 ConnectEvent::CallDetected { .. } => "detected",
+                ConnectEvent::CallOver => "over",
             })
             .collect()
     }

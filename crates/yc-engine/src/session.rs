@@ -557,12 +557,15 @@ impl Engine {
         let session = self.take_session()?;
         let id = session.id;
         let dir = session.dir.clone();
-        self.blocking(move |_| {
-            drop(session); // stops threads and capture
-            let _ = std::fs::remove_dir_all(&dir);
-            Ok(())
-        })
-        .await?;
+        let removed = self
+            .blocking(move |_| {
+                drop(session); // stops threads and capture
+                let _ = std::fs::remove_dir_all(&dir);
+                Ok(())
+            })
+            .await;
+        self.inflight_remove(id);
+        removed?;
         self.emit(EngineEvent::Recorder {
             meeting: id,
             state: RecorderState::Cancelled,
@@ -577,6 +580,13 @@ impl Engine {
     /// [`Engine::wait_ready`].
     pub async fn stop_recording(self: &Arc<Self>) -> Result<MeetingId> {
         let session = self.take_session()?;
+        let id = session.id;
+        let saved = self.save_session(session).await;
+        self.inflight_remove(id);
+        saved.map(|()| id)
+    }
+
+    async fn save_session(self: &Arc<Self>, session: Session) -> Result<()> {
         let id = session.id;
         let finished = self.blocking(move |e| e.finish_session(session)).await;
         let finished = match finished {
@@ -607,8 +617,7 @@ impl Engine {
                 &format!("Could not save the meeting: {e}. The audio is safe; recover it from the main screen."),
             );
         }
-        saved?;
-        Ok(id)
+        saved.map(|_| ())
     }
 
     fn active_guard(&self) -> Result<std::sync::MutexGuard<'_, Option<Session>>> {
@@ -617,8 +626,15 @@ impl Engine {
             .map_err(|_| Error::Storage("session lock poisoned".into()))
     }
 
+    /// The recording stays in flight until its caller is done with it, so that nobody takes it for
+    /// an unfinished one.
     fn take_session(&self) -> Result<Session> {
-        self.active_guard()?.take().ok_or_else(not_recording)
+        let mut active = self.active_guard()?;
+        let session = active.take().ok_or_else(not_recording)?;
+        if let Ok(mut inflight) = self.inflight.lock() {
+            inflight.insert(session.id);
+        }
+        Ok(session)
     }
 
     /// Stops capture and drains live transcription. Blocking.

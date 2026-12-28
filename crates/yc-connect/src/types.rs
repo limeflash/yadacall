@@ -200,4 +200,6 @@ pub enum ConnectEvent {
     AgendaChanged,
     /// A call was noticed that no reminder has covered.
     CallDetected { call: DetectedCall },
+    /// The call being recorded is out of sight; repeated with every look until recording stops.
+    CallOver,
 }

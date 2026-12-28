@@ -1,10 +1,11 @@
 /target
+/dist
 node_modules/
-/apps/desktop/ui/dist
-/apps/desktop/src-tauri/gen
 .DS_Store
 *.pcm
 /models-cache
 .env
 /site/dist
 /site/.astro
+**/target/
+/tools/tinyasr-helper/dist

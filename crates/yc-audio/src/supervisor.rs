@@ -41,6 +41,10 @@ pub(crate) struct Sink {
 }
 
 impl Sink {
+    pub(crate) fn new(producer: Producer<f32>, shared: Arc<StreamShared>) -> Self {
+        Self { producer, shared }
+    }
+
     /// Pushes already-mono samples.
     #[inline]
     pub(crate) fn push_mono(&mut self, mono: &[f32]) {
@@ -167,10 +171,7 @@ pub(crate) fn supervise<B: Backend>(
     while !stop.load(Ordering::Relaxed) {
         let (producer, consumer) = RingBuffer::<f32>::new(RING_SAMPLES);
         let shared = Arc::new(StreamShared::default());
-        let sink = Sink {
-            producer,
-            shared: Arc::clone(&shared),
-        };
+        let sink = Sink::new(producer, Arc::clone(&shared));
 
         match backend.open(sink) {
             Ok((guard, info)) => {

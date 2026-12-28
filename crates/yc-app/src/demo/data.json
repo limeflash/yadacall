@@ -1,0 +1,2018 @@
+{
+ "today": "2026-10-12",
+ "meetings": [
+  {
+   "id": "0199d0a0-0000-7000-8000-000000000002",
+   "title": "Синк по запуску онбординга",
+   "start": "2026-10-12T11:02:00",
+   "durationSec": 2832,
+   "status": "ready",
+   "snippet": "Релиз переносим на 24 октября, экран разрешений — после первого звонка",
+   "audioNote": null,
+   "hasAudio": true,
+   "participants": [
+    {
+     "key": "me",
+     "name": "Вы"
+    },
+    {
+     "key": "s1",
+     "name": "Аня"
+    },
+    {
+     "key": "s2",
+     "name": "Борис"
+    },
+    {
+     "key": "s3",
+     "name": "Вика"
+    },
+    {
+     "key": "s4",
+     "name": ""
+    }
+   ],
+   "turns": [
+    [
+     "me",
+     4,
+     80,
+     "Всем привет. Сегодня коротко: сроки онбординга, экран разрешений и тексты приветствия."
+    ],
+    [
+     "s1",
+     80,
+     312,
+     "По срокам всё упирается в прогресс онбординга — без него мы не помним, где человек остановился."
+    ],
+    [
+     "s3",
+     312,
+     340,
+     "Честно, к семнадцатому эндпоинт не успеваю. Реально — двадцать первое, плюс пара дней на тесты."
+    ],
+    [
+     "me",
+     340,
+     405,
+     "Тогда двигаем релиз на двадцать четвёртое. Возражения есть?"
+    ],
+    [
+     "s2",
+     405,
+     760,
+     "Мне так даже удобнее — успею собрать билд с новым порядком экранов."
+    ],
+    [
+     "s1",
+     760,
+     785,
+     "И давайте уберём экран разрешений со старта. Людей пугает микрофон до того, как они вообще кому-то позвонили."
+    ],
+    [
+     "me",
+     785,
+     1812,
+     "Согласен. Показываем после первого звонка — макеты обновлю я."
+    ],
+    [
+     "s4",
+     1812,
+     1998,
+     "Можно уточню — а пуши после онбординга тоже переезжают на двадцать четвёртое?"
+    ],
+    [
+     "s1",
+     1998,
+     2832,
+     "Тексты приветствий доведу до четверга и скину в канал."
+    ]
+   ],
+   "bookmarks": [
+    {
+     "atSec": 760,
+     "label": "экран разрешений"
+    }
+   ],
+   "summary": {
+    "about": [
+     "Релиз нового онбординга переносим с 17 на 24 октября: бэкенд не успевает с эндпоинтом прогресса, а без него приложение не помнит, где человек остановился.",
+     "Экран разрешений уходит со старта — покажем его после первого звонка. Два варианта приветствия проверим A/B-тестом на 10% новых."
+    ],
+    "decisions": [
+     {
+      "text": "Релиз — 24 октября вместо 17-го",
+      "atSec": 312
+     },
+     {
+      "text": "Экран разрешений — после первого звонка",
+      "atSec": 760
+     },
+     {
+      "text": "Два приветствия — в A/B-тест на 10% новых",
+      "atSec": 1265
+     }
+    ],
+    "tasks": [
+     {
+      "text": "Обновить макеты экрана разрешений",
+      "owner": "me",
+      "due": "2026-10-15",
+      "atSec": 785,
+      "done": true
+     },
+     {
+      "text": "Собрать билд с новым порядком экранов",
+      "owner": "s2",
+      "due": "2026-10-16",
+      "atSec": 405,
+      "done": false
+     },
+     {
+      "text": "Финальные тексты приветствий",
+      "owner": "s1",
+      "due": "2026-10-17",
+      "atSec": 1998,
+      "done": false
+     },
+     {
+      "text": "Эндпоинт прогресса онбординга",
+      "owner": "s3",
+      "due": "2026-10-21",
+      "atSec": 312,
+      "done": false
+     }
+    ],
+    "openQuestions": [
+     {
+      "text": "Нужен ли отдельный онбординг для iPad?",
+      "atSec": 2530
+     }
+    ],
+    "model": "anthropic:claude-sonnet-5-6"
+   }
+  },
+  {
+   "id": "0199d0a0-0000-7000-8000-000000000003",
+   "title": "Стендап дизайн-команды",
+   "start": "2026-10-12T10:00:00",
+   "durationSec": 840,
+   "status": {
+    "processing": 0.75
+   },
+   "snippet": "Распознаю локально",
+   "audioNote": null,
+   "hasAudio": true,
+   "participants": [
+    {
+     "key": "me",
+     "name": "Вы"
+    },
+    {
+     "key": "them",
+     "name": "Собеседник"
+    }
+   ],
+   "turns": [],
+   "bookmarks": [],
+   "summary": null
+  },
+  {
+   "id": "0199d0a0-0000-7000-8000-000000000004",
+   "title": "1:1 с Аней",
+   "start": "2026-10-09T16:00:00",
+   "durationSec": 1860,
+   "status": "ready",
+   "snippet": "Рост до лида; ревью портфолио — раз в месяц",
+   "audioNote": null,
+   "hasAudio": true,
+   "participants": [
+    {
+     "key": "me",
+     "name": "Вы"
+    },
+    {
+     "key": "s1",
+     "name": "Аня"
+    }
+   ],
+   "turns": [
+    [
+     "s1",
+     5,
+     120,
+     "Хочу поговорить про рост до лида — что мне для этого нужно показать?"
+    ],
+    [
+     "me",
+     120,
+     260,
+     "Давай разберём: ревью портфолио раз в месяц и один проект, который ты ведёшь целиком."
+    ],
+    [
+     "s1",
+     260,
+     330,
+     "Хорошо, тогда в ноябре беру редизайн настроек."
+    ]
+   ],
+   "bookmarks": [],
+   "summary": {
+    "about": [
+     "Обсудили путь к лиду: нужен один самостоятельный проект и регулярное ревью портфолио."
+    ],
+    "decisions": [
+     {
+      "text": "Ревью портфолио — раз в месяц",
+      "atSec": 120
+     }
+    ],
+    "tasks": [
+     {
+      "text": "Подготовить план проекта на ноябрь",
+      "owner": "s1",
+      "due": "2026-10-16",
+      "atSec": 260,
+      "done": true
+     }
+    ],
+    "openQuestions": [],
+    "model": "local:gemma-4-e4b-q4-0"
+   }
+  },
+  {
+   "id": "0199d0a0-0000-7000-8000-000000000005",
+   "title": "Планирование спринта 43",
+   "start": "2026-10-09T10:00:00",
+   "durationSec": 4320,
+   "status": "ready",
+   "snippet": "Взяли 23 задачи; редизайн настроек — в следующий спринт",
+   "audioNote": null,
+   "hasAudio": true,
+   "participants": [
+    {
+     "key": "me",
+     "name": "Вы"
+    },
+    {
+     "key": "s1",
+     "name": "Аня"
+    },
+    {
+     "key": "s2",
+     "name": "Борис"
+    }
+   ],
+   "turns": [
+    [
+     "s2",
+     10,
+     200,
+     "По оценкам у нас получается двадцать три задачи, больше не влезет."
+    ],
+    [
+     "me",
+     200,
+     330,
+     "Редизайн настроек переносим в следующий спринт, берём онбординг."
+    ]
+   ],
+   "bookmarks": [],
+   "summary": {
+    "about": [
+     "Спринт 43 заполнен: 23 задачи. Редизайн настроек перенесён."
+    ],
+    "decisions": [
+     {
+      "text": "Спринт — 23 задачи",
+      "atSec": 200
+     },
+     {
+      "text": "Редизайн настроек — в следующий спринт",
+      "atSec": 330
+     }
+    ],
+    "tasks": [
+     {
+      "text": "Разбить онбординг на подзадачи",
+      "owner": "me",
+      "due": "2026-10-12",
+      "atSec": 330,
+      "done": true
+     }
+    ],
+    "openQuestions": [],
+    "model": "local:gemma-4-e4b-q4-0"
+   }
+  },
+  {
+   "id": "0199d0a0-0000-7000-8000-000000000006",
+   "title": "Звонок с юристом по договору",
+   "start": "2026-10-08T17:00:00",
+   "durationSec": 1320,
+   "status": "ready",
+   "snippet": "Правки в пункт 4.2 об интеллектуальной собственности, ответ до пятницы",
+   "audioNote": null,
+   "hasAudio": true,
+   "participants": [
+    {
+     "key": "me",
+     "name": "Вы"
+    },
+    {
+     "key": "them",
+     "name": "Юрист"
+    }
+   ],
+   "turns": [
+    [
+     "them",
+     8,
+     150,
+     "В пункте 4.2 права на интеллектуальную собственность переходят целиком — это стоит смягчить."
+    ],
+    [
+     "me",
+     150,
+     230,
+     "Хорошо, пришлите правки, я отвечу до пятницы."
+    ]
+   ],
+   "bookmarks": [],
+   "summary": {
+    "about": [
+     "Юрист предложил смягчить пункт 4.2 об интеллектуальной собственности."
+    ],
+    "decisions": [
+     {
+      "text": "Правим пункт 4.2",
+      "atSec": 150
+     }
+    ],
+    "tasks": [
+     {
+      "text": "Ответить юристу по пункту 4.2",
+      "owner": "me",
+      "due": "2026-10-09",
+      "atSec": 230,
+      "done": true
+     }
+    ],
+    "openQuestions": [],
+    "model": "local:gemma-4-e4b-q4-0"
+   }
+  },
+  {
+   "id": "0199d0a0-0000-7000-8000-000000000007",
+   "title": "Ретро спринта 41",
+   "start": "2026-10-02T15:00:00",
+   "durationSec": 2700,
+   "status": "ready",
+   "snippet": "Ревью макетов — раньше, созвонов в пятницу — меньше",
+   "audioNote": "аудио удалено через 7 дней, текст и итоги остались",
+   "hasAudio": false,
+   "participants": [
+    {
+     "key": "me",
+     "name": "Вы"
+    },
+    {
+     "key": "s1",
+     "name": "Аня"
+    },
+    {
+     "key": "s2",
+     "name": "Борис"
+    }
+   ],
+   "turns": [
+    [
+     "s1",
+     12,
+     120,
+     "Ревью макетов приходило в последний день, давайте раньше."
+    ],
+    [
+     "s2",
+     120,
+     200,
+     "И созвонов по пятницам стало слишком много."
+    ]
+   ],
+   "bookmarks": [],
+   "summary": {
+    "about": [
+     "Ретро спринта 41: ревью макетов делаем раньше, пятничные созвоны сокращаем."
+    ],
+    "decisions": [
+     {
+      "text": "Ревью макетов — в середине спринта",
+      "atSec": 120
+     }
+    ],
+    "tasks": [],
+    "openQuestions": [],
+    "model": "local:gemma-4-e4b-q4-0"
+   }
+  },
+  {
+   "id": "0199d0a0-0000-7000-8000-000000000008",
+   "title": "Планирование онбординга",
+   "start": "2026-09-28T14:00:00",
+   "durationSec": 3000,
+   "status": "ready",
+   "snippet": "Микрофон спрашиваем сразу на старте",
+   "audioNote": null,
+   "hasAudio": true,
+   "participants": [
+    {
+     "key": "me",
+     "name": "Вы"
+    },
+    {
+     "key": "s2",
+     "name": "Борис"
+    }
+   ],
+   "turns": [
+    [
+     "s2",
+     1090,
+     1130,
+     "Микрофон спрашиваем сразу, иначе первый звонок сломается."
+    ]
+   ],
+   "bookmarks": [],
+   "summary": {
+    "about": [
+     "Планирование онбординга: решили спрашивать разрешение на микрофон на первом экране."
+    ],
+    "decisions": [
+     {
+      "text": "Микрофон — сразу на старте",
+      "atSec": 1102
+     }
+    ],
+    "tasks": [],
+    "openQuestions": [],
+    "model": "local:gemma-4-e4b-q4-0"
+   }
+  }
+ ],
+ "ask": {
+  "question": "Что мы решили про экран разрешений за последний месяц?",
+  "answer": "Решение менялось дважды. 28 сентября договорились спрашивать микрофон сразу на старте [1]. 12 октября передумали: экран разрешений теперь после первого звонка — людей пугал запрос до того, как они кому-то позвонили [2]. Макеты обновляешь ты, до 15 октября [3].",
+  "citations": [
+   {
+    "n": 1,
+    "meeting": "0199d0a0-0000-7000-8000-000000000008",
+    "atSec": 1102,
+    "speaker": "Борис",
+    "quote": "Микрофон спрашиваем сразу, иначе первый звонок сломается"
+   },
+   {
+    "n": 2,
+    "meeting": "0199d0a0-0000-7000-8000-000000000002",
+    "atSec": 760,
+    "speaker": "Аня",
+    "quote": "Людей пугает микрофон до того, как они вообще позвонили"
+   },
+   {
+    "n": 3,
+    "meeting": "0199d0a0-0000-7000-8000-000000000002",
+    "atSec": 785,
+    "speaker": "Вы",
+    "quote": "Показываем после первого звонка — макеты обновлю я"
+   }
+  ],
+  "excerpts": 6
+ },
+ "models": [
+  {
+   "id": "tinyasr-en-ru-uk",
+   "kind": "asr",
+   "name": "TinyASR",
+   "sizeBytes": 39930656,
+   "blurb": "Встроенная модель: русский, украинский и английский. Работает сразу, без скачивания.",
+   "installed": true,
+   "active": true,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "ru",
+    "uk",
+    "en"
+   ],
+   "tags": [
+    "tiny",
+    "builtin"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": true,
+   "qualityRank": 70
+  },
+  {
+   "id": "tinyasr-tr-az",
+   "kind": "asr",
+   "name": "TinyASR tr, az",
+   "sizeBytes": 31313514,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": true,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "tr",
+    "az"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-en-es-it-pt",
+   "kind": "asr",
+   "name": "TinyASR en, es, it, pt",
+   "sizeBytes": 32201841,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "en",
+    "es",
+    "it",
+    "pt"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-fr-de",
+   "kind": "asr",
+   "name": "TinyASR fr, de",
+   "sizeBytes": 32274593,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "fr",
+    "de"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-pl-cs-sk",
+   "kind": "asr",
+   "name": "TinyASR pl, cs, sk",
+   "sizeBytes": 31813790,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "pl",
+    "cs",
+    "sk"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-zh",
+   "kind": "asr",
+   "name": "TinyASR zh",
+   "sizeBytes": 37248441,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "zh"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-kk-ky",
+   "kind": "asr",
+   "name": "TinyASR kk, ky",
+   "sizeBytes": 37766871,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "kk",
+    "ky"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-be",
+   "kind": "asr",
+   "name": "TinyASR be",
+   "sizeBytes": 36771925,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "be"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-uz",
+   "kind": "asr",
+   "name": "TinyASR uz",
+   "sizeBytes": 34192850,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "uz"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-ka-hy",
+   "kind": "asr",
+   "name": "TinyASR ka, hy",
+   "sizeBytes": 36813389,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "ka",
+    "hy"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-tg",
+   "kind": "asr",
+   "name": "TinyASR tg",
+   "sizeBytes": 36742404,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "tg"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-tk",
+   "kind": "asr",
+   "name": "TinyASR tk",
+   "sizeBytes": 36778359,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "tk"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-tt-ba",
+   "kind": "asr",
+   "name": "TinyASR tt, ba",
+   "sizeBytes": 37754690,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "tt",
+    "ba"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-nl-sv-no-da-is-af",
+   "kind": "asr",
+   "name": "TinyASR nl, sv, no, da, is, af",
+   "sizeBytes": 38278216,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "nl",
+    "sv",
+    "no",
+    "da",
+    "is",
+    "af"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-hu-fi-et",
+   "kind": "asr",
+   "name": "TinyASR hu, fi, et",
+   "sizeBytes": 37774766,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "hu",
+    "fi",
+    "et"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-lt-lv",
+   "kind": "asr",
+   "name": "TinyASR lt, lv",
+   "sizeBytes": 36807639,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "lt",
+    "lv"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-ro-sq",
+   "kind": "asr",
+   "name": "TinyASR ro, sq",
+   "sizeBytes": 36809390,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "ro",
+    "sq"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-bg-sr-hr-bs-sl-mk",
+   "kind": "asr",
+   "name": "TinyASR bg, sr, hr, bs, sl, mk",
+   "sizeBytes": 36792926,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "bg",
+    "sr",
+    "hr",
+    "bs",
+    "sl",
+    "mk"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-el",
+   "kind": "asr",
+   "name": "TinyASR el",
+   "sizeBytes": 35845004,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "el"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-ja",
+   "kind": "asr",
+   "name": "TinyASR ja",
+   "sizeBytes": 38764152,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "ja"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-ko",
+   "kind": "asr",
+   "name": "TinyASR ko",
+   "sizeBytes": 37771646,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "ko"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-yue",
+   "kind": "asr",
+   "name": "TinyASR yue",
+   "sizeBytes": 39728127,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "yue"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-vi",
+   "kind": "asr",
+   "name": "TinyASR vi",
+   "sizeBytes": 36794081,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "vi"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-th-lo",
+   "kind": "asr",
+   "name": "TinyASR th, lo",
+   "sizeBytes": 36804890,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "th",
+    "lo"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-en-km",
+   "kind": "asr",
+   "name": "TinyASR km",
+   "sizeBytes": 30127841,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "km"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-my",
+   "kind": "asr",
+   "name": "TinyASR my",
+   "sizeBytes": 35838550,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "my"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-id-ms",
+   "kind": "asr",
+   "name": "TinyASR id, ms",
+   "sizeBytes": 31307751,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "id",
+    "ms"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-mn",
+   "kind": "asr",
+   "name": "TinyASR mn",
+   "sizeBytes": 36715471,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "mn"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-ar",
+   "kind": "asr",
+   "name": "TinyASR ar",
+   "sizeBytes": 31288207,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "ar"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-he",
+   "kind": "asr",
+   "name": "TinyASR he",
+   "sizeBytes": 37799563,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "he"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-fa",
+   "kind": "asr",
+   "name": "TinyASR fa",
+   "sizeBytes": 35815700,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "fa"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-ku",
+   "kind": "asr",
+   "name": "TinyASR ku",
+   "sizeBytes": 36787172,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "ku"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-hi-mr-ur",
+   "kind": "asr",
+   "name": "TinyASR hi, mr, ur",
+   "sizeBytes": 31845599,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "hi",
+    "mr",
+    "ur"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-bn",
+   "kind": "asr",
+   "name": "TinyASR bn",
+   "sizeBytes": 35834382,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "bn"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-gu-bn-pa-si-or-as",
+   "kind": "asr",
+   "name": "TinyASR gu, pa, si, or, as",
+   "sizeBytes": 38290793,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "gu",
+    "pa",
+    "si",
+    "or",
+    "as"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-ta-te-kn-ml",
+   "kind": "asr",
+   "name": "TinyASR ta, te, kn, ml",
+   "sizeBytes": 38749394,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "ta",
+    "te",
+    "kn",
+    "ml"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "tinyasr-am",
+   "kind": "asr",
+   "name": "TinyASR am",
+   "sizeBytes": 36730123,
+   "blurb": "Языковой пакет для TinyASR.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "TinyASR",
+   "family": "TinyASR",
+   "languages": [
+    "am"
+   ],
+   "tags": [
+    "tiny",
+    "language-pack"
+   ],
+   "params": 66000000,
+   "license": "GPL-3.0-or-later",
+   "licenseUrl": "https://github.com/dkaraush/tinyasr/blob/39021c5372df3d311c9968583c60331e03ab097b/LICENSE",
+   "licenseCustom": false,
+   "homepage": "https://github.com/dkaraush/tinyasr",
+   "recommended": false,
+   "qualityRank": 60
+  },
+  {
+   "id": "gigaam-v3-e2e-rnnt-int8",
+   "kind": "asr",
+   "name": "GigaAM v3 RNNT int8",
+   "sizeBytes": 226430792,
+   "blurb": "Распознавание русской речи, рекомендовано для русского языка.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "download": {
+    "state": {
+     "state": "running"
+    },
+    "doneBytes": 149444322,
+    "totalBytes": 226430792,
+    "bytesPerSec": 8900000,
+    "etaSecs": 9
+   },
+   "vendor": "Сбер",
+   "family": "GigaAM",
+   "languages": [
+    "ru"
+   ],
+   "tags": [
+    "tiny"
+   ],
+   "params": 200000000,
+   "license": "MIT",
+   "licenseUrl": "https://spdx.org/licenses/Apache-2.0.html",
+   "licenseCustom": false,
+   "homepage": "https://huggingface.co/istupakov/gigaam-v3-onnx",
+   "recommended": true,
+   "qualityRank": 100
+  },
+  {
+   "id": "parakeet-tdt-0.6b-v3-int8",
+   "kind": "asr",
+   "name": "Parakeet TDT 0.6B v3 int8",
+   "sizeBytes": 670619706,
+   "blurb": "25 языков; запасной вариант для старых установок (Ultra точнее по замерам).",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "NVIDIA",
+   "family": "Parakeet",
+   "languages": [
+    "multilingual"
+   ],
+   "tags": [],
+   "params": 600000000,
+   "license": "CC-BY-4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseCustom": false,
+   "homepage": "https://huggingface.co/istupakov/parakeet-tdt-0.6b-v3-onnx",
+   "recommended": false,
+   "qualityRank": 90
+  },
+  {
+   "id": "fluid-speech-pro-int8",
+   "kind": "asr",
+   "name": "Fluid Speech Pro int8",
+   "sizeBytes": 800986937,
+   "blurb": "25 языков. Fluid Speech Pro от FluidVoice, сделана на основе NVIDIA Parakeet TDT 0.6B v3 и Moondream Parakeet Ultra.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 40× быстрее реального времени",
+   "vendor": "FluidVoice",
+   "family": "Parakeet",
+   "languages": [
+    "multilingual"
+   ],
+   "tags": [],
+   "params": 600000000,
+   "license": "CC-BY-4.0",
+   "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+   "licenseCustom": true,
+   "homepage": "https://huggingface.co/FluidVoice-Labs/fluid-speech-pro-onnx",
+   "recommended": false,
+   "qualityRank": 95
+  },
+  {
+   "id": "speaker-campplus-zh-en-16k",
+   "kind": "voice",
+   "name": "3D-Speaker CAM++",
+   "sizeBytes": 28281164,
+   "blurb": "Эмбеддинги голосов для разделения участников группового звонка.",
+   "installed": true,
+   "active": true,
+   "verdict": "great",
+   "estimate": "≈ 200× быстрее реального времени",
+   "vendor": "3D-Speaker",
+   "family": "CAM++",
+   "languages": [
+    "multilingual"
+   ],
+   "tags": [
+    "tiny"
+   ],
+   "params": 20000000,
+   "license": "Apache-2.0",
+   "licenseUrl": "https://spdx.org/licenses/Apache-2.0.html",
+   "licenseCustom": false,
+   "homepage": "https://github.com/k2-fsa/sherpa-onnx",
+   "recommended": true,
+   "qualityRank": 75
+  },
+  {
+   "id": "multilingual-e5-small-int8",
+   "kind": "embed",
+   "name": "Multilingual E5 small int8",
+   "sizeBytes": 135137323,
+   "blurb": "Лёгкая мультиязычная модель семантического поиска.",
+   "installed": true,
+   "active": true,
+   "verdict": "great",
+   "estimate": "≈ 900 фраз/с",
+   "vendor": "intfloat",
+   "family": "E5",
+   "languages": [
+    "multilingual"
+   ],
+   "tags": [
+    "tiny"
+   ],
+   "params": 118000000,
+   "license": "MIT",
+   "licenseUrl": "https://spdx.org/licenses/MIT.html",
+   "licenseCustom": false,
+   "homepage": "https://huggingface.co/intfloat/multilingual-e5-small",
+   "recommended": true,
+   "qualityRank": 90
+  },
+  {
+   "id": "gemma-4-e2b-q4-0",
+   "kind": "llm",
+   "name": "Gemma 4 E2B Q4_0",
+   "sizeBytes": 2841481184,
+   "blurb": "Локальная языковая модель для суммаризации встреч. Наш тест итогов: 83 из 100 на тестовых встречах, 55 на настоящем созвоне.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 45 токенов/с",
+   "download": {
+    "state": {
+     "state": "failed",
+     "message": "Связь прервалась",
+     "resumable": true
+    },
+    "doneBytes": 966103602,
+    "totalBytes": 2841481184,
+    "bytesPerSec": 0
+   },
+   "vendor": "Google",
+   "family": "Gemma 4",
+   "languages": [
+    "multilingual"
+   ],
+   "tags": [],
+   "license": "Apache-2.0",
+   "licenseUrl": "https://spdx.org/licenses/Apache-2.0.html",
+   "licenseCustom": false,
+   "homepage": "https://huggingface.co/ggml-org/gemma-4-E2B-it-GGUF",
+   "recommended": true,
+   "qualityRank": 88
+  },
+  {
+   "id": "gemma-4-e4b-q4-0",
+   "kind": "llm",
+   "name": "Gemma 4 E4B Q4_0",
+   "sizeBytes": 4590807392,
+   "blurb": "Локальная языковая модель для суммаризации встреч.",
+   "installed": false,
+   "active": false,
+   "verdict": "great",
+   "estimate": "≈ 45 токенов/с",
+   "vendor": "Google",
+   "family": "Gemma 4",
+   "languages": [
+    "multilingual"
+   ],
+   "tags": [],
+   "license": "Apache-2.0",
+   "licenseUrl": "https://spdx.org/licenses/Apache-2.0.html",
+   "licenseCustom": false,
+   "homepage": "https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF",
+   "recommended": false,
+   "qualityRank": 90
+  },
+  {
+   "id": "gemma-4-26b-a4b-q4-0",
+   "kind": "llm",
+   "name": "Gemma 4 26B-A4B Q4_0",
+   "sizeBytes": 14618145824,
+   "blurb": "Локальная языковая модель для суммаризации встреч.",
+   "installed": false,
+   "active": false,
+   "verdict": "slow",
+   "estimate": "≈ 9 токенов/с",
+   "vendor": "Google",
+   "family": "Gemma 4",
+   "languages": [
+    "multilingual"
+   ],
+   "tags": [
+    "moe"
+   ],
+   "license": "Apache-2.0",
+   "licenseUrl": "https://spdx.org/licenses/Apache-2.0.html",
+   "licenseCustom": false,
+   "homepage": "https://huggingface.co/ggml-org/gemma-4-26B-A4B-it-GGUF",
+   "recommended": false,
+   "qualityRank": 96
+  }
+ ],
+ "hardware": {
+  "label": "MacBook Pro",
+  "chip": "M1 Pro",
+  "ramGb": 16,
+  "backend": "coreml",
+  "diskFreeBytes": 48000000000,
+  "modelsBytes": 0
+ },
+ "inputDevices": [
+  {
+   "id": "builtin",
+   "name": "MacBook Pro",
+   "isDefault": true
+  },
+  {
+   "id": "airpods",
+   "name": "AirPods Pro",
+   "isDefault": false
+  },
+  {
+   "id": "usb",
+   "name": "USB микрофон",
+   "isDefault": false
+  }
+ ],
+ "integrations": {
+  "accounts": [
+   {
+    "id": "work",
+    "label": "Рабочий",
+    "email": "lime@company.com",
+    "color": "#b8acf2",
+    "workspace": true,
+    "status": "ok",
+    "meetingsThisWeek": 12,
+    "recordPolicy": "always",
+    "visible": true
+   },
+   {
+    "id": "home",
+    "label": "Личный",
+    "email": "lime@gmail.com",
+    "color": "#8ec8ea",
+    "workspace": false,
+    "status": "ok",
+    "meetingsThisWeek": 4,
+    "recordPolicy": "ask",
+    "visible": true
+   },
+   {
+    "id": "free",
+    "label": "Фриланс",
+    "email": "lime.freelance@gmail.com",
+    "color": "#e6a6b0",
+    "workspace": false,
+    "status": "expired",
+    "meetingsThisWeek": 3,
+    "recordPolicy": "ask",
+    "visible": true
+   }
+  ],
+  "newAccount": {
+   "id": "studio",
+   "label": "Студия",
+   "email": "lime.studio@gmail.com",
+   "color": "#dcc68c",
+   "workspace": false,
+   "status": "ok",
+   "meetingsThisWeek": 2,
+   "recordPolicy": "ask",
+   "visible": true
+  },
+  "events": [
+   {
+    "id": "ev-standup",
+    "account": "work",
+    "title": "Стендап дизайн-команды",
+    "startOffsetMin": -295,
+    "durationMin": 15,
+    "attendees": [
+     "Аня",
+     "Борис",
+     "Катя"
+    ],
+    "meetUrl": "https://meet.google.com/dsg-stnd-upp",
+    "meetingId": "0199d0a0-0000-7000-8000-000000000003"
+   },
+   {
+    "id": "ev-sync",
+    "account": "work",
+    "title": "Синк по запуску онбординга",
+    "startOffsetMin": -233,
+    "durationMin": 48,
+    "attendees": [
+     "Аня",
+     "Борис"
+    ],
+    "meetUrl": "https://meet.google.com/onb-sync-lnc",
+    "meetingId": "0199d0a0-0000-7000-8000-000000000002"
+   },
+   {
+    "id": "ev-review",
+    "account": "work",
+    "title": "Ревью дизайна личного кабинета",
+    "startOffsetMin": -115,
+    "durationMin": 60,
+    "attendees": [
+     "Олег",
+     "Мария"
+    ],
+    "meetUrl": "https://meet.google.com/lkb-rvw-dsg"
+   },
+   {
+    "id": "ev-anya",
+    "account": "work",
+    "title": "1:1 с Аней",
+    "startOffsetMin": 4,
+    "durationMin": 30,
+    "attendees": [
+     "Аня Ковалёва"
+    ],
+    "meetUrl": "https://meet.google.com/ank-oyaa-111"
+   },
+   {
+    "id": "ev-acc",
+    "account": "home",
+    "title": "Звонок с бухгалтером",
+    "startOffsetMin": 34,
+    "durationMin": 30,
+    "attendees": [
+     "Ирина"
+    ],
+    "meetUrl": "https://meet.google.com/buh-irin-aaa"
+   },
+   {
+    "id": "ev-client",
+    "account": "work",
+    "title": "Ревью макетов у заказчика",
+    "startOffsetMin": 64,
+    "durationMin": 60,
+    "attendees": [
+     "Олег",
+     "Мария",
+     "Павел",
+     "Ира",
+     "Лев"
+    ],
+    "meetUrl": "https://meet.google.com/mkt-zkz-chk"
+   },
+   {
+    "id": "ev-realtor",
+    "account": "home",
+    "title": "Созвон с риелтором",
+    "startOffsetMin": 94,
+    "durationMin": 30,
+    "attendees": [
+     "Сергей"
+    ],
+    "meetUrl": "https://meet.google.com/rlt-srg-bbb"
+   }
+  ],
+  "tomorrow": [
+   {
+    "id": "ev-t-standup",
+    "account": "work",
+    "title": "Стендап дизайн-команды",
+    "time": "10:00",
+    "durationMin": 15,
+    "attendees": [
+     "Аня",
+     "Борис",
+     "Катя"
+    ],
+    "meetUrl": "https://meet.google.com/dsg-stnd-upp"
+   },
+   {
+    "id": "ev-t-sprint",
+    "account": "work",
+    "title": "Планирование спринта 44",
+    "time": "12:00",
+    "durationMin": 60,
+    "attendees": [
+     "Аня",
+     "Борис",
+     "Катя",
+     "Олег"
+    ],
+    "meetUrl": "https://meet.google.com/spr-44-plan"
+   },
+   {
+    "id": "ev-t-english",
+    "account": "home",
+    "title": "Урок английского",
+    "time": "19:00",
+    "durationMin": 60,
+    "attendees": [
+     "Эмма"
+    ],
+    "meetUrl": "https://meet.google.com/eng-lsn-emm"
+   }
+  ],
+  "connections": [
+   {
+    "id": "meet",
+    "name": "Google Meet",
+    "mono": "G",
+    "description": "Встречи из Google Календаря, напоминание и вход в звонок сразу в нужном аккаунте.",
+    "state": "connected"
+   },
+   {
+    "id": "zoom",
+    "name": "Zoom",
+    "mono": "Z",
+    "description": "Встречи из Zoom и вход по ссылке без выбора аккаунта.",
+    "state": "soon"
+   },
+   {
+    "id": "teams",
+    "name": "Microsoft Teams",
+    "mono": "T",
+    "description": "Встречи из календаря Outlook и звонки в Teams.",
+    "state": "soon"
+   },
+   {
+    "id": "discord",
+    "name": "Discord",
+    "mono": "D",
+    "description": "Голосовые каналы и звонки на серверах, где ты есть.",
+    "state": "soon"
+   },
+   {
+    "id": "telegram",
+    "name": "Telegram",
+    "mono": "T",
+    "description": "Групповые и личные звонки в Telegram.",
+    "state": "soon"
+   },
+   {
+    "id": "slack",
+    "name": "Slack",
+    "mono": "S",
+    "description": "Хаддлы в каналах и личных сообщениях.",
+    "state": "soon"
+   }
+  ],
+  "wantDefault": [
+   "discord"
+  ],
+  "detectedCall": {
+   "platform": "Google Meet",
+   "url": "meet.google.com/kqv-tdre-xmn",
+   "afterSec": 45
+  }
+ },
+ "terms": [
+  {
+   "word": "Jira",
+   "heard": "джира"
+  },
+  {
+   "word": "Google Meet",
+   "heard": "гугл мит"
+  },
+  {
+   "word": "Tilt",
+   "heard": "тильт"
+  },
+  {
+   "word": "Ковалёва"
+  },
+  {
+   "word": "онбординг"
+  }
+ ]
+}
