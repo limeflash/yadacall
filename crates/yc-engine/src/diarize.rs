@@ -44,6 +44,10 @@ pub struct ClusterConfig {
 /// small cluster is "clearly someone else" is 0.25 (`distinct_similarity`).
 pub const DEFAULT_MERGE_SIMILARITY: f32 = 0.5;
 
+/// Similarity from which a speaker is taken for a saved voice. In real calls one person
+/// scored 0.83 or more from call to call, and two different people came as close as 0.69.
+pub const SAME_VOICE: f32 = 0.77;
+
 impl Default for ClusterConfig {
     fn default() -> Self {
         Self {

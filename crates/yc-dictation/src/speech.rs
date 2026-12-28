@@ -189,7 +189,7 @@ impl Speech for TinySpeech {
             self.running = None;
             self.hear(Mode::File, &take, AUTO)
         })?;
-        let words = fill_gaps(self, &take, words.clone()).unwrap_or_else(|error| {
+        let words = fill_gaps(self, &take, &language, words.clone()).unwrap_or_else(|error| {
             tracing::warn!("{error}, the gaps stay without words");
             self.running = None;
             words

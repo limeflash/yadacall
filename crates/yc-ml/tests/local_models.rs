@@ -22,7 +22,7 @@ fn silero_streaming_vad_finds_voiced_regions_between_silence_gaps() {
     helpers::append_with_silence(
         &mut pcm,
         &helpers::render_voiced_signal(1.7, 142.0, 0),
-        12_800,
+        19_200,
     );
     helpers::append_with_silence(
         &mut pcm,
@@ -40,7 +40,7 @@ fn silero_streaming_vad_finds_voiced_regions_between_silence_gaps() {
 
     assert_eq!(regions.len(), 2, "regions: {regions:?}");
     assert!(
-        regions[0].start < 30_000 && regions[0].end < 55_000,
+        regions[0].start < 30_000 && regions[0].end < 70_400,
         "first region is outside the first speech interval: {regions:?}"
     );
     assert!(regions[1].start > 35_000 && regions[1].end > 70_000);

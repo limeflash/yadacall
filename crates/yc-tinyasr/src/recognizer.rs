@@ -113,7 +113,7 @@ impl SpeechRecognizer for TinyAsr {
 
     fn recognize(&mut self, pcm: &[f32], language: &str) -> Result<Vec<Recognized>> {
         let (words, _) = self.hear(Mode::File, pcm, language)?;
-        let words = fill_gaps(self, pcm, words)?;
+        let words = fill_gaps(self, pcm, language, words)?;
         Ok(sentence(&words).into_iter().collect())
     }
 }
