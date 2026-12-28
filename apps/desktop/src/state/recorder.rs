@@ -128,6 +128,8 @@ impl Recorder {
 impl State {
     pub fn set_recorder(&mut self, snapshot: RecorderSnapshot) {
         let was_active = self.recorder.is_active();
+        // The start is announced before the snapshot that carries the name.
+        let named = self.recorder.snapshot.title.is_none() && snapshot.title.is_some();
         self.recorder.snapshot = snapshot;
         self.recorder.read_at = Instant::now();
         let elapsed = self.recorder.elapsed();
@@ -154,9 +156,12 @@ impl State {
             self.recorder.marks.clear();
             self.recorder.live.clear();
             self.recorder.call_is_silent = false;
+            self.recorder.title = TextEdit::default();
+            self.desk.unrecorded_until = None;
+        }
+        if named {
             let title = self.recorder.snapshot.title.clone().unwrap_or_default();
             self.recorder.title = TextEdit::new(title);
-            self.desk.unrecorded_until = None;
         }
         self.follow_desk();
     }
