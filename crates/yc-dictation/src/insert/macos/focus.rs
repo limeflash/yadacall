@@ -57,7 +57,7 @@ struct Owned(*const c_void);
 
 impl Owned {
     fn new(value: *const c_void) -> Option<Self> {
-        (!value.is_null()).then_some(Self(value))
+        (!value.is_null()).then(|| Self(value))
     }
 }
 
