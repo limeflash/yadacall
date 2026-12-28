@@ -16,7 +16,7 @@ use yc_text::{build_turns, chunk_turns};
 
 use crate::audio::{TrackAudio, write_s16};
 use crate::diarize::{
-    ClusterConfig, KnownVoice, assign_unlabelled, centroid, cluster, from_bytes,
+    ClusterConfig, KnownVoice, SAME_VOICE, assign_unlabelled, centroid, cluster, from_bytes,
     relabel_by_first_appearance, same_voice_merge,
 };
 use crate::engine::Engine;
@@ -192,12 +192,9 @@ impl Engine {
                 cluster_labels = relabel_by_first_appearance(&cluster_labels);
                 let count = cluster_labels.iter().copied().max().map_or(0, |m| m + 1);
                 let cents = cluster_centroids(&embedded, &cluster_labels, count);
-                let Some((absorbed, into)) = same_voice_merge(
-                    &cents,
-                    &known,
-                    settings.voice_match_threshold,
-                    cfg.distinct_similarity,
-                ) else {
+                let Some((absorbed, into)) =
+                    same_voice_merge(&cents, &known, SAME_VOICE, cfg.distinct_similarity)
+                else {
                     break;
                 };
                 for l in cluster_labels.iter_mut().filter(|l| **l == absorbed) {
@@ -229,7 +226,7 @@ impl Engine {
             &centroids,
             &known,
             &rec.meeting.participant_hints,
-            settings.voice_match_threshold,
+            SAME_VOICE,
         );
 
         let english = rec.meeting.language.to_ascii_lowercase().starts_with("en");

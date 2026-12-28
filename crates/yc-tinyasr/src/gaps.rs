@@ -2,6 +2,8 @@
 //! accent or a second language is enough. What it left without words is heard again, whole and then
 //! in parts.
 
+use std::ops::Range;
+
 use yc_core::Result;
 
 use crate::{HeardWord, Mode};
@@ -14,7 +16,8 @@ const GAP: f32 = 3.0;
 const SILENT: f32 = 1.0;
 /// Seconds around a gap that help to hear it: cut out alone, a few words are easily missed.
 const CONTEXT: f32 = 1.5;
-/// Shorter audio, in seconds, is not divided any further.
+/// Shorter audio, in seconds, is not divided any further, and its language is not guessed: a few
+/// Russian words easily pass for Ukrainian or Turkish.
 const DIVISIBLE: f32 = 4.0;
 
 /// One recognition: the words and the language they are in.
@@ -23,31 +26,40 @@ pub trait Hear {
     -> Result<(Vec<HeardWord>, String)>;
 }
 
-/// Adds the words that were missed in 16 kHz speech.
+/// Adds the words that were missed in 16 kHz speech, which is mostly in `language`.
 pub fn fill_gaps(
     model: &mut dyn Hear,
     pcm: &[f32],
+    language: &str,
     words: Vec<HeardWord>,
 ) -> Result<Vec<HeardWord>> {
     if words.is_empty() {
         return if seconds(pcm) < SILENT {
             Ok(words)
         } else {
-            hear_again(model, pcm)
+            hear_again(model, pcm, language)
         };
     }
     let mut filled = Vec::with_capacity(words.len());
     let mut covered = 0.0;
     for word in words {
-        filled.extend(hear_gap(model, pcm, covered, word.start)?);
+        filled.extend(hear_gap(model, pcm, language, covered..word.start)?);
         covered = word.end.max(covered);
         filled.push(word);
     }
-    filled.extend(hear_gap(model, pcm, covered, seconds(pcm))?);
+    filled.extend(hear_gap(model, pcm, language, covered..seconds(pcm))?);
     Ok(filled)
 }
 
-fn hear_gap(model: &mut dyn Hear, pcm: &[f32], from: f32, to: f32) -> Result<Vec<HeardWord>> {
+fn hear_gap(
+    model: &mut dyn Hear,
+    pcm: &[f32],
+    language: &str,
+    Range {
+        start: from,
+        end: to,
+    }: Range<f32>,
+) -> Result<Vec<HeardWord>> {
     let sample = |at: f32| ((at * SAMPLE_RATE) as usize).min(pcm.len());
     if to - from < GAP - 0.05 {
         return Ok(Vec::new());
@@ -56,9 +68,9 @@ fn hear_gap(model: &mut dyn Hear, pcm: &[f32], from: f32, to: f32) -> Result<Vec
     if gap.len() == pcm.len() {
         return Ok(Vec::new());
     }
-    let words = moved(hear_again(model, gap)?, from);
+    let words = moved(hear_again(model, gap, language)?, from);
     if words.is_empty() {
-        hear_in_context(model, pcm, from, to)
+        hear_in_context(model, pcm, language, from..to)
     } else {
         Ok(words)
     }
@@ -67,14 +79,17 @@ fn hear_gap(model: &mut dyn Hear, pcm: &[f32], from: f32, to: f32) -> Result<Vec
 fn hear_in_context(
     model: &mut dyn Hear,
     pcm: &[f32],
-    from: f32,
-    to: f32,
+    language: &str,
+    Range {
+        start: from,
+        end: to,
+    }: Range<f32>,
 ) -> Result<Vec<HeardWord>> {
     let start = (from - CONTEXT).max(0.0);
     let sample = |at: f32| ((at * SAMPLE_RATE) as usize).min(pcm.len());
     let around = &pcm[sample(start)..sample(to + CONTEXT)];
     for mode in [Mode::File, Mode::Greedy] {
-        let (words, _) = model.hear(mode, around, AUTO)?;
+        let (words, _) = model.hear(mode, around, assumed(around, language))?;
         let mut words = moved(words, start);
         words.retain(|word| word.start >= from && word.end <= to);
         if !words.is_empty() {
@@ -84,17 +99,25 @@ fn hear_in_context(
     Ok(Vec::new())
 }
 
-fn hear_again(model: &mut dyn Hear, pcm: &[f32]) -> Result<Vec<HeardWord>> {
-    let (words, language) = hear_both_ways(model, pcm, AUTO)?;
-    let words = if words.is_empty() && language != AUTO {
-        hear_parts(model, pcm, &language)?
+fn hear_again(model: &mut dyn Hear, pcm: &[f32], language: &str) -> Result<Vec<HeardWord>> {
+    let (words, heard) = hear_both_ways(model, pcm, assumed(pcm, language))?;
+    let words = if words.is_empty() && heard != AUTO {
+        hear_parts(model, pcm, &heard)?
     } else {
         words
     };
     if words.is_empty() {
         Ok(words)
     } else {
-        fill_gaps(model, pcm, words)
+        fill_gaps(model, pcm, language, words)
+    }
+}
+
+fn assumed<'a>(pcm: &[f32], language: &'a str) -> &'a str {
+    if seconds(pcm) < DIVISIBLE {
+        language
+    } else {
+        AUTO
     }
 }
 

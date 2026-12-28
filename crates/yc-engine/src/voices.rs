@@ -9,7 +9,7 @@ use yc_core::meeting::{MeetingId, Participant};
 use yc_core::{Error, Result};
 use yc_store::StoreVoice;
 
-use crate::diarize::{from_bytes, normalize, to_bytes};
+use crate::diarize::{SAME_VOICE, cosine, from_bytes, normalize, to_bytes};
 use crate::engine::Engine;
 use crate::participants::hint_email_for_name;
 use crate::stages::{SpeakerProfiles, is_diarised_key};
@@ -239,8 +239,12 @@ impl Engine {
     ) -> Result<String> {
         let voices = self.store.list_voices()?;
         let now = chrono::Utc::now().to_rfc3339();
-        // Already linked to this meeting's speaker: only the name may have changed.
-        if let Some(existing) = linked.and_then(|l| voices.iter().find(|v| v.id == l)) {
+        // Already linked to this meeting's speaker: only the name may have changed. A voice that
+        // does not sound alike was linked by mistake and belongs to someone else.
+        if let Some(existing) = linked.and_then(|l| voices.iter().find(|v| v.id == l))
+            && (existing.name.to_lowercase() == name.to_lowercase()
+                || cosine(&from_bytes(&existing.centroid), centroid) >= SAME_VOICE)
+        {
             self.store.upsert_voice(&StoreVoice {
                 name: name.to_owned(),
                 updated_at: now,
