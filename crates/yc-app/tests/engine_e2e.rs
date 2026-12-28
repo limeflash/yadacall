@@ -285,7 +285,7 @@ async fn import_transcribe_search_summarise_ask() {
                 AskEvent::Token { text } => tk.lock().unwrap().push_str(&text),
                 AskEvent::Done { sent, .. } => *fin.lock().unwrap() = Some(sent),
                 AskEvent::Error { message } => panic!("ask failed: {message}"),
-                AskEvent::Citations { .. } => {}
+                AskEvent::Citations { .. } | AskEvent::Remembered { .. } => {}
             }),
         )
         .await

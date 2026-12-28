@@ -3,6 +3,7 @@ use rune_headless::SelectState;
 use yc_app::api::{DictationSettings, McpAccess, SettingsPatch, UserTerm};
 
 use super::State;
+use super::memory::Memory;
 use super::summaries::Summaries;
 use crate::screens::Route;
 
@@ -11,6 +12,8 @@ pub enum SettingsTab {
     #[default]
     General,
     Calls,
+    /// Opened from the settings of calls.
+    Memory,
     Dictation,
     Models,
     Connections,
@@ -36,6 +39,7 @@ pub struct SettingsPage {
     pub capture: Option<Hotkey>,
     pub menus: Menus,
     pub summaries: Summaries,
+    pub memory: Memory,
     writes: u64,
 }
 
@@ -64,7 +68,9 @@ impl State {
                 self.refresh_models();
                 self.refresh_reminders();
                 self.open_summaries();
+                self.refresh_memory();
             }
+            SettingsTab::Memory => self.refresh_memory(),
             SettingsTab::Models => self.refresh_models(),
             SettingsTab::Connections | SettingsTab::Accounts => self.refresh_connections(),
             SettingsTab::Dictation => {}

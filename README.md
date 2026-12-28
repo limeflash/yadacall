@@ -240,6 +240,7 @@ curl -fsSL https://limeflash.github.io/yadacall/install.sh | sh
 | `crates/yc-store` | SQLite-индекс: полнотекст и векторы |
 | `crates/yc-hub` | каталог моделей, замер железа, загрузчик |
 | `crates/yc-engine` | оркестрация: запись, живая расшифровка, очередь задач |
+| `crates/yc-memory` | заметки помощника о пользователе, по его вопросам |
 | `crates/yc-dictation` | диктовка: клавиша, запись фразы, вставка текста |
 | `crates/yc-app` | слой между движком и интерфейсом |
 | `tools/tinyasr-helper` | отдельная программа с TinyASR (GPL-3.0) |

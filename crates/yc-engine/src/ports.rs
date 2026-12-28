@@ -13,6 +13,7 @@ use tokio::sync::mpsc;
 use yc_core::Result;
 use yc_core::events::Level;
 use yc_core::meeting::{Bookmark, MeetingId, Participant, TrackInfo, TrackKind};
+use yc_core::memory::Memo;
 use yc_core::ports::{SpeakerEmbedder, SpeechRecognizer, TextEmbedder, VoiceActivityDetector};
 use yc_core::summary::Summary;
 use yc_core::transcript::Turn;
@@ -122,6 +123,7 @@ pub struct AnswerRequest {
     /// UI/meeting language to answer in.
     pub language: String,
     pub excerpts: Vec<Excerpt>,
+    pub memo: Memo,
 }
 
 /// Streamed pieces of an answer.

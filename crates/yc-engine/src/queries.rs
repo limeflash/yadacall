@@ -6,6 +6,7 @@ use std::sync::Arc;
 use serde::{Deserialize, Serialize};
 use tokio::sync::mpsc;
 use yc_core::meeting::{Meeting, MeetingId, TrackKind};
+use yc_core::memory::Memo;
 use yc_core::summary::Summary;
 use yc_core::transcript::{Segment, Transcript, Turn};
 use yc_core::{Error, Result};
@@ -451,7 +452,7 @@ impl Engine {
     /// [`Answerer`](crate::ports::Answerer)'s reply, including its egress note and citations.
     pub async fn ask(self: &Arc<Self>, question: String) -> Result<mpsc::Receiver<AnswerEvent>> {
         Ok(self
-            .ask_with_excerpts(question, SearchFilters::default())
+            .ask_with_excerpts(question, SearchFilters::default(), Memo::default())
             .await?
             .1)
     }
@@ -462,6 +463,7 @@ impl Engine {
         self: &Arc<Self>,
         question: String,
         filters: SearchFilters,
+        memo: Memo,
     ) -> Result<(Vec<Excerpt>, mpsc::Receiver<AnswerEvent>)> {
         let answerer = self
             .ports
@@ -481,6 +483,7 @@ impl Engine {
             question,
             language,
             excerpts: excerpts.clone(),
+            memo,
         };
         tokio::spawn(async move {
             if let Err(e) = answerer.answer(request, tx.clone()).await {

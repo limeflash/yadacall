@@ -17,9 +17,10 @@ use yc_engine::ports::{
 use yc_hub::catalog::{ModelKind, ModelSpec, ReasoningMode};
 use yc_hub::predictor::Verdict;
 use yc_llm::{
-    ChatMessage, ChatProvider, ChatRequest, LocalSampling, LocalServer, LocalServerConfig,
-    MeetingMetadata, OLLAMA_CLOUD_ACCOUNT, OLLAMA_CLOUD_URL, OLLAMA_LOCAL_URL, OllamaProvider,
-    ProviderConfig, SummaryInput, SummaryOptions, SummaryTemplate, SummaryTurn, answer_question,
+    ChatMessage, ChatProvider, ChatRequest, ChatResponse, JsonSchema, LocalSampling, LocalServer,
+    LocalServerConfig, MeetingMetadata, OLLAMA_CLOUD_ACCOUNT, OLLAMA_CLOUD_URL, OLLAMA_LOCAL_URL,
+    OllamaProvider, ProviderConfig, SummaryInput, SummaryOptions, SummaryTemplate, SummaryTurn,
+    answer_question,
 };
 
 use super::hub::{Insights, ModelHub};
@@ -434,6 +435,24 @@ impl Llm {
         }
     }
 
+    /// One answer in the form of `schema`, a JSON schema as text.
+    pub async fn fill_form(&self, system: &str, user: &str, schema: &str) -> Result<ChatResponse> {
+        // Held to a form, a small model can go on adding to a list without end.
+        let limit = match self.mode() {
+            SummaryMode::Local { .. } => 1000,
+            _ => 4000,
+        };
+        let schema = serde_json::from_str(schema)
+            .map_err(|error| Error::Invalid(format!("the schema is not JSON: {error}")))?;
+        let mut request = ChatRequest::new(system, vec![ChatMessage::user(user)], limit);
+        request.temperature = Some(0.3);
+        request.json_schema = Some(JsonSchema {
+            name: "memory".to_owned(),
+            schema,
+        });
+        self.provider().await?.complete(request).await
+    }
+
     /// Stops the local server (app exit / provider switch).
     pub async fn stop_server(&self) {
         self.server.lock().await.take();
@@ -517,9 +536,15 @@ impl Answerer for Llm {
             })
             .collect::<Vec<_>>();
         let (delta_tx, mut delta_rx) = mpsc::unbounded_channel::<String>();
-        let ask = answer_question(&*provider, &request.question, hits, move |d| {
-            let _ = delta_tx.send(d.to_owned());
-        });
+        let ask = answer_question(
+            &*provider,
+            &request.question,
+            hits,
+            &request.memo,
+            move |d| {
+                let _ = delta_tx.send(d.to_owned());
+            },
+        );
         let forward = async {
             while let Some(d) = delta_rx.recv().await {
                 if out.send(AnswerEvent::Token(d)).await.is_err() {

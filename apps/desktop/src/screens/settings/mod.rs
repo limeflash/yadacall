@@ -3,6 +3,7 @@ mod calls;
 mod connections;
 mod dictation;
 mod general;
+mod memory;
 mod models;
 mod summaries;
 
@@ -19,6 +20,7 @@ pub fn view(s: &State, ui: Ui, layer: &mut Vec<El>) -> El {
     let page = match s.page.tab {
         SettingsTab::General => general::view(s, ui, layer),
         SettingsTab::Calls => calls::view(s, ui, layer),
+        SettingsTab::Memory => memory::view(s, ui),
         SettingsTab::Dictation => dictation::view(s, ui, layer),
         SettingsTab::Models => models::view(s, ui, layer),
         SettingsTab::Connections => connections::view(s, ui),
@@ -49,6 +51,7 @@ fn tabs(s: &State, ui: Ui) -> El {
     let tab = |tab: SettingsTab, name: &'static str| {
         let open = match s.page.tab {
             SettingsTab::Accounts => SettingsTab::Connections,
+            SettingsTab::Memory => SettingsTab::Calls,
             open => open,
         };
         let current = open == tab;

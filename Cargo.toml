@@ -6,7 +6,7 @@ default-members = ["crates/*", "apps/cli"]
 [workspace.package]
 version = "0.1.7"
 edition = "2024"
-rust-version = "1.99"
+rust-version = "1.100"
 license = "MIT"
 repository = "https://github.com/limeflash/yadacall"
 authors = ["YadaCall contributors"]
@@ -22,6 +22,7 @@ yc-llm = { path = "crates/yc-llm" }
 yc-engine = { path = "crates/yc-engine" }
 yc-dictation = { path = "crates/yc-dictation" }
 yc-tinyasr = { path = "crates/yc-tinyasr" }
+yc-memory = { path = "crates/yc-memory" }
 yc-app = { path = "crates/yc-app" }
 yc-mcp = { path = "crates/yc-mcp" }
 

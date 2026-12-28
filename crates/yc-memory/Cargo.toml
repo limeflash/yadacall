@@ -1,0 +1,13 @@
+[package]
+name = "yc-memory"
+description = "What the assistant remembers about the person who asks it"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+yc-core.workspace = true
+quipu-embed = { git = "https://github.com/limeflash/quipu-embed", tag = "v0.4.0" }
+rusqlite = { version = "0.40", features = ["bundled"] }
+tracing.workspace = true

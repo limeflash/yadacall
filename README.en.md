@@ -242,6 +242,7 @@ Transcription works right after installing, with nothing to download. More accur
 | `crates/yc-store` | SQLite index: full-text and vectors |
 | `crates/yc-hub` | model catalog, hardware probe, downloader |
 | `crates/yc-engine` | orchestration: recording, live transcription, job queue |
+| `crates/yc-memory` | what the assistant remembers of the user, from their questions |
 | `crates/yc-dictation` | dictation: the key, short recordings, pasting text |
 | `crates/yc-app` | the layer between the engine and the interface |
 | `tools/tinyasr-helper` | the separate TinyASR program (GPL-3.0) |

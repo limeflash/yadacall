@@ -163,6 +163,7 @@ struct Inner {
     own_tasks: OwnTasks,
     download_sinks: HashMap<String, EventSink>,
     ask: RawAsk,
+    memory: MemoryView,
     // simulation
     rng: u64,
     who: Who,
@@ -236,6 +237,24 @@ fn local_to_utc(naive: NaiveDateTime, shift: chrono::Duration) -> DateTime<Utc> 
         .unwrap_or_else(|| Utc.from_utc_datetime(&shifted))
 }
 
+fn remembered() -> MemoryView {
+    let notes = [
+        "Отвечать коротко, сначала вывод",
+        "Дизайнер, ведёт личный кабинет",
+        "Дима: Дмитрий, фронтенд-разработчик",
+    ];
+    MemoryView {
+        enabled: true,
+        notes: (1..)
+            .zip(notes)
+            .map(|(id, text)| MemoryNote {
+                id,
+                text: text.to_owned(),
+            })
+            .collect(),
+    }
+}
+
 impl DemoBackend {
     pub fn new(sink: EventSink) -> Arc<Self> {
         // The data is embedded; a parse failure is a programming error caught by the unit test below.
@@ -266,6 +285,7 @@ impl DemoBackend {
             own_tasks: OwnTasks::default(),
             download_sinks: HashMap::new(),
             ask: raw.ask,
+            memory: remembered(),
             rng: 0x2545F4914F6CDD1D,
             who: Who::Me,
             who_left: 70,
@@ -1290,14 +1310,47 @@ impl Backend for DemoBackend {
             });
         }
         sink(AskEvent::Citations { items: citations });
+        if generated {
+            sink(AskEvent::Remembered {
+                changes: vec![MemoryChange {
+                    number: 1,
+                    action: MemoryAction::Added,
+                    text: "Готовит экран разрешений".into(),
+                }],
+            });
+        }
         sink(AskEvent::Done {
             sent: SentNote {
                 excerpts,
+                notes: 0,
                 provider: provider.into(),
                 audio: false,
             },
             generated,
         });
+        Ok(())
+    }
+
+    async fn memory(&self) -> Result<MemoryView> {
+        Ok(self.lock().memory.clone())
+    }
+
+    async fn enable_memory(&self, on: bool) -> Result<()> {
+        self.lock().memory.enabled = on;
+        Ok(())
+    }
+
+    async fn undo_memory(&self, _numbers: Vec<u64>) -> Result<()> {
+        Ok(())
+    }
+
+    async fn remove_note(&self, id: u64) -> Result<()> {
+        self.lock().memory.notes.retain(|note| note.id != id);
+        Ok(())
+    }
+
+    async fn clear_memory(&self) -> Result<()> {
+        self.lock().memory.notes.clear();
         Ok(())
     }
 
@@ -1607,6 +1660,7 @@ mod tests {
                     AskEvent::Token { .. } => "t",
                     AskEvent::Citations { .. } => "c",
                     AskEvent::Done { .. } => "d",
+                    AskEvent::Remembered { .. } => "r",
                     AskEvent::Error { .. } => "e",
                 };
                 l2.lock().unwrap().push(tag.into());
@@ -1644,6 +1698,7 @@ mod tests {
                         generated: false, ..
                     } => "d",
                     AskEvent::Done { .. } => "D",
+                    AskEvent::Remembered { .. } => "r",
                     AskEvent::Error { .. } => "e",
                 };
                 l2.lock().unwrap().push(tag.into());
