@@ -5,7 +5,9 @@ use std::time::Duration;
 use yc_audio::raise_quiet;
 use yc_core::ports::SpeechRecognizer;
 use yc_core::{Error, Result, SAMPLE_RATE};
-use yc_tinyasr::{Helper, Mode, Pack, Program, Reply, Request, join_words};
+use yc_tinyasr::{
+    Hear, HeardWord, Helper, Mode, Pack, Program, Reply, Request, fill_gaps, join_words,
+};
 
 const AUTO: &str = "auto";
 const ANSWER: Duration = Duration::from_secs(60);
@@ -68,19 +70,19 @@ impl TinySpeech {
         self.running.as_mut().ok_or(Error::Cancelled)
     }
 
-    fn open(&mut self, mode: Mode) -> Result<()> {
+    fn open(&mut self, mode: Mode, language: &str) -> Result<()> {
         let (packs, words) = (self.packs.clone(), self.words.clone());
         let session = self.helper()?.0.open(&Request {
             mode,
             packs: &packs,
-            language: AUTO,
+            language,
             words: &words,
         })?;
         self.session = Some(session);
         Ok(())
     }
 
-    fn answer(&mut self) -> Result<Heard> {
+    fn answer(&mut self) -> Result<(Vec<HeardWord>, String)> {
         let current = self.session.ok_or(Error::Cancelled)?;
         let (helper, replies) = self.running.as_mut().ok_or(Error::Cancelled)?;
         helper.end()?;
@@ -91,10 +93,7 @@ impl TinySpeech {
                     language,
                     words,
                 }) if session == current => {
-                    return Ok(Heard {
-                        text: join_words(&words),
-                        language: (language != AUTO).then_some(language),
-                    });
+                    return Ok((words, language));
                 }
                 Ok(Reply::Failed { session, message })
                     if session.is_none_or(|session| session == current) =>
@@ -109,10 +108,17 @@ impl TinySpeech {
             }
         }
     }
+}
 
-    fn hear(&mut self, mode: Mode, take: &[f32]) -> Result<Heard> {
-        self.open(mode)?;
-        self.helper()?.0.audio(take)?;
+impl Hear for TinySpeech {
+    fn hear(
+        &mut self,
+        mode: Mode,
+        pcm: &[f32],
+        language: &str,
+    ) -> Result<(Vec<HeardWord>, String)> {
+        self.open(mode, language)?;
+        self.helper()?.0.audio(pcm)?;
         self.answer()
     }
 }
@@ -120,9 +126,9 @@ impl TinySpeech {
 impl Speech for TinySpeech {
     fn begin(&mut self) -> Result<()> {
         self.take.clear();
-        self.open(Mode::Live).or_else(|_| {
+        self.open(Mode::Live, AUTO).or_else(|_| {
             self.running = None;
-            self.open(Mode::Live)
+            self.open(Mode::Live, AUTO)
         })
     }
 
@@ -175,13 +181,22 @@ impl Speech for TinySpeech {
             Cow::Borrowed(_) => self.answer(),
             Cow::Owned(raised) => {
                 self.cancel();
-                self.hear(Mode::Live, raised)
+                self.hear(Mode::Live, raised, AUTO)
             }
         };
-        heard.or_else(|error| {
+        let (words, language) = heard.or_else(|error| {
             tracing::warn!("{error}, trying once more");
             self.running = None;
-            self.hear(Mode::File, &take)
+            self.hear(Mode::File, &take, AUTO)
+        })?;
+        let words = fill_gaps(self, &take, words.clone()).unwrap_or_else(|error| {
+            tracing::warn!("{error}, the gaps stay without words");
+            self.running = None;
+            words
+        });
+        Ok(Heard {
+            text: join_words(&words),
+            language: (language != AUTO).then_some(language),
         })
     }
 

@@ -1,6 +1,7 @@
 //! TinyASR runs as a separate program, because it is licensed under the GPL and the app is not.
 //! This crate starts that program and talks to it over its stdin and stdout.
 
+mod gaps;
 mod process;
 mod recognizer;
 
@@ -8,6 +9,7 @@ use std::path::PathBuf;
 
 use serde::{Deserialize, Serialize};
 
+pub use gaps::{Hear, fill_gaps};
 pub use process::{Helper, Reply};
 pub use recognizer::TinyAsr;
 
@@ -32,7 +34,7 @@ pub enum Mode {
     Live,
     /// A finished recording, slower and more accurate.
     File,
-    /// A simpler search that still hears the unclear speech `File` gives up on.
+    /// A finished recording, with a simpler search that gives up on unclear speech less often.
     Greedy,
 }
 

@@ -3,8 +3,12 @@ use std::time::{Duration, Instant};
 
 use rune::{TextEdit, Tx};
 use rune_headless::SelectState;
-use yc_app::api::{InputDevice, RecorderPhase, RecorderSnapshot, RecorderStartOptions};
+use yc_app::api::{
+    InputDevice, PermissionKind, PermissionState, RecorderPhase, RecorderSnapshot,
+    RecorderStartOptions,
+};
 use yc_app::integrations::JoinOutcome;
+use yc_app::permissions::{open_system_settings, request_system_audio, system_audio_state};
 use yc_core::meeting::MeetingStatus;
 use yc_core::meeting::TrackKind;
 use yc_core::transcript::{SPEAKER_ME, Segment};
@@ -240,8 +244,25 @@ impl State {
                 }
                 s.go(Route::Recording);
                 s.refresh_library();
+                s.check_call_sound();
             },
         );
+    }
+
+    /// Without the permission macOS gives silence in place of the other side, and no error.
+    fn check_call_sound(&mut self) {
+        match system_audio_state() {
+            Some(PermissionState::NotDetermined) => request_system_audio(),
+            Some(PermissionState::Denied) => self.offer(
+                self.tr(
+                    "macOS не даёт YadaCall слышать собеседников",
+                    "macOS does not let YadaCall hear the other side",
+                ),
+                self.tr("Разрешить", "Allow"),
+                |_, _| open_system_settings(PermissionKind::SystemAudio),
+            ),
+            _ => {}
+        }
     }
 
     /// Opens a call's link and starts recording it when the calendar policy says so.

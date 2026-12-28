@@ -1,9 +1,9 @@
 //! OS permissions the recorder needs.
 //!
 //! * macOS microphone: `AVCaptureDevice` authorization status / request (Objective-C through `objc2`).
-//! * macOS system audio: there is no query API, so [`probe_system_audio`] runs a short real capture
-//!   (with a system sound playing) and reports whether non-zero audio arrived; macOS shows its prompt
-//!   the first time.
+//! * macOS system audio: there is no public query, [`system_audio_state`] asks the private one.
+//!   [`probe_system_audio`] runs a short real capture (with a system sound playing) and reports
+//!   whether non-zero audio arrived; macOS shows its prompt the first time.
 //! * Other platforms need no permission for either.
 //!
 //! [`open_system_settings`] opens the matching privacy pane.
@@ -83,6 +83,24 @@ pub async fn request_microphone() -> PermissionState {
     {
         PermissionState::Granted
     }
+}
+
+/// What macOS itself says about the system-audio permission, or `None` if it cannot be asked.
+pub fn system_audio_state() -> Option<PermissionState> {
+    #[cfg(target_os = "macos")]
+    {
+        tcc::system_audio_state()
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        Some(PermissionState::Granted)
+    }
+}
+
+/// Shows the macOS prompt for system audio, if the user has not answered it yet.
+pub fn request_system_audio() {
+    #[cfg(target_os = "macos")]
+    tcc::request_system_audio();
 }
 
 /// Result of [`probe_system_audio`].
@@ -254,6 +272,77 @@ mod mac {
             rx
         };
         rx.await.unwrap_or(false)
+    }
+}
+
+/// The system's own record of permissions. The library is private, so every call may be missing.
+#[cfg(target_os = "macos")]
+mod tcc {
+    use std::ffi::{CStr, c_char, c_int, c_void};
+
+    use block2::{Block, RcBlock};
+    use objc2::rc::Retained;
+    use objc2::runtime::Bool;
+    use objc2_foundation::NSString;
+
+    use crate::api::PermissionState;
+
+    const LIBRARY: &CStr = c"/System/Library/PrivateFrameworks/TCC.framework/Versions/A/TCC";
+    const RTLD_NOW: c_int = 2;
+
+    unsafe extern "C" {
+        fn dlopen(path: *const c_char, mode: c_int) -> *mut c_void;
+        fn dlsym(library: *mut c_void, name: *const c_char) -> *mut c_void;
+    }
+
+    type Preflight = unsafe extern "C" fn(*const NSString, *const c_void) -> c_int;
+    type Request = unsafe extern "C" fn(*const NSString, *const c_void, *const Block<dyn Fn(Bool)>);
+
+    fn function(name: &CStr) -> Option<*mut c_void> {
+        // SAFETY: both strings end with a zero byte, a missing library or function gives null.
+        let found = unsafe {
+            let library = dlopen(LIBRARY.as_ptr(), RTLD_NOW);
+            if library.is_null() {
+                return None;
+            }
+            dlsym(library, name.as_ptr())
+        };
+        (!found.is_null()).then_some(found)
+    }
+
+    fn service() -> Retained<NSString> {
+        NSString::from_str("kTCCServiceAudioCapture")
+    }
+
+    pub fn system_audio_state() -> Option<PermissionState> {
+        let preflight = function(c"TCCAccessPreflight")?;
+        // SAFETY: the function takes a service name (`NSString` is a `CFString`) and no options.
+        let answer = unsafe {
+            let preflight = std::mem::transmute::<*mut c_void, Preflight>(preflight);
+            preflight(&*service(), std::ptr::null())
+        };
+        Some(match answer {
+            0 => PermissionState::Granted,
+            1 => PermissionState::Denied,
+            _ => PermissionState::NotDetermined,
+        })
+    }
+
+    pub fn request_system_audio() {
+        if system_audio_state() != Some(PermissionState::NotDetermined) {
+            return;
+        }
+        let Some(request) = function(c"TCCAccessRequest") else {
+            return;
+        };
+        let answered = RcBlock::new(|granted: Bool| {
+            tracing::info!(granted = granted.as_bool(), "system audio permission");
+        });
+        // SAFETY: as above, and the system keeps its own copy of the block.
+        unsafe {
+            let request = std::mem::transmute::<*mut c_void, Request>(request);
+            request(&*service(), std::ptr::null(), &*answered);
+        }
     }
 }
 

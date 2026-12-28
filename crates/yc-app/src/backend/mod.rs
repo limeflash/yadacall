@@ -385,8 +385,8 @@ impl EngineBackend {
     }
 
     fn system_audio_state(&self) -> PermissionState {
-        if !cfg!(target_os = "macos") {
-            return PermissionState::Granted;
+        if let Some(state) = permissions::system_audio_state() {
+            return state;
         }
         match self.lock().app.system_audio {
             SystemAudioKnown::Granted => PermissionState::Granted,

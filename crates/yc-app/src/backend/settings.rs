@@ -13,7 +13,7 @@ use crate::api::{
 use crate::bookmark_screenshot::BookmarkScreenshot;
 use crate::paths;
 
-/// What we learned about the system-audio permission (macOS has no query API).
+/// What we learned about the system-audio permission, for when macOS cannot be asked.
 #[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub enum SystemAudioKnown {
