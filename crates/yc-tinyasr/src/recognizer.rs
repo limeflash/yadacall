@@ -8,6 +8,7 @@ use yc_core::{Ms, Result};
 use crate::process::failed;
 use crate::{HeardWord, Helper, Mode, Pack, Program, Reply, Request, join_words};
 
+const AUTO: &str = "auto";
 const MAX_CHUNK_MS: u64 = 25_000;
 /// Far longer than a chunk takes, even on a busy computer.
 const TIMEOUT: Duration = Duration::from_secs(120);
@@ -55,6 +56,10 @@ impl TinyAsr {
             .ok_or_else(|| failed("the program did not start"))
     }
 
+    fn hear(&mut self, pcm: &[f32], language: &str) -> Result<Vec<HeardWord>> {
+        self.run(pcm, language).inspect_err(|_| self.running = None)
+    }
+
     fn run(&mut self, pcm: &[f32], language: &str) -> Result<Vec<HeardWord>> {
         let packs = self.packs.clone();
         let words = self.words.clone();
@@ -95,9 +100,11 @@ impl SpeechRecognizer for TinyAsr {
     }
 
     fn recognize(&mut self, pcm: &[f32], language: &str) -> Result<Vec<Recognized>> {
-        let words = self
-            .run(pcm, language)
-            .inspect_err(|_| self.running = None)?;
+        let mut words = self.hear(pcm, language)?;
+        if words.is_empty() && language != AUTO {
+            // Told one language, the model is silent about every other.
+            words = self.hear(pcm, AUTO)?;
+        }
         Ok(sentence(&words).into_iter().collect())
     }
 }
