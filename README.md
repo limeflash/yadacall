@@ -9,6 +9,7 @@
 <br>
 
 **Записывает созвоны двумя дорожками и расшифровывает их прямо во время звонка.**<br>
+И печатает под диктовку в любом приложении.<br>
 Всё на твоём компьютере: звук никуда не уходит — ни бота в звонке, ни аккаунта, ни телеметрии.
 
 <br>
@@ -17,7 +18,7 @@
 
 <br>
 
-<a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/github/v/release/limeflash/yadacall?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=release" alt="Последний релиз"></a> <a href="https://github.com/limeflash/yadacall/releases"><img src="https://img.shields.io/github/downloads/limeflash/yadacall/total?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9" alt="Скачиваний"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-7dd3a0?style=flat-square&labelColor=1d1d22" alt="Лицензия MIT"></a> <img src="https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D1%8B-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-7dd3a0?style=flat-square&labelColor=1d1d22" alt="Платформы: macOS, Windows, Linux"> <img src="https://img.shields.io/badge/Rust%20%2B%20Tauri%202-7dd3a0?style=flat-square&labelColor=1d1d22&logo=rust&logoColor=white" alt="Rust и Tauri 2"> <img src="https://img.shields.io/badge/Svelte%205-7dd3a0?style=flat-square&labelColor=1d1d22&logo=svelte&logoColor=white" alt="Svelte 5">
+<a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/github/v/release/limeflash/yadacall?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=release" alt="Последний релиз"></a> <a href="https://github.com/limeflash/yadacall/releases"><img src="https://img.shields.io/github/downloads/limeflash/yadacall/total?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=%D1%81%D0%BA%D0%B0%D1%87%D0%B8%D0%B2%D0%B0%D0%BD%D0%B8%D0%B9" alt="Скачиваний"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-7dd3a0?style=flat-square&labelColor=1d1d22" alt="Лицензия MIT"></a> <img src="https://img.shields.io/badge/%D0%BF%D0%BB%D0%B0%D1%82%D1%84%D0%BE%D1%80%D0%BC%D1%8B-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-7dd3a0?style=flat-square&labelColor=1d1d22" alt="Платформы: macOS, Windows, Linux"> <img src="https://img.shields.io/badge/Rust%20%2B%20Rune-7dd3a0?style=flat-square&labelColor=1d1d22&logo=rust&logoColor=white" alt="Rust и Rune">
 
 <br>
 
@@ -28,7 +29,7 @@
 <br>
 
 <p align="center">
-  <img src="docs/assets/shot-recording.webp" alt="YadaCall во время звонка: таймер, две дорожки — микрофон и звук Zoom, закладки и живая расшифровка" width="860">
+  <img src="docs/assets/shot-recording.webp" alt="YadaCall во время звонка: таймер, две дорожки — микрофон и звук Zoom, закладки и живая расшифровка" width="620">
 </p>
 
 ## Почему YadaCall
@@ -50,7 +51,7 @@
 <td width="33%" valign="top">
 
 **Лёгкое и открытое**<br>
-Rust и системный WebView — без Electron, ffmpeg и Python. Каждая встреча — обычная папка с файлами. Бесплатно, MIT.
+Целиком на Rust, интерфейс рисует видеокарта — без браузера внутри, Electron, ffmpeg и Python. Каждая встреча — обычная папка с файлами. Бесплатно, MIT.
 
 </td>
 </tr>
@@ -58,7 +59,7 @@ Rust и системный WebView — без Electron, ffmpeg и Python. Каж
 
 <table align="center">
 <tr align="center">
-<td><b>21&nbsp;МБ</b><br><sub>установщик для macOS</sub></td>
+<td><b>83&nbsp;МБ</b><br><sub>установщик для macOS, модель речи внутри</sub></td>
 <td><b>20–26×</b><br><sub>быстрее реального времени (русский)</sub></td>
 <td><b>25</b><br><sub>языков без интернета</sub></td>
 <td><b>0</b><br><sub>аккаунтов, телеметрии и ботов</sub></td>
@@ -94,6 +95,18 @@ Rust и системный WebView — без Electron, ffmpeg и Python. Каж
 Несколько аккаунтов Google сразу — рабочий и личный. Напомнит за 1, 2 или 5 минут, откроет Meet в нужном аккаунте и начнёт запись. Любой другой календарь — по ICS-ссылке: Яндекс, Outlook, iCloud.
 </td>
 </tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/shot-dictation.webp" alt="Диктовка: зажатая клавиша, волна голоса и распознанные слова, ниже — история надиктованного">
+<br><b>Диктовка в любом приложении</b><br>
+Зажал клавишу, сказал — текст встал под курсор в чате, письме или редакторе кода. Работает без интернета, звук не сохраняется, а надиктованное можно найти и скопировать ещё раз.
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/shot-calls.webp" alt="Главный экран: ближайший звонок сверху, ниже все записанные звонки по дням">
+<br><b>Все звонки на одном экране</b><br>
+Сверху ближайший звонок из календаря, ниже всё записанное по дням и твои задачи. Одна строка внизу и ищет, и отвечает на вопросы.
+</td>
+</tr>
 </table>
 
 <details>
@@ -101,7 +114,7 @@ Rust и системный WebView — без Electron, ffmpeg и Python. Каж
 
 <br>
 
-- **Расшифровка на устройстве во время звонка** — GigaAM v3 для русского (≈ 20–26× быстрее реального времени на M1 Pro), Parakeet v3 для 25 языков. После «Стоп» текст готов за секунды; час записи, если расшифровывать после, обрабатывается за 2–3 минуты.
+- **Расшифровка на устройстве во время звонка** — TinyASR уже внутри и работает сразу; на выбор GigaAM v3 для русского (≈ 20–26× быстрее реального времени на M1 Pro), Parakeet и Fluid Speech Pro для 25 языков. После «Стоп» текст готов за секунды; час записи, если расшифровывать после, обрабатывается за 2–3 минуты.
 - **Две дорожки без виртуальных драйверов** — Core Audio taps на macOS, WASAPI loopback на Windows, PulseAudio/PipeWire на Linux. Запись переживает падение приложения (теряется не больше пары секунд) и смену наушников. С Bluetooth-наушниками пишет встроенный микрофон, чтобы звонок не проваливался в режим гарнитуры.
 - **Словарь терминов** — «Google Mit» → «Google Meet», «джира» → «Jira»: встроенный список плюс свои слова. Фильтры «галлюцинаций» распознавания и эха.
 - **Предупреждает, если дорожка молчит** — не тот микрофон или звонок ушёл на телефон.
@@ -132,6 +145,7 @@ YadaCall замеряет процессор, память и Neural Engine и �
 
 | Модель | Назначение | Прогноз |
 |---|---|---|
+| TinyASR · 40 МБ | русский, украинский, английский | уже внутри |
 | GigaAM v3 · ~230 МБ | русская расшифровка | ≈ 26× реального времени |
 | Parakeet TDT v3 | 25 языков | ≈ 22× реального времени |
 | Gemma 4 E2B · ~2,8 ГБ | итоги на компьютере | ≈ 39 ток/с · 3,5 из 16 ГБ |
@@ -147,7 +161,7 @@ YadaCall замеряет процессор, память и Neural Engine и �
 flowchart LR
     subgraph PC["Твой компьютер — всё здесь происходит локально"]
         direction LR
-        REC["Две дорожки<br/>микрофон «я»<br/>звук звонка «собеседники»"] --> ASR["Расшифровка вживую<br/>Silero VAD +<br/>GigaAM v3 / Parakeet v3"]
+        REC["Две дорожки<br/>микрофон «я»<br/>звук звонка «собеседники»"] --> ASR["Расшифровка вживую<br/>Silero VAD +<br/>TinyASR / GigaAM v3 / Parakeet"]
         ASR --> SPK["Кто говорит<br/>CAM++"]
         SPK --> SUM["Итоги, решения, задачи<br/>Gemma 4 · llama.cpp"]
         SUM --> FILES["Папка встречи<br/>текст · итоги · звук<br/>+ поиск по всем встречам"]
@@ -176,29 +190,40 @@ flowchart LR
 
 | Система | Файл | Заметки |
 |---|---|---|
-| **macOS** 14.2+ (Apple Silicon) | `YadaCall_*_aarch64.dmg` | Сборка пока без подписи Apple: при первом запуске — правый клик по приложению → «Открыть», или `xattr -dr com.apple.quarantine /Applications/YadaCall.app`. |
-| **Windows** 10/11 x64 | `YadaCall_*_x64-setup.exe` или `.msi` | SmartScreen предупредит о неизвестном издателе: «Подробнее» → «Выполнить в любом случае». |
-| **Linux** x64 (Ubuntu 24.04+ и аналоги) | `.AppImage` или `.deb` | Нужен PulseAudio или PipeWire. |
+| **macOS** 14.2+ (Apple Silicon) | `YadaCall_*_aarch64.dmg` | Сборка пока без подписи Apple: после первого запуска разреши её в «Системные настройки → Конфиденциальность и безопасность». Команда ниже ставит без этого шага. |
+| **Windows** 10/11 x64 | `YadaCall_*_x64-setup.exe` | SmartScreen предупредит о неизвестном издателе: «Подробнее» → «Выполнить в любом случае». |
+| **Linux** x64 (Ubuntu 24.04+ и аналоги) | `.AppImage` или `.deb` | Нужен PulseAudio или PipeWire. Сам обновляется только `.AppImage`, для `.deb` приложение подскажет ссылку. |
 
-Модели скачиваются при первом запуске (расшифровка ≈ 230 МБ; Gemma 4 E2B для локальных итогов ≈ 2,8 ГБ — по желанию). Обновления приходят прямо в приложение.
+На Mac то же самое одной командой в Терминале. Она скачает последнюю версию, проверит подпись и заменит прежнюю:
+
+```sh
+curl -fsSL https://limeflash.github.io/yadacall/install.sh | sh
+```
+
+Расшифровка работает сразу после установки, скачивать ничего не нужно. Модели точнее и Gemma 4 E2B для локальных итогов (≈ 2,8 ГБ) — по желанию. Обновления приходят прямо в приложение.
+
+> [!IMPORTANT]
+> **С версии 0.1.x на 0.2 нужно перейти один раз вручную:** скачай установщик и поставь поверх. Звонки, настройки и модели останутся. Дальше обновления снова приходят сами. На Windows после этого удали прежнюю версию в «Установленных приложениях», на Linux — старый пакет `.deb`. Удаляя, не соглашайся стереть данные приложения.
 
 > [!NOTE]
 > Вход в Google-календарь сейчас в тестовом режиме у Google (ограниченный круг аккаунтов). Всем остальным подходит подписка на календарь по ICS-ссылке — она работает у всех.
 
 ## Под капотом
 
-**Стек:** Rust · Tauri 2 · Svelte 5 · ONNX Runtime · llama.cpp · SQLite (FTS5 + sqlite-vec). Сборки для трёх ОС собираются в GitHub Actions.
+**Стек:** Rust · [Rune](https://github.com/anomalyco/rune) · ONNX Runtime · llama.cpp · SQLite (FTS5 + sqlite-vec). Сборки для трёх ОС собираются в GitHub Actions.
 
 | Задача | Модель | Автор |
 |---|---|---|
+| Расшифровка из коробки | **[TinyASR](https://github.com/dkaraush/tinyasr)** | dkaraush |
 | Русская расшифровка | **GigaAM v3** | Сбер |
-| Расшифровка, 25 европейских языков | **Parakeet TDT v3** | NVIDIA |
+| Расшифровка, 25 европейских языков | **Parakeet TDT v3**, Parakeet Ultra | NVIDIA, Moondream |
+| Расшифровка, 25 европейских языков | **Fluid Speech Pro** | FluidVoice |
 | Границы речи | **Silero VAD** | Silero |
 | Кто говорит | **CAM++** | 3D-Speaker |
 | Поиск по смыслу | **multilingual-E5** | Microsoft |
 | Итоги на компьютере | **Gemma 4** | Google |
 
-<sub>Лицензии моделей — в <a href="catalog/models.json">catalog/models.json</a>. Модели скачиваются при первом запуске, а не лежат в установщике.</sub>
+<sub>Лицензии моделей — в <a href="catalog/models.json">catalog/models.json</a>. В установщике лежат только TinyASR и Silero VAD, остальные модели скачиваются по желанию.</sub>
 
 <details>
 <summary><b>Устройство репозитория</b></summary>
@@ -207,7 +232,7 @@ flowchart LR
 
 | Путь | Что внутри |
 |---|---|
-| `apps/desktop` | Tauri 2 + интерфейс на Svelte 5 |
+| `apps/desktop` | приложение и интерфейс на Rune |
 | `apps/cli` | консольная версия на том же движке |
 | `crates/yc-audio` | захват звука, ресемплинг, запись, устойчивая к падениям |
 | `crates/yc-ml` | ONNX-адаптеры: VAD, расшифровка, голоса, эмбеддинги |
@@ -215,6 +240,9 @@ flowchart LR
 | `crates/yc-store` | SQLite-индекс: полнотекст и векторы |
 | `crates/yc-hub` | каталог моделей, замер железа, загрузчик |
 | `crates/yc-engine` | оркестрация: запись, живая расшифровка, очередь задач |
+| `crates/yc-dictation` | диктовка: клавиша, запись фразы, вставка текста |
+| `crates/yc-app` | слой между движком и интерфейсом |
+| `tools/tinyasr-helper` | отдельная программа с TinyASR (GPL-3.0) |
 | `site/` | лендинг на Astro ([limeflash.github.io/yadacall](https://limeflash.github.io/yadacall/)) |
 
 </details>
@@ -249,11 +277,12 @@ flowchart LR
 ## Сборка из исходников
 
 ```bash
-git clone https://github.com/limeflash/yadacall && cd yadacall/apps/desktop
-pnpm install && pnpm tauri build --bundles app
+git clone https://github.com/limeflash/yadacall && cd yadacall
+./scripts/tinyasr.sh
+cargo run --release -p yadacall-desktop
 ```
 
-Нужны Rust (версия зафиксирована в `rust-toolchain.toml`), Node LTS и pnpm; C++-тулчейн не нужен.
+Нужен только Rust (версия зафиксирована в `rust-toolchain.toml`). На Linux ещё `libasound2-dev libpulse-dev libxkbcommon-dev libwayland-dev`. Как собрать установщик — в [docs/RELEASING.md](docs/RELEASING.md).
 
 **CLI** для экспериментов:
 
@@ -269,4 +298,6 @@ cargo run -p yadacall-cli -- --help
 
 ## Лицензия
 
-[MIT](LICENSE) — бесплатно и с открытым исходным кодом.
+[MIT](LICENSE) — бесплатно и с открытым исходным кодом. Рядом с приложением лежит отдельная программа `yadacall-tinyasr` с моделью TinyASR под GPL-3.0, её исходники — в [`tools/tinyasr-helper`](tools/tinyasr-helper).
+
+Fluid Speech Pro by FluidVoice. Built on NVIDIA Parakeet TDT 0.6B v3 and Moondream Parakeet Ultra (CC BY 4.0).

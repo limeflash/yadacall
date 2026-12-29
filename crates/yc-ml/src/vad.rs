@@ -19,8 +19,11 @@ const STATE_VALUES: usize = 2 * 128;
 const SPEECH_THRESHOLD: f32 = 0.5;
 const NEGATIVE_THRESHOLD: f32 = 0.35;
 const MIN_SPEECH_SAMPLES: u64 = 4_000;
-const MIN_SILENCE_SAMPLES: u64 = 8_000;
-const SPEECH_PAD_SAMPLES: u64 = 3_200;
+/// Speech cut into shorter pieces is recognised worse, single words not at all.
+const MIN_SILENCE_SAMPLES: u64 = 12_800;
+const SPEECH_PAD_SAMPLES: u64 = 6_400;
+/// Around a cut in unbroken speech: more would repeat words on both sides.
+const SPLIT_PAD_SAMPLES: u64 = 3_200;
 const MAX_REGION_SAMPLES: u64 = 320_000;
 const MAX_SPLIT_LOOKBACK_SAMPLES: u64 = 80_000;
 
@@ -36,6 +39,7 @@ pub struct SileroVad {
     samples_received: u64,
     samples_processed: u64,
     active_start: Option<u64>,
+    start_pad: u64,
     silence_start: Option<u64>,
     recent_probabilities: Vec<(u64, f32)>,
 }
@@ -61,6 +65,7 @@ impl SileroVad {
             samples_received: 0,
             samples_processed: 0,
             active_start: None,
+            start_pad: SPEECH_PAD_SAMPLES,
             silence_start: None,
             recent_probabilities: Vec::new(),
         })
@@ -123,6 +128,7 @@ impl SileroVad {
         if self.active_start.is_none() {
             if probability >= SPEECH_THRESHOLD {
                 self.active_start = Some(frame_start);
+                self.start_pad = SPEECH_PAD_SAMPLES;
             }
             return;
         }
@@ -136,7 +142,7 @@ impl SileroVad {
         if let (Some(start), Some(silence_start)) = (self.active_start, self.silence_start)
             && frame_end.saturating_sub(silence_start) >= MIN_SILENCE_SAMPLES
         {
-            self.push_region(start, silence_start, regions);
+            self.push_region(start, silence_start, SPEECH_PAD_SAMPLES, regions);
             self.active_start = None;
             self.silence_start = None;
             self.recent_probabilities.clear();
@@ -157,8 +163,9 @@ impl SileroVad {
             {
                 let split = split_frame.saturating_add((FRAME_SAMPLES / 2) as u64);
                 if split > start {
-                    self.push_region(start, split, regions);
+                    self.push_region(start, split, SPLIT_PAD_SAMPLES, regions);
                     self.active_start = Some(split);
+                    self.start_pad = SPLIT_PAD_SAMPLES;
                     self.silence_start = None;
                     self.recent_probabilities
                         .retain(|(sample, _)| *sample >= split);
@@ -167,14 +174,12 @@ impl SileroVad {
         }
     }
 
-    fn push_region(&self, start: u64, end: u64, regions: &mut Vec<SpeechRegion>) {
+    fn push_region(&self, start: u64, end: u64, end_pad: u64, regions: &mut Vec<SpeechRegion>) {
         if end.saturating_sub(start) < MIN_SPEECH_SAMPLES {
             return;
         }
-        let padded_start = start.saturating_sub(SPEECH_PAD_SAMPLES);
-        let padded_end = end
-            .saturating_add(SPEECH_PAD_SAMPLES)
-            .min(self.samples_received);
+        let padded_start = start.saturating_sub(self.start_pad);
+        let padded_end = end.saturating_add(end_pad).min(self.samples_received);
         if padded_end > padded_start {
             regions.push(SpeechRegion {
                 start: padded_start,
@@ -217,7 +222,12 @@ impl VoiceActivityDetector for SileroVad {
     fn flush(&mut self) -> Vec<SpeechRegion> {
         let mut regions = Vec::new();
         if let Some(start) = self.active_start.take() {
-            self.push_region(start, self.samples_received, &mut regions);
+            self.push_region(
+                start,
+                self.samples_received,
+                SPEECH_PAD_SAMPLES,
+                &mut regions,
+            );
         }
         self.clear_state();
         regions

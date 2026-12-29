@@ -12,7 +12,7 @@ Design goals, in priority order:
 3. **Light.** No ffmpeg, no Python, no C++ toolchain in the build. Installer stays small; models and
    the LLM runtime are downloaded on demand, after the app has shown whether they will run well.
 4. **Clean boundaries.** Domain logic is pure Rust with no I/O; adapters (audio, ONNX, SQLite, HTTP)
-   sit behind small traits; the Tauri layer is a thin shell.
+   sit behind small traits; the interface knows only `yc-app`.
 5. **Cross-platform.** macOS 14.2+ (Apple Silicon) first, Windows 10/11 and Linux from the same code.
 
 ## Workspace
@@ -25,7 +25,7 @@ crates/
   yc-audio     capture (mic via cpal; system audio via Core Audio process tap / WASAPI loopback /
                PulseAudio monitor), resampling to 16 kHz mono, crash-safe writer, level meters,
                silence watchdog.
-  yc-ml        ONNX Runtime (`ort`) adapters: Silero VAD, ASR engines (GigaAM v3, Parakeet TDT v3),
+  yc-ml        ONNX Runtime (`ort`) adapters: Silero VAD, ASR engines (GigaAM v3, Parakeet family),
                speaker embeddings, text embeddings. Featurisers and decoders live here.
   yc-store     SQLite index (rusqlite, bundled): meetings, segments, FTS5, sqlite-vec vectors,
                jobs, settings. On-disk meeting folders are the source of truth; the index is rebuildable.
@@ -33,12 +33,21 @@ crates/
                mirrors + sha256, runtime packs (llama.cpp server builds).
   yc-llm       chat providers (OpenAI-compatible: local llama-server / LM Studio / OpenRouter;
                Ollama native API for the local daemon and Ollama Cloud; Anthropic), llama-server supervisor, prompts, summary JSON schema, RAG answering.
+  yc-dictation key listener, short recordings, text clean-up and pasting into the focused app.
+  yc-tinyasr   talks to the separate TinyASR program over its standard input and output.
+  yc-app       what an interface needs from the engine: one `Backend` trait with plain requests and
+               events, the real implementation, integrations, and a demo with made-up data.
+  yc-mcp       MCP server over stdio.
   yc-engine    orchestration: recording sessions, live transcription, job pipeline state machine,
                event bus. The only crate that wires adapters together.
 apps/
-  desktop      Tauri 2 shell (src-tauri) + Svelte 5 UI (ui/). Commands are one-liners into yc-engine.
+  desktop      the app, on Rune: app (windows, menu), state (what is shown), screens, components, overlays
+               (dictation pill, tray panel, mini player), platform (tray, hotkeys, autostart, updates).
   cli          `yadacall` CLI: transcribe a file, run benchmarks, inspect hardware, manage models,
                serve MCP over stdio. Same engine, no UI — used heavily in tests and CI.
+tools/
+  tinyasr-helper  the TinyASR program, GPL-3.0, with its own workspace. The app starts it as a
+               separate process and never links it, so the app itself stays MIT.
 catalog/
   models.json  model + runtime catalog (embedded at build time, refreshable from GitHub).
 ```
@@ -91,8 +100,10 @@ No colons in names (Windows). The library can be synced/backed up as plain files
 
 ## Models and runtimes
 
-- **ASR**: GigaAM v3 e2e-RNNT (Russian, punctuation + casing, best Russian WER) and Parakeet TDT
-  0.6B v3 (25 European languages incl. Russian/English) via ONNX Runtime with CoreML / DirectML /
+- **ASR out of the box**: TinyASR (Russian, Ukrainian, English; 40 MB, shipped with the app), run as a
+  separate process. Packs for other languages are small downloads.
+- **ASR to download**: GigaAM v3 e2e-RNNT (Russian, punctuation + casing, best Russian WER) and Parakeet TDT
+  0.6B v3, Parakeet Ultra and Fluid Speech Pro (25 European languages incl. Russian/English) via ONNX Runtime with CoreML / DirectML /
   CUDA execution providers where available, CPU otherwise. Featurisers are ONNX graphs too, so the
   Rust side only runs sessions and a greedy transducer decode loop.
 - **VAD**: Silero VAD (ONNX, ~2 MB, bundled).
@@ -122,7 +133,25 @@ stores the measured factor, which recalibrates predictions for the other models 
 
 Downloads are resumable (HTTP Range), verified (sha256), atomic (temp file + rename), with mirror
 fallback (Hugging Face → hf-mirror → GitHub Releases), disk-space pre-check, pause/cancel, and
-progress streamed to the UI over a Tauri channel.
+progress streamed to the UI as events.
+
+## Interface
+
+The app is one process with one `State`. Views are functions of it; slow work runs on Tokio and comes
+back as a change to `State` (`request`, `later`). Windows sharing that state: main, tray panel, mini player
+and dictation pill. Levels, timers and other values that change many times a second go through live
+values, which redraw without building the view again. Fixed scenes for looking at a screen without
+a call are listed in `screens/mod.rs`:
+
+```sh
+YADACALL_DEMO=1 YADACALL_DATA_DIR=/tmp/demo cargo run -p yadacall-desktop -- --snap out.png --settle --scene meeting
+```
+
+## Updates
+
+The app reads `update.json` of the latest GitHub release, checks its Ed25519 signature against
+`apps/desktop/assets/update.pub`, downloads the package for its system in the background and installs it on
+restart or on quit. Versions before 0.2 look for `latest.json`, so they need one manual install.
 
 ## Privacy
 

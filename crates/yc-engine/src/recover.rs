@@ -116,14 +116,21 @@ impl Engine {
     /// Throws an unfinished recording away.
     pub async fn discard_recovery(self: &Arc<Self>, id: MeetingId) -> Result<()> {
         let dir = self.recording_root().join(id.to_string());
-        if self.inflight.lock().is_ok_and(|s| s.contains(&id)) {
+        let is_active = self
+            .active
+            .lock()
+            .is_ok_and(|a| a.as_ref().is_some_and(|s| s.id == id));
+        if is_active || !self.inflight.lock().is_ok_and(|mut s| s.insert(id)) {
             return Err(Error::Invalid("that recording is being processed".into()));
         }
-        self.blocking(move |_| {
-            std::fs::remove_dir_all(&dir)?;
-            Ok(())
-        })
-        .await
+        let removed = self
+            .blocking(move |_| {
+                std::fs::remove_dir_all(&dir)?;
+                Ok(())
+            })
+            .await;
+        self.inflight_remove(id);
+        removed
     }
 
     /// Imports an audio or video file as a meeting (one "them" track). Returns the new meeting's
@@ -181,13 +188,13 @@ impl Engine {
                 let (dir, path) = (dir.clone(), path.clone());
                 this.blocking(move |e| e.decode_import(&dir, &path)).await
             };
-            this.inflight_remove(id);
             match result {
                 Ok(()) => {
                     this.run_background_finalize(id, dir, language, true).await;
                 }
                 Err(e) => this.fail_import(id, &dir, &e),
             }
+            this.inflight_remove(id);
         });
         Ok(id)
     }
@@ -207,7 +214,7 @@ impl Engine {
         Ok(())
     }
 
-    fn inflight_remove(&self, id: MeetingId) {
+    pub(crate) fn inflight_remove(&self, id: MeetingId) {
         if let Ok(mut s) = self.inflight.lock() {
             s.remove(&id);
         }

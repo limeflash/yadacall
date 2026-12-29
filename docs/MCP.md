@@ -2,7 +2,7 @@
 
 ## Русский
 
-YadaCall запускает MCP stdio-сервер прямо из desktop-приложения или CLI. Для Claude Desktop вставьте JSON из Настройки → Подключения → «Подключить к Claude (MCP)» в конфигурацию MCP. Для Claude Code скопируйте предложенную там команду. Вручную:
+YadaCall запускает MCP stdio-сервер прямо из desktop-приложения или CLI. Сначала включите «Доступ к звонкам» в Настройки → Подключения. Затем добавьте сервер в конфигурацию Claude Desktop:
 
 ```json
 {"mcpServers":{"yadacall":{"command":"/Applications/YadaCall.app/Contents/MacOS/yadacall-desktop","args":["--mcp"]}}}
@@ -12,7 +12,7 @@ YadaCall запускает MCP stdio-сервер прямо из desktop-пр�
 claude mcp add yadacall -- "/Applications/YadaCall.app/Contents/MacOS/yadacall-desktop" --mcp
 ```
 
-CLI для разработки: `yadacall mcp`. Доступ к изменению задач включается только аргументом `--allow-write`.
+CLI для разработки: `yadacall mcp`. У CLI изменение задач включает аргумент `--allow-write`. У приложения доступ задаёт переключатель «Доступ к звонкам» в Настройки → Подключения: пока он выключен, сервер не отвечает, а если выключить его при работе, сервер завершится. Менять задачи можно, только если это там разрешено.
 
 Инструменты: `list_meetings`, `get_meeting`, `search_meetings` (FTS + эмбеддинги, если активна установленная модель E5; иначе только FTS), `list_tasks`, `upcoming_meetings`, `complete_task` (только с записью). Календарные события доступны, если существует локальный кэш; standalone-сервер возвращает пустой результат с пояснением, когда кэш недоступен.
 
@@ -22,7 +22,7 @@ CLI для разработки: `yadacall mcp`. Доступ к изменен�
 
 ## English
 
-YadaCall runs an MCP stdio server from the desktop executable or CLI. For Claude Desktop, paste the JSON from Settings → Connections → “Connect to Claude (MCP)” into its MCP configuration. For Claude Code, copy the command shown there. Example:
+YadaCall runs an MCP stdio server from the desktop executable or CLI. First turn on “Access to calls” in Settings → Connections. Then add the server to the Claude Desktop configuration:
 
 ```json
 {"mcpServers":{"yadacall":{"command":"/Applications/YadaCall.app/Contents/MacOS/yadacall-desktop","args":["--mcp"]}}}
@@ -32,7 +32,7 @@ YadaCall runs an MCP stdio server from the desktop executable or CLI. For Claude
 claude mcp add yadacall -- "/Applications/YadaCall.app/Contents/MacOS/yadacall-desktop" --mcp
 ```
 
-For development, run `yadacall mcp`. Task updates are enabled only with `--allow-write`.
+For development, run `yadacall mcp`. In the CLI, task updates are enabled with `--allow-write`. In the app, access is set in Settings → Connections → “Access to calls”: while it is off the server refuses to start, and turning it off stops a running one. Tasks can be changed only if that is allowed there.
 
 Tools: `list_meetings`, `get_meeting`, `search_meetings` (FTS plus embeddings when the installed E5 model is active, FTS-only otherwise), `list_tasks`, `upcoming_meetings`, and `complete_task` (write mode only). Calendar events are returned when a local cache is available; otherwise the standalone server returns an empty result with a note.
 

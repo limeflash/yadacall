@@ -512,6 +512,16 @@ function boot(): void {
 
   setTimeout(observe, 50);
 
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => {
+    const label = button.textContent;
+    button.addEventListener('click', () => {
+      void navigator.clipboard.writeText(button.dataset.copy ?? '').then(() => {
+        button.textContent = button.dataset.copied ?? label;
+        setTimeout(() => (button.textContent = label), 2000);
+      });
+    });
+  });
+
   // fresh release data (cached for an hour in sessionStorage); failures keep the baked links
   void fetchRelease().then((fresh) => {
     if (!fresh) return;

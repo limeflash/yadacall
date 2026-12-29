@@ -81,8 +81,8 @@ fn hash_pcm(pcm: &Path) -> Result<(u64, u64)> {
         }
         let total = carry + got;
         let whole = total & !1;
-        for c in buf[..whole].chunks_exact(2) {
-            hash.push(i16::from_le_bytes([c[0], c[1]]));
+        for sample in buf[..whole].as_chunks::<2>().0 {
+            hash.push(i16::from_le_bytes(*sample));
             n += 1;
         }
         buf.copy_within(whole..total, 0);

@@ -44,6 +44,10 @@ pub struct ClusterConfig {
 /// small cluster is "clearly someone else" is 0.25 (`distinct_similarity`).
 pub const DEFAULT_MERGE_SIMILARITY: f32 = 0.5;
 
+/// Similarity from which a speaker is taken for a saved voice. In real calls one person
+/// scored 0.83 or more from call to call, and two different people came as close as 0.69.
+pub const SAME_VOICE: f32 = 0.77;
+
 impl Default for ClusterConfig {
     fn default() -> Self {
         Self {
@@ -485,8 +489,10 @@ pub fn to_bytes(v: &[f32]) -> Vec<u8> {
 
 /// Inverse of [`to_bytes`]; a trailing partial float is ignored.
 pub fn from_bytes(b: &[u8]) -> Vec<f32> {
-    b.chunks_exact(4)
-        .map(|c| f32::from_le_bytes([c[0], c[1], c[2], c[3]]))
+    b.as_chunks::<4>()
+        .0
+        .iter()
+        .map(|c| f32::from_le_bytes(*c))
         .collect()
 }
 

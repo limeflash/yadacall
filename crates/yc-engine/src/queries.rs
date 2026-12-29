@@ -450,7 +450,10 @@ impl Engine {
     /// Answers a question over the library: retrieves the best passages and streams the
     /// [`Answerer`](crate::ports::Answerer)'s reply, including its egress note and citations.
     pub async fn ask(self: &Arc<Self>, question: String) -> Result<mpsc::Receiver<AnswerEvent>> {
-        Ok(self.ask_with_excerpts(question, None).await?.1)
+        Ok(self
+            .ask_with_excerpts(question, SearchFilters::default())
+            .await?
+            .1)
     }
 
     /// Like [`Engine::ask`], and also returns the excerpts handed to the answerer, so a caller can
@@ -458,7 +461,7 @@ impl Engine {
     pub async fn ask_with_excerpts(
         self: &Arc<Self>,
         question: String,
-        folder_id: Option<String>,
+        filters: SearchFilters,
     ) -> Result<(Vec<Excerpt>, mpsc::Receiver<AnswerEvent>)> {
         let answerer = self
             .ports
@@ -469,14 +472,7 @@ impl Engine {
         let q = question.clone();
         let excerpts = self
             .blocking(move |e| {
-                let hits = e.search_blocking(
-                    &q,
-                    &SearchFilters {
-                        folder_id,
-                        ..SearchFilters::default()
-                    },
-                    ASK_TOP_K,
-                )?;
+                let hits = e.search_blocking(&q, &filters, ASK_TOP_K)?;
                 Ok(e.excerpts_for(&hits))
             })
             .await?;

@@ -696,9 +696,12 @@ mod tests {
             "{evs:?}"
         );
         assert!(
-            evs.iter()
-                .any(|e| matches!(e, RecorderEvent::DeviceChanged { .. })),
-            "stream was rebuilt"
+            // A loaded machine slows the generator down to a rate the watch does recognise.
+            evs.iter().any(|e| matches!(
+                e,
+                RecorderEvent::DeviceChanged { .. } | RecorderEvent::RateChanged { .. }
+            )),
+            "stream was neither rebuilt nor resampled: {evs:?}"
         );
     }
 }

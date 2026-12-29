@@ -18,6 +18,26 @@ pub fn get(provider_id: &str) -> Result<Option<String>> {
     }
 }
 
+/// Whether a credential is stored. Does not read it: macOS asks the user before showing a secret to
+/// a program signed differently from the one that saved it, which every update without a certificate is.
+#[cfg(target_os = "macos")]
+pub fn exists(provider_id: &str) -> bool {
+    use security_framework::item::{ItemClass, ItemSearchOptions};
+
+    ItemSearchOptions::new()
+        .class(ItemClass::generic_password())
+        .service(KEYCHAIN_SERVICE)
+        .account(provider_id)
+        .load_attributes(true)
+        .search()
+        .is_ok_and(|found| !found.is_empty())
+}
+
+#[cfg(not(target_os = "macos"))]
+pub fn exists(provider_id: &str) -> bool {
+    get(provider_id).is_ok_and(|secret| secret.is_some())
+}
+
 /// Store or replace a provider credential in the OS keychain.
 pub fn set(provider_id: &str, secret: &str) -> Result<()> {
     let entry = keyring::Entry::new(KEYCHAIN_SERVICE, provider_id)

@@ -92,8 +92,8 @@ impl Backend for MonitorBackend {
                             let total = carry + n;
                             let whole = total - total % (4 * CHANNELS);
                             let count = whole / 4;
-                            for (o, b) in floats.iter_mut().zip(raw[..whole].chunks_exact(4)) {
-                                *o = f32::from_le_bytes([b[0], b[1], b[2], b[3]]);
+                            for (o, b) in floats.iter_mut().zip(raw[..whole].as_chunks::<4>().0) {
+                                *o = f32::from_le_bytes(*b);
                             }
                             sink.push_interleaved(&floats[..count], CHANNELS, |s| s);
                             raw.copy_within(whole..total, 0);

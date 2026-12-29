@@ -1,4 +1,4 @@
-//! Opening a URL in the user's default browser (the app normally passes Tauri's opener instead).
+//! Opening a URL in the user's default browser (the app normally passes its own opener instead).
 
 use std::process::{Command, Stdio};
 

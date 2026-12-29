@@ -107,6 +107,9 @@ pub enum ModelEngine {
     /// GigaAM CTC model, including the multilingual release.
     #[serde(rename = "gigaam-ctc")]
     GigaAmCtc,
+    /// TinyASR, run by a separate program.
+    #[serde(rename = "tinyasr")]
+    TinyAsr,
 }
 
 /// Optional local artifact names consumed by an ASR engine.
@@ -660,6 +663,8 @@ mod tests {
             "reasoning-off",
             "streaming",
             "tiny",
+            "builtin",
+            "language-pack",
         ];
         for model in &catalog.models {
             assert!(ids.insert(&model.id), "duplicate model id {}", model.id);
@@ -683,7 +688,8 @@ mod tests {
                 model
                     .languages
                     .iter()
-                    .all(|language| { matches!(language.as_str(), "ru" | "en" | "multilingual") })
+                    .all(|language| model.family == "TinyASR"
+                        || matches!(language.as_str(), "ru" | "en" | "multilingual"))
             );
             assert!(
                 model
@@ -701,7 +707,8 @@ mod tests {
                     file.path
                 );
                 assert!(
-                    file.urls.iter().any(|url| url.contains("huggingface.co/")),
+                    model.family == "TinyASR"
+                        || file.urls.iter().any(|url| url.contains("huggingface.co/")),
                     "{}:{} has no Hugging Face URL",
                     model.id,
                     file.path

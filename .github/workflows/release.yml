@@ -6,97 +6,114 @@ on:
       - 'v*'
   workflow_dispatch:
 
+env:
+  CARGO_TERM_COLOR: always
+  RUNE_REPO: https://github.com/anomalyco/rune.git
+  RUNE_REV: 614b3001114f588fc89db6c1ef2d90d355b465d3
+
 jobs:
-  release:
-    name: Release (${{ matrix.name }})
+  version:
+    name: The tag names the version
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - if: github.ref_type == 'tag'
+        run: |
+          version="$(cargo metadata --no-deps --format-version 1 \
+            | jq -r '.packages[] | select(.name == "yadacall-desktop").version')"
+          if [ "$GITHUB_REF_NAME" != "v$version" ]; then
+            echo "::error::The tag is $GITHUB_REF_NAME, the version in Cargo.toml is $version"
+            exit 1
+          fi
+
+  bundle:
+    name: Bundle (${{ matrix.name }})
+    needs: version
     runs-on: ${{ matrix.os }}
     permissions:
-      contents: write
+      contents: read
     strategy:
       fail-fast: false
       matrix:
         include:
           - name: macOS arm64
             os: macos-15
-            args: --target aarch64-apple-darwin --bundles app,dmg
           - name: Windows x64
             os: windows-latest
-            args: --bundles nsis,msi
           - name: Linux x64
             # 24.04: the prebuilt ONNX Runtime needs glibc 2.38+ and GCC 13 libstdc++.
             os: ubuntu-24.04
-            args: --bundles appimage,deb
-
     steps:
       - uses: actions/checkout@v4
-
-      - name: Install Linux build dependencies
+      - name: Linux system libraries
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev \
-            librsvg2-dev patchelf libasound2-dev libpulse-dev xdg-utils
-
-      - uses: pnpm/action-setup@v4
+          sudo apt-get install -y libasound2-dev libpulse-dev libxkbcommon-dev libwayland-dev
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          version: 11
-          run_install: false
-
-      - uses: actions/setup-node@v4
+          toolchain: 1.100.0
+      - uses: Swatinem/rust-cache@v2
         with:
-          node-version: lts/*
-          cache: pnpm
-          cache-dependency-path: apps/desktop/pnpm-lock.yaml
-
-      - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@stable
-        with:
-          toolchain: 1.93.1
-          components: clippy, rustfmt
-          targets: ${{ startsWith(matrix.os, 'macos') && 'aarch64-apple-darwin' || '' }}
-
-      - name: Cache Rust build artifacts
-        uses: Swatinem/rust-cache@v2
-        with:
-          workspaces: . -> target
-
-      - name: Install frontend dependencies
-        working-directory: apps/desktop
-        run: pnpm install --frozen-lockfile
-
-      - name: Build bundles and create draft release
-        # TODO(macOS signing): current signingIdentity is ad-hoc (-). When Apple credentials exist,
-        # set APPLE_CERTIFICATE, APPLE_CERTIFICATE_PASSWORD, APPLE_SIGNING_IDENTITY, KEYCHAIN_PASSWORD,
-        # APPLE_ID, APPLE_PASSWORD, and APPLE_TEAM_ID here, then enable notarization.
-        # TODO(Windows signing): when a publisher certificate exists, set WINDOWS_CERTIFICATE and
-        # WINDOWS_CERTIFICATE_PASSWORD here and configure the Tauri bundle signing step.
-        uses: tauri-apps/tauri-action@action-v1.0.0
+          workspaces: |
+            . -> target
+            tools/tinyasr-helper -> target
+      - name: Install the Rune bundler
+        run: cargo install --locked --git "$RUNE_REPO" --rev "$RUNE_REV" rune-cli --bin rune
+        shell: bash
+      - name: Install appimagetool
+        if: runner.os == 'Linux'
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/appimagetool" \
+            https://github.com/AppImage/appimagetool/releases/download/1.9.1/appimagetool-x86_64.AppImage
+          chmod +x "$RUNNER_TEMP/appimagetool"
+          echo "APPIMAGETOOL=$RUNNER_TEMP/appimagetool" >> "$GITHUB_ENV"
+          echo "APPIMAGE_EXTRACT_AND_RUN=1" >> "$GITHUB_ENV"
+      - name: Build the installers
+        shell: bash
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
-          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+          MACOS_SIGN_P12: ${{ runner.os == 'macOS' && secrets.MACOS_SIGN_P12 || '' }}
+          MACOS_SIGN_PASSWORD: ${{ runner.os == 'macOS' && secrets.MACOS_SIGN_PASSWORD || '' }}
           YADACALL_GOOGLE_CLIENT_ID: ${{ secrets.YADACALL_GOOGLE_CLIENT_ID }}
           YADACALL_GOOGLE_CLIENT_SECRET: ${{ secrets.YADACALL_GOOGLE_CLIENT_SECRET }}
-          # TODO(macOS signing): uncomment when Developer ID and notarization credentials are ready.
-          # APPLE_CERTIFICATE: ${{ secrets.APPLE_CERTIFICATE }}
-          # APPLE_CERTIFICATE_PASSWORD: ${{ secrets.APPLE_CERTIFICATE_PASSWORD }}
-          # APPLE_SIGNING_IDENTITY: ${{ secrets.APPLE_SIGNING_IDENTITY }}
-          # KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
-          # APPLE_ID: ${{ secrets.APPLE_ID }}
-          # APPLE_PASSWORD: ${{ secrets.APPLE_PASSWORD }}
-          # APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
-          # TODO(Windows signing): uncomment when the publisher certificate is ready.
-          # WINDOWS_CERTIFICATE: ${{ secrets.WINDOWS_CERTIFICATE }}
-          # WINDOWS_CERTIFICATE_PASSWORD: ${{ secrets.WINDOWS_CERTIFICATE_PASSWORD }}
+        run: ./scripts/bundle.sh
+      - uses: actions/upload-artifact@v4
         with:
-          projectPath: apps/desktop
-          tauriScript: pnpm tauri
-          tagName: v__VERSION__
-          releaseName: v__VERSION__
-          releaseDraft: true
-          prerelease: false
-          generateReleaseNotes: true
-          uploadUpdaterJson: true
-          uploadUpdaterSignatures: true
-          updaterJsonPreferNsis: true
-          args: ${{ matrix.args }}
+          name: installers-${{ runner.os }}
+          path: dist/*
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    name: Draft release
+    needs: bundle
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          toolchain: 1.100.0
+      - name: Install the update signer
+        run: >
+          cargo install --locked --git "$RUNE_REPO" --rev "$RUNE_REV" rune-update
+          --features manifest-sign --bin rune-update-sign
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: installers-*
+          path: dist
+          merge-multiple: true
+      - name: Sign the update manifest
+        env:
+          RUNE_UPDATE_KEY: ${{ secrets.RUNE_UPDATE_KEY }}
+        run: ./scripts/update-manifest.sh
+      - name: Create the draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(jq -r .release.version dist/update.json)"
+          gh release create "v$version" dist/* --draft --generate-notes \
+            --title "v$version" --target "$GITHUB_SHA"

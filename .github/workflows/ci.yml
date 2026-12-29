@@ -25,15 +25,16 @@ jobs:
       - uses: actions/checkout@v4
       - uses: dtolnay/rust-toolchain@stable
         with:
+          toolchain: 1.100.0
           components: clippy, rustfmt
       - uses: Swatinem/rust-cache@v2
       - name: Linux system libraries
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libasound2-dev libpulse-dev libwebkit2gtk-4.1-dev \
-            libayatana-appindicator3-dev librsvg2-dev patchelf
+          sudo apt-get install -y libasound2-dev libpulse-dev libxkbcommon-dev libwayland-dev
       - run: cargo fmt --all -- --check
         if: runner.os == 'Linux'
       - run: cargo clippy --workspace --all-targets
+      - run: cargo clippy --manifest-path tools/tinyasr-helper/Cargo.toml
       - run: cargo test --workspace

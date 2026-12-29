@@ -10,12 +10,15 @@
 //! Entry points: [`Recorder::start`] → [`RecorderHandle`], [`recover`] after a crash,
 //! [`encode_flac`] for retention, [`prevent_sleep`] and [`disk`] helpers, [`devices`] for the UI.
 
+pub mod chime;
 pub mod config;
 pub mod decode;
 pub mod devices;
 pub mod disk;
 pub mod flac;
+pub mod loudness;
 pub mod meter;
+pub mod microphone;
 pub mod recorder;
 pub mod recover;
 pub mod resample;
@@ -28,6 +31,7 @@ mod ingest;
 mod pipeline;
 mod supervisor;
 
+pub use chime::Chime;
 pub use config::{AudioFrame, DeviceSel, RecorderConfig, RecorderEvent, SilenceConfig};
 pub use decode::{DecodeInfo, decode_to_16k_mono};
 pub use devices::{
@@ -35,6 +39,8 @@ pub use devices::{
     output_is_builtin_speakers, resolve_default_mic, system_audio_support,
 };
 pub use flac::{Repair, encode_flac, repair_flac};
+pub use loudness::{Leveler, raise_quiet};
+pub use microphone::Microphone;
 pub use pipeline::LEVEL_HZ;
 pub use recorder::{Levels, Recorder, RecorderHandle};
 pub use recover::recover;

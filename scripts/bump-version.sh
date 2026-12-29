@@ -21,13 +21,6 @@ import sys
 root = Path(sys.argv[1])
 version = sys.argv[2]
 
-def replace_once(path: Path, pattern: str, replacement: str) -> str:
-    contents = path.read_text(encoding="utf-8")
-    updated, count = re.subn(pattern, replacement, contents, count=1, flags=re.MULTILINE)
-    if count != 1:
-        raise SystemExit(f"Expected one version field in {path.relative_to(root)}; found {count}")
-    return updated
-
 cargo_path = root / "Cargo.toml"
 cargo_contents = cargo_path.read_text(encoding="utf-8")
 workspace_pattern = r"(?ms)(^\[workspace\.package\]\s*\n)(.*?)(?=^\[|\Z)"
@@ -48,19 +41,8 @@ updated_cargo = (
     + cargo_contents[workspace_match.end(2):]
 )
 
-files = [
-    root / "apps/desktop/package.json",
-    root / "apps/desktop/src-tauri/tauri.conf.json",
-    root / "apps/desktop/ui/package.json",
-]
-json_pattern = r'^(\s*"version"\s*:\s*")[^"]+("\s*,?\s*)$'
-updates = [(cargo_path, updated_cargo)]
-for path in files:
-    updates.append((path, replace_once(path, json_pattern, rf'\g<1>{version}\g<2>')))
-
-for path, contents in updates:
-    path.write_text(contents, encoding="utf-8")
-print(f"Updated workspace and desktop package versions to {version}")
+cargo_path.write_text(updated_cargo, encoding="utf-8")
+print(f"Updated the workspace version to {version}")
 PY
 
 # Keep local workspace package versions in Cargo.lock aligned with the manifest.

@@ -212,6 +212,7 @@ fn configured_catalog_asr(spec: &ModelSpec) -> anyhow::Result<(AsrKind, AsrModel
         ModelEngine::GigaAmRnnt => AsrCatalogEngine::GigaAmRnnt,
         ModelEngine::GigaAmCtc => AsrCatalogEngine::GigaAmCtc,
         ModelEngine::ParakeetTdt => AsrCatalogEngine::ParakeetTdt,
+        ModelEngine::TinyAsr => anyhow::bail!("TinyASR models run in the app, choose another one"),
     };
     let files = spec.engine_files.as_ref();
     Ok(asr_config(

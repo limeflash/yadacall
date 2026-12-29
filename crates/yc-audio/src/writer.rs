@@ -223,6 +223,10 @@ impl TrackWriter {
 
     /// Records a device switch (the track continues in the same file).
     pub fn note_device_change(&mut self, device: &str) -> Result<()> {
+        let last = self.meta.device_changes.last();
+        if last.map_or(&self.meta.device, |change| &change.device) == device {
+            return Ok(());
+        }
         self.meta.device_changes.push(DeviceChange {
             at_ms: samples_to_ms(self.samples),
             device: device.to_owned(),

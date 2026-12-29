@@ -15,6 +15,8 @@ export interface ReleaseData {
   /** html_url of the release page */
   url: string;
   mac?: Asset;
+  /** What install.sh takes; releases before 0.2 have none. */
+  macZip?: Asset;
   win?: Asset;
   linux?: Asset;
   deb?: Asset;
@@ -33,8 +35,9 @@ interface RawAsset {
   size?: number;
 }
 
-const PATTERNS: [keyof Pick<ReleaseData, 'mac' | 'win' | 'linux' | 'deb'>, RegExp][] = [
+const PATTERNS: [keyof Pick<ReleaseData, 'mac' | 'macZip' | 'win' | 'linux' | 'deb'>, RegExp][] = [
   ['mac', /_aarch64\.dmg$/],
+  ['macZip', /_aarch64\.app\.zip$/],
   ['win', /_x64-setup\.exe$/],
   ['linux', /_amd64\.AppImage$/],
   ['deb', /_amd64\.deb$/],

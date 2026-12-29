@@ -13,6 +13,9 @@ export function href(path: string): string {
   return `${BASE}${path}`;
 }
 
+/** Installs the app from the Mac's terminal. */
+export const INSTALL_COMMAND = `curl -fsSL ${SITE}${BASE}/install.sh | sh`;
+
 /** Absolute URL on this site (for canonical, OG, sitemap). */
 export function abs(path: string): string {
   return `${SITE}${BASE}${path}`;

@@ -62,6 +62,8 @@ pub struct Engine {
     pub(crate) cfg: EngineConfig,
     events: broadcast::Sender<EngineEvent>,
     settings: RwLock<Settings>,
+    /// One change of the settings at a time, so that none is lost.
+    settings_writing: tokio::sync::Mutex<()>,
     pub(crate) active: Mutex<Option<Session>>,
     pub(crate) starting: AtomicBool,
     /// Meetings being imported/recovered right now (excluded from `pending_recoveries`).
@@ -119,6 +121,7 @@ impl Engine {
             cfg: config,
             events,
             settings: RwLock::new(settings),
+            settings_writing: tokio::sync::Mutex::new(()),
             active: Mutex::new(None),
             starting: AtomicBool::new(false),
             inflight: Mutex::new(HashSet::new()),
@@ -209,6 +212,7 @@ impl Engine {
         self: &Arc<Self>,
         f: impl FnOnce(&mut Settings),
     ) -> Result<Settings> {
+        let _writing = self.settings_writing.lock().await;
         let mut s = self.settings();
         f(&mut s);
         self.set_settings(s.clone()).await?;

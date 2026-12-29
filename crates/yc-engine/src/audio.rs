@@ -85,8 +85,10 @@ pub fn read_pcm_block(file: &mut File, start: u64, len: usize) -> Result<Vec<f32
     let mut bytes = Vec::with_capacity(len * 2);
     file.take(len as u64 * 2).read_to_end(&mut bytes)?;
     Ok(bytes
-        .chunks_exact(2)
-        .map(|c| f32::from(i16::from_le_bytes([c[0], c[1]])) / 32768.0)
+        .as_chunks::<2>()
+        .0
+        .iter()
+        .map(|c| f32::from(i16::from_le_bytes(*c)) / 32768.0)
         .collect())
 }
 

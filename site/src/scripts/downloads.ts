@@ -15,7 +15,7 @@ export function detectOs(): DlOs {
   return 'mac';
 }
 
-const KEY = 'yc-release-v1';
+const KEY = 'yc-release-v2';
 const TTL = 60 * 60 * 1000;
 
 function readCache(): ReleaseData | null {
@@ -69,6 +69,7 @@ export function applyRelease(root: ParentNode, rel: ReleaseData, ctx: Ctx): void
     root.querySelectorAll<HTMLAnchorElement>(`[data-dl-btn="${id}"]`).forEach((e) => (e.href = dlUrl(rel, id)));
   });
   root.querySelectorAll<HTMLAnchorElement>('[data-dl-deb]').forEach((e) => (e.href = rel.deb?.url ?? rel.url));
+  root.querySelectorAll<HTMLElement>('[data-terminal]').forEach((e) => (e.hidden = !rel.macZip));
   const macMb = mb(rel.mac, FALLBACK_MB.mac);
   const winMb = mb(rel.win, FALLBACK_MB.win);
   root.querySelectorAll<HTMLElement>('[data-chip-size="mac"]').forEach((e) => (e.textContent = `${macMb} ${ctx.unit}`));

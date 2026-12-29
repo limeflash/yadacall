@@ -16,7 +16,7 @@ use yc_text::{build_turns, chunk_turns};
 
 use crate::audio::{TrackAudio, write_s16};
 use crate::diarize::{
-    ClusterConfig, KnownVoice, assign_unlabelled, centroid, cluster, from_bytes,
+    ClusterConfig, KnownVoice, SAME_VOICE, assign_unlabelled, centroid, cluster, from_bytes,
     relabel_by_first_appearance, same_voice_merge,
 };
 use crate::engine::Engine;
@@ -25,6 +25,7 @@ use crate::jobs::JobPayload;
 use crate::meta::{SessionMeta, Source};
 use crate::participants::resolve_speakers;
 use crate::ports::SummaryInput;
+use crate::settings::MeetingLanguage;
 use crate::timeline::track_to_file_time;
 use crate::voices::VoiceEmailIndex;
 
@@ -191,12 +192,9 @@ impl Engine {
                 cluster_labels = relabel_by_first_appearance(&cluster_labels);
                 let count = cluster_labels.iter().copied().max().map_or(0, |m| m + 1);
                 let cents = cluster_centroids(&embedded, &cluster_labels, count);
-                let Some((absorbed, into)) = same_voice_merge(
-                    &cents,
-                    &known,
-                    settings.voice_match_threshold,
-                    cfg.distinct_similarity,
-                ) else {
+                let Some((absorbed, into)) =
+                    same_voice_merge(&cents, &known, SAME_VOICE, cfg.distinct_similarity)
+                else {
                     break;
                 };
                 for l in cluster_labels.iter_mut().filter(|l| **l == absorbed) {
@@ -228,7 +226,7 @@ impl Engine {
             &centroids,
             &known,
             &rec.meeting.participant_hints,
-            settings.voice_match_threshold,
+            SAME_VOICE,
         );
 
         let english = rec.meeting.language.to_ascii_lowercase().starts_with("en");
@@ -326,11 +324,15 @@ impl Engine {
                 name,
             })
             .collect();
+        let language = match self.settings().summary_language {
+            MeetingLanguage::Auto => rec.meeting.language.clone(),
+            chosen => chosen.code().to_owned(),
+        };
         let input = SummaryInput {
             meeting_id: id,
             title: rec.meeting.title.clone(),
             started_at: rec.meeting.started_at,
-            language: rec.meeting.language.clone(),
+            language,
             duration_ms: rec.meeting.duration_ms,
             turns,
             participants,

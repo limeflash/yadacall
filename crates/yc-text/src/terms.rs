@@ -14,7 +14,46 @@
 //!   contains Cyrillic, and a small stoplist protects ordinary Russian words that happen to sound
 //!   like a term (`телеграмма`).
 
+use serde::{Deserialize, Serialize};
 use yc_core::transcript::{Segment, TextCorrection};
+
+/// A word of the user's dictionary, with how the recogniser tends to hear it.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(from = "StoredTerm")]
+pub struct UserTerm {
+    pub word: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub heard: Option<String>,
+}
+
+/// Settings files from before 0.2 list plain words.
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum StoredTerm {
+    Word(String),
+    Pair { word: String, heard: Option<String> },
+}
+
+impl From<StoredTerm> for UserTerm {
+    fn from(stored: StoredTerm) -> Self {
+        match stored {
+            StoredTerm::Word(word) => word.into(),
+            StoredTerm::Pair { word, heard } => Self { word, heard },
+        }
+    }
+}
+
+impl From<&str> for UserTerm {
+    fn from(word: &str) -> Self {
+        word.to_owned().into()
+    }
+}
+
+impl From<String> for UserTerm {
+    fn from(word: String) -> Self {
+        Self { word, heard: None }
+    }
+}
 
 /// How a term is matched.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -160,7 +199,7 @@ impl TermDictionary {
     pub fn with_user_terms<I, S>(user: I) -> Self
     where
         I: IntoIterator<Item = S>,
-        S: AsRef<str>,
+        S: Into<UserTerm>,
     {
         let mut terms: Vec<Term> = BUILTIN
             .iter()
@@ -173,7 +212,8 @@ impl TermDictionary {
             })
             .collect();
         for raw in user {
-            let canonical = raw.as_ref().trim();
+            let UserTerm { word, heard } = raw.into();
+            let canonical = word.trim();
             if canonical.chars().count() < 2 || canonical.chars().count() > 40 {
                 continue;
             }
@@ -186,15 +226,25 @@ impl TermDictionary {
             } else {
                 Kind::Brand
             };
-            let term = Term {
+            let mut aliases: Vec<_> = heard
+                .iter()
+                .map(|heard| alias_tokens(heard))
+                .filter(|alias| !alias.is_empty())
+                .collect();
+            terms.retain(|t| {
+                let replaced = t.canonical.eq_ignore_ascii_case(canonical);
+                if replaced {
+                    aliases.extend_from_slice(&t.aliases);
+                }
+                !replaced
+            });
+            terms.push(Term {
                 canonical: canonical.to_owned(),
                 skeleton: skeleton_of(&tokens(canonical)),
                 kind,
                 ambiguous: false,
-                aliases: Vec::new(),
-            };
-            terms.retain(|t| !t.canonical.eq_ignore_ascii_case(canonical));
-            terms.push(term);
+                aliases,
+            });
         }
         Self { terms }
     }
