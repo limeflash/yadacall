@@ -5,8 +5,11 @@
 YadaCall records your call, transcribes it as you talk and collects the tasks.<br>
 The audio never leaves your computer.
 
+<b>A native app built with <a href="https://github.com/anomalyco/rune">Rune</a> and Rust, with no browser inside.</b>
+
 <a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/github/v/release/limeflash/yadacall?style=for-the-badge&label=Download&labelColor=1d1d22&color=7dd3a0" alt="Download the latest version"></a>&nbsp;
 <a href="https://limeflash.github.io/yadacall/en/"><img src="https://img.shields.io/badge/Website-1d1d22?style=for-the-badge" alt="Open the website"></a>&nbsp;
+<a href="https://github.com/anomalyco/rune"><img src="https://img.shields.io/badge/Rune%20%2B%20Rust-1d1d22?style=for-the-badge" alt="Built with Rune and Rust"></a>&nbsp;
 <a href="README.md"><img src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-1d1d22?style=for-the-badge" alt="Читать по-русски"></a>
 
 <sub>macOS · Windows · Linux &nbsp;·&nbsp; free, MIT &nbsp;·&nbsp; no account, no telemetry</sub>
@@ -103,6 +106,12 @@ A speech model for English, Russian and Ukrainian is included.
 
 Each meeting is a plain folder with the text, the summary and the audio. You can open it without YadaCall. [Privacy policy](https://limeflash.github.io/yadacall/en/privacy/)
 
+## Built with Rune
+
+[Rune](https://github.com/anomalyco/rune) is a native UI framework for Rust. Everything you see in YadaCall is made with it: the windows, the screens, the mini player, the cat's animations and the voice waves drawn by shaders. There is no Electron, WebView or JavaScript in the app.
+
+Transcription, search and audio recording are written in Rust too. If you are considering Rune, look at the code of a real app: the interface is in [`apps/desktop`](apps/desktop), and the [architecture](docs/ARCHITECTURE.md) explains how it all fits together.
+
 ## More
 
 <details>
@@ -154,7 +163,7 @@ cargo run --release -p yadacall-desktop
 
 You need Rust. On Linux also `libasound2-dev libpulse-dev libxkbcommon-dev libwayland-dev`.
 
-The app is written in Rust and [Rune](https://github.com/anomalyco/rune), with no browser inside. Read on: [architecture](docs/ARCHITECTURE.md), [releasing](docs/RELEASING.md), [your own Google OAuth client](docs/GOOGLE_OAUTH.md).
+Read on: [architecture](docs/ARCHITECTURE.md), [releasing](docs/RELEASING.md), [your own Google OAuth client](docs/GOOGLE_OAUTH.md).
 
 </details>
 
