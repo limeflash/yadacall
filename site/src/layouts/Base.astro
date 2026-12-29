@@ -25,7 +25,7 @@ interface Props {
 const { lang, title, description, paths, current, landing = false, noindex = false } = Astro.props;
 const x = X[lang];
 const canonical = abs(paths[current]);
-const og = abs(lang === 'en' ? '/og-en.png' : '/og.png');
+const og = abs(lang === 'en' ? '/preview-en.png' : '/preview.png');
 const preload = (lang === 'ru' ? ['onest-cyrillic', 'onest-latin'] : ['onest-latin']).map((font) => href(`/fonts/${font}.woff2`));
 const jsonLd = {
   '@context': 'https://schema.org',
