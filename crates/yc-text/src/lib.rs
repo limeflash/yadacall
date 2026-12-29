@@ -1,5 +1,6 @@
 //! Pure transcript transformations, formatting, chunking, and text normalization.
 
+mod cards;
 mod filters;
 mod folders;
 mod merge;
@@ -8,6 +9,7 @@ mod render;
 mod search_chunks;
 mod terms;
 
+pub use cards::hide_card_numbers;
 pub use filters::{
     DroppedEcho, EchoFilterConfig, EchoFilterResult, FilteredTranscript, HallucinationConfig,
     HallucinationDrop, HallucinationReason, filter_echo_duplicates, filter_hallucinations,

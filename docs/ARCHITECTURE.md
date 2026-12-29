@@ -33,6 +33,8 @@ crates/
                mirrors + sha256, runtime packs (llama.cpp server builds).
   yc-llm       chat providers (OpenAI-compatible: local llama-server / LM Studio / OpenRouter;
                Ollama native API for the local daemon and Ollama Cloud; Anthropic), llama-server supervisor, prompts, summary JSON schema, RAG answering.
+  yc-memory    notes about the user, learned from their questions to the assistant and never from calls:
+               quipu-embed over a database of its own (`memory.sqlite`).
   yc-dictation key listener, short recordings, text clean-up and pasting into the focused app.
   yc-tinyasr   talks to the separate TinyASR program over its standard input and output.
   yc-app       what an interface needs from the engine: one `Backend` trait with plain requests and

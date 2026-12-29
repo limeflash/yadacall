@@ -102,7 +102,7 @@ A speech model for English, Russian and Ukrainian is included.
 |---|---|
 | Audio, always | Model and update downloads |
 | Transcripts, summaries and search | Calendar requests, if you connect one |
-| Keys, in the system password store | Transcript text, if you choose a cloud model for summaries |
+| Keys, in the system password store | Transcript text, if you choose a cloud model for summaries or answers. Bank card numbers read out in digits are hidden |
 
 Each meeting is a plain folder with the text, the summary and the audio. You can open it without YadaCall. [Privacy policy](https://limeflash.github.io/yadacall/en/privacy/)
 
@@ -122,6 +122,7 @@ Transcription, search and audio recording are written in Rust too. If you are co
 - **Recording.** No virtual drivers. Survives an app crash and a change of headphones, warns you about a silent track. Pause, bookmarks, a mini player, import of audio and video files.
 - **Voices.** Group calls are split by speaker, and familiar voices are recognised from past meetings.
 - **Dictionary.** “jira” becomes “Jira”. You can add your own words.
+- **Assistant memory.** It remembers what you write to it about yourself and shows what it noted. You can delete the notes or switch memory off. It learns nothing from calls. A cloud model gets the notes along with your question.
 - **Calendar.** Several Google accounts, a reminder 1, 2 or 5 minutes ahead.
 - **Summaries.** Templates for a regular meeting, a stand-up, a 1:1 and an interview. Tasks from all meetings are on one screen.
 - **Files.** Export to Markdown and JSON. Keep the audio for 7 days, 30 days, always or not at all.

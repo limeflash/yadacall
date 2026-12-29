@@ -1,7 +1,7 @@
 use std::sync::Arc;
 
 use rune::TextEdit;
-use yc_app::api::{AskEvent, AskSink, Citation};
+use yc_app::api::{AskEvent, AskSink, Citation, MemoryChange};
 
 use super::State;
 use crate::screens::Route;
@@ -15,6 +15,8 @@ pub struct Ask {
     pub answer: String,
     pub citations: Vec<Citation>,
     pub progress: Progress,
+    /// What the question changed in the memory.
+    pub remembered: Vec<MemoryChange>,
     /// The source picked in the answer, highlighted in the list.
     pub picked: Option<u32>,
     turn: u64,
@@ -35,6 +37,8 @@ pub enum Progress {
     Done {
         generated: bool,
         provider: Option<String>,
+        /// Notes about the user went there too.
+        notes: bool,
     },
     Failed(String),
 }
@@ -88,9 +92,11 @@ impl Ask {
             AskEvent::Done { sent, generated } => {
                 self.progress = Progress::Done {
                     generated,
+                    notes: sent.notes > 0,
                     provider: (sent.provider != LOCAL_PROVIDER).then_some(sent.provider),
                 };
             }
+            AskEvent::Remembered { changes } => self.remembered = changes,
             AskEvent::Error { message } => self.progress = Progress::Failed(message),
         }
         true

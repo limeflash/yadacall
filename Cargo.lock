@@ -3253,6 +3253,11 @@ dependencies = [
 ]
 
 [[package]]
+name = "quipu-embed"
+version = "0.4.0"
+source = "git+https://github.com/limeflash/quipu-embed?tag=v0.4.0#275ef96d6f4601a37f6eecfee8b144bb978996d0"
+
+[[package]]
 name = "quote"
 version = "1.0.47"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4701,6 +4706,8 @@ version = "1.0.154"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e7e9cc8b1b85264074fbcc02a88680c4096b1e47df8f739dceb03bf482f04bd6"
 dependencies = [
+ "foldhash",
+ "indexmap",
  "itoa",
  "memchr",
  "serde",
@@ -6590,7 +6597,7 @@ checksum = "e450f9b2ed1dff33c94c12589a87338689467b9c4f5d8a5710bd09a847d2c8a7"
 
 [[package]]
 name = "yadacall-cli"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6619,7 +6626,7 @@ dependencies = [
 
 [[package]]
 name = "yadacall-desktop"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "chrono",
  "rune",
@@ -6639,7 +6646,7 @@ dependencies = [
 
 [[package]]
 name = "yc-app"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "block2",
@@ -6666,6 +6673,7 @@ dependencies = [
  "yc-engine",
  "yc-hub",
  "yc-llm",
+ "yc-memory",
  "yc-ml",
  "yc-store",
  "yc-text",
@@ -6674,7 +6682,7 @@ dependencies = [
 
 [[package]]
 name = "yc-audio"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "audioadapter-buffers",
  "cidre",
@@ -6698,7 +6706,7 @@ dependencies = [
 
 [[package]]
 name = "yc-connect"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "base64 0.22.1",
  "chrono",
@@ -6726,7 +6734,7 @@ dependencies = [
 
 [[package]]
 name = "yc-core"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "chrono",
  "serde",
@@ -6737,7 +6745,7 @@ dependencies = [
 
 [[package]]
 name = "yc-dictation"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "chrono",
  "objc2",
@@ -6756,7 +6764,7 @@ dependencies = [
 
 [[package]]
 name = "yc-engine"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-trait",
  "chrono",
@@ -6778,7 +6786,7 @@ dependencies = [
 
 [[package]]
 name = "yc-hub"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "chrono",
  "flate2",
@@ -6806,7 +6814,7 @@ dependencies = [
 
 [[package]]
 name = "yc-llm"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "async-stream",
  "async-trait",
@@ -6827,7 +6835,7 @@ dependencies = [
 
 [[package]]
 name = "yc-mcp"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "anyhow",
  "chrono",
@@ -6845,8 +6853,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "yc-memory"
+version = "0.2.1"
+dependencies = [
+ "quipu-embed",
+ "rusqlite",
+ "tracing",
+ "yc-core",
+]
+
+[[package]]
 name = "yc-ml"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "num_cpus",
  "ort",
@@ -6858,7 +6876,7 @@ dependencies = [
 
 [[package]]
 name = "yc-store"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "chrono",
  "rusqlite",
@@ -6872,7 +6890,7 @@ dependencies = [
 
 [[package]]
 name = "yc-text"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "chrono",
  "rust-stemmers",
@@ -6882,7 +6900,7 @@ dependencies = [
 
 [[package]]
 name = "yc-tinyasr"
-version = "0.2.0"
+version = "0.2.1"
 dependencies = [
  "serde",
  "serde_json",

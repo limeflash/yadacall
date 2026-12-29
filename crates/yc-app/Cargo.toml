@@ -14,6 +14,7 @@ yc-dictation.workspace = true
 yc-engine.workspace = true
 yc-hub.workspace = true
 yc-llm.workspace = true
+yc-memory.workspace = true
 yc-ml.workspace = true
 yc-store.workspace = true
 yc-text.workspace = true

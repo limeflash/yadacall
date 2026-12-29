@@ -366,22 +366,22 @@ fn summary_schema() -> JsonSchema {
             "additionalProperties": false,
             "required": ["title", "about", "decisions", "tasks", "open_questions"],
             "properties": {
-                "title": { "type": ["string", "null"] },
                 "about": { "type": "array", "minItems": 1, "maxItems": 3, "items": { "type": "string" } },
                 "decisions": { "type": "array", "items": {
                     "type": "object", "additionalProperties": false, "required": ["text", "at"],
-                    "properties": { "text": { "type": "string" }, "at": { "type": "string", "pattern": "^(?:[0-9]+:)?[0-5][0-9]:[0-5][0-9]$" } }
+                    "properties": { "at": { "type": "string", "pattern": "^(?:[0-9]+:)?[0-5][0-9]:[0-5][0-9]$" }, "text": { "type": "string" } }
                 } },
+                "open_questions": { "type": "array", "items": { "type": "string" } },
                 "tasks": { "type": "array", "items": {
                     "type": "object", "additionalProperties": false, "required": ["text", "owner", "due", "at"],
                     "properties": {
-                        "text": { "type": "string" },
-                        "owner": { "type": ["string", "null"] },
+                        "at": { "type": "string", "pattern": "^(?:[0-9]+:)?[0-5][0-9]:[0-5][0-9]$" },
                         "due": { "type": ["string", "null"] },
-                        "at": { "type": "string", "pattern": "^(?:[0-9]+:)?[0-5][0-9]:[0-5][0-9]$" }
+                        "owner": { "type": ["string", "null"] },
+                        "text": { "type": "string" }
                     }
                 } },
-                "open_questions": { "type": "array", "items": { "type": "string" } }
+                "title": { "type": ["string", "null"] }
             }
         }),
     }

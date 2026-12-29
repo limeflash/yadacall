@@ -3,7 +3,7 @@ use rune_headless::SelectOption;
 use yc_app::api::{KeepAudio, SettingsPatch};
 use yc_app::bookmark_screenshot::BookmarkScreenshot;
 
-use super::{hotkey, summaries};
+use super::{hotkey, memory, summaries};
 use crate::components::form::{Tone, group, pill, section, setting, toggle};
 use crate::components::select::Picker;
 use crate::state::{Hotkey, State};
@@ -135,6 +135,8 @@ pub fn view(s: &State, ui: Ui, layer: &mut Vec<El>) -> El {
         .child(recording)
         .child(section(ui, ui.tr("Итоги", "Summaries"), None))
         .child(summaries::view(s, ui, layer))
+        .child(section(ui, ui.tr("Память", "Memory"), None))
+        .child(memory::summary(s, ui))
         .child(section(ui, ui.tr("Хранение", "Storage"), None))
         .child(storage)
         .child(section(ui, ui.tr("Клавиши", "Shortcuts"), None))

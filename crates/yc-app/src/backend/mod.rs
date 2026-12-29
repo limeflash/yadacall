@@ -3,8 +3,10 @@
 //! Meetings, recorder, search, ask, tasks, import and settings map one to one onto the engine; the
 //! models screen is the `yc-hub` catalog with installed state and predictor verdicts; downloads stream
 //! progress as [`EngineEvent::Download`]. The pieces live in submodules: [`settings`] (UI settings <->
-//! engine settings), [`models`] (catalog, downloads, benchmarks), [`playback`] (audio for the player).
+//! engine settings), [`models`] (catalog, downloads, benchmarks), [`playback`] (audio for the player),
+//! [`memory`] (what the assistant remembers of the user).
 
+mod memory;
 mod models;
 pub mod playback;
 mod settings;
@@ -17,11 +19,13 @@ use async_trait::async_trait;
 use chrono::{DateTime, NaiveDateTime, Utc};
 use yc_core::events::EngineEvent;
 use yc_core::meeting::{MeetingId, MeetingStatus};
+use yc_core::memory::Memo;
 use yc_core::summary::Summary;
 use yc_core::{Error, Result};
 use yc_engine::ports::{AnswerEvent, Ports};
 use yc_engine::{Engine, EngineConfig, ImportOptions, MicChoice, StartOptions, YadaRecorder};
 use yc_hub::catalog::ModelKind as CatKind;
+use yc_memory::Notebook;
 use yc_store::SearchFilters;
 
 use crate::adapters::hub::{Insights, ModelHub};
@@ -109,6 +113,8 @@ pub struct EngineBackend {
     prefs: SharedPrefs,
     data_dir: PathBuf,
     own_tasks: Mutex<OwnTasks>,
+    /// `None` when its file is unreadable: the rest of the app works without it.
+    notes: Option<Arc<Notebook>>,
     events: EventSink,
     state: Mutex<State>,
     bench_lock: tokio::sync::Mutex<()>,
@@ -184,6 +190,10 @@ impl EngineBackend {
         ec.prevent_sleep = cfg.prevent_sleep;
         ec.skip_disk_check = cfg.skip_disk_check;
         let engine = Engine::open(ec).await?;
+        let notes = Notebook::open(&cfg.data_dir.join("memory.sqlite"))
+            .inspect_err(|error| tracing::warn!("the memory could not be opened: {error}"))
+            .ok()
+            .map(Arc::new);
 
         let backend = Arc::new_cyclic(|me| Self {
             me: me.clone(),
@@ -195,6 +205,7 @@ impl EngineBackend {
             prefs,
             data_dir: cfg.data_dir.clone(),
             own_tasks: Mutex::new(OwnTasks::open(cfg.data_dir.join("tasks.json"))),
+            notes,
             events: cfg.events,
             state: Mutex::new(State {
                 app: AppPrefs::load(&settings::prefs_path(&cfg.data_dir)),
@@ -213,6 +224,9 @@ impl EngineBackend {
         backend.spawn_event_pump();
         // A broken or removed llama.cpp runtime is repaired in the background.
         tokio::spawn(keeper.validate_in_background());
+        if let Some(notes) = &backend.notes {
+            tokio::spawn(memory::keep_clean(Arc::clone(notes)));
+        }
         // Existing installs that predate the automatic search-model download.
         let me = Arc::clone(&backend);
         tokio::spawn(async move { me.queue_default_embedder().await });
@@ -769,9 +783,25 @@ impl Backend for EngineBackend {
             meeting_id: meeting_id.map(mid).transpose()?,
             ..SearchFilters::default()
         };
+        // With summaries off the answerer returns the ranked passages only.
+        let generated_answer = read_prefs(&self.prefs).summary != SummaryMode::Off;
+        let asked = generated_answer && self.asks_to_remember(question).await;
+        let memo = if asked {
+            let changes = self.learn(question).await;
+            let memo = self.memo(question, Some(!changes.is_empty())).await;
+            if !changes.is_empty() {
+                sink(AskEvent::Remembered { changes });
+            }
+            memo
+        } else if generated_answer {
+            self.memo(question, None).await
+        } else {
+            Memo::default()
+        };
+        let notes = memo.notes.len() as u32;
         let (excerpts, mut rx) = match self
             .engine
-            .ask_with_excerpts(question.to_owned(), filters)
+            .ask_with_excerpts(question.to_owned(), filters, memo)
             .await
         {
             Ok(r) => r,
@@ -783,8 +813,6 @@ impl Backend for EngineBackend {
                 return Ok(());
             }
         };
-        // With summaries off the answerer returns the ranked passages only.
-        let generated_answer = read_prefs(&self.prefs).summary != SummaryMode::Off;
         while let Some(ev) = rx.recv().await {
             match ev {
                 AnswerEvent::Egress(_) => {}
@@ -814,11 +842,18 @@ impl Backend for EngineBackend {
                             } else {
                                 excerpts.len() as u32
                             },
+                            notes: if provider == "local" { 0 } else { notes },
                             provider,
                             audio: false,
                         },
                         generated: generated_answer,
                     });
+                    if generated_answer && !asked {
+                        let changes = self.learn(question).await;
+                        if !changes.is_empty() {
+                            sink(AskEvent::Remembered { changes });
+                        }
+                    }
                     break;
                 }
                 AnswerEvent::Failed(message) => {
@@ -831,6 +866,26 @@ impl Backend for EngineBackend {
             }
         }
         Ok(())
+    }
+
+    async fn memory(&self) -> Result<MemoryView> {
+        self.memory_view().await
+    }
+
+    async fn enable_memory(&self, on: bool) -> Result<()> {
+        self.with_notes(move |notes| notes.enable(on)).await?
+    }
+
+    async fn undo_memory(&self, numbers: Vec<u64>) -> Result<()> {
+        self.with_notes(move |notes| notes.undo(&numbers)).await?
+    }
+
+    async fn remove_note(&self, id: u64) -> Result<()> {
+        self.with_notes(move |notes| notes.remove(id)).await?
+    }
+
+    async fn clear_memory(&self) -> Result<()> {
+        self.with_notes(Notebook::clear).await?
     }
 
     async fn list_tasks(&self, include_done: bool) -> Result<Vec<TaskItem>> {

@@ -1,7 +1,8 @@
 use rune::{El, InlineAlign, InlineBox, Transition, col, el, icon, row, spacer, text};
-use yc_app::api::{Citation, UiLanguage};
+use yc_app::api::{Citation, MemoryAction, MemoryChange, UiLanguage};
 
 use crate::components::controls::{Dock, ask_dock, back_link, chip_button};
+use crate::components::form::{Tone, caption, pill};
 use crate::format;
 use crate::screens::Route;
 use crate::state::{About, Ask, Progress, State};
@@ -96,11 +97,12 @@ fn answer(ask: &Ask, ui: Ui) -> El {
         .child(body)
         .children((!ask.citations.is_empty()).then(|| sources(ask, ui)))
         .children(match &ask.progress {
-            Progress::Done { provider, .. } if !nothing => {
-                Some(footer(ask, provider.as_deref(), ui))
-            }
+            Progress::Done {
+                provider, notes, ..
+            } if !nothing => Some(footer(ask, provider.as_deref(), *notes, ui)),
             _ => None,
         })
+        .children((!ask.remembered.is_empty()).then(|| remembered(&ask.remembered, ui)))
 }
 
 /// The answer with its `[1]` marks turned into buttons.
@@ -112,8 +114,12 @@ fn prose(ask: &Ask, ui: Ui) -> El {
         .wrap()
         .w_full()
         .selectable(true);
+    let done = matches!(ask.progress, Progress::Done { .. });
     for (at, number) in marks {
         let known = ask.citations.iter().any(|c| c.n == number);
+        if done && !known {
+            continue;
+        }
         let slot = InlineBox::new(22.0, 18.0).align(InlineAlign::Middle);
         let mark = el().size(22.0, 18.0).px(1.0).child(
             el().key(format!("mark-{at}"))
@@ -250,10 +256,54 @@ fn source(citation: &Citation, picked: bool, ui: Ui) -> El {
         )
 }
 
-fn footer(ask: &Ask, provider: Option<&str>, ui: Ui) -> El {
+/// What the question left in the memory, with a way to take it back.
+fn remembered(changes: &[MemoryChange], ui: Ui) -> El {
+    let line = |change: &MemoryChange| {
+        let what = match change.action {
+            MemoryAction::Added => ui.tr("Запомнил", "Remembered"),
+            MemoryAction::Replaced => ui.tr("Поправил заметку", "Changed a note"),
+            MemoryAction::Removed => ui.tr("Забыл", "Forgot"),
+        };
+        let words = text(change.text.clone()).font(fonts::SMALL).wrap();
+        col()
+            .w_full()
+            .gap(1.0)
+            .child(text(what).font(fonts::CAPTION).color(ui.c.muted))
+            .child(words)
+    };
+    let lines = col().w_full().gap(8.0).children(changes.iter().map(line));
+    row()
+        .key("remembered")
+        .role("status")
+        .w_full()
+        .gap(12.0)
+        .center_y()
+        .px(15.0)
+        .py(10.0)
+        .radius(16.0)
+        .border(1.0, ui.c.border)
+        .transition(Transition::opacity())
+        .child(caption(ui, lines, None))
+        .child(pill(
+            ui,
+            "undo-remembered",
+            Tone::Plain,
+            None,
+            ui.tr("Отменить", "Undo"),
+            |s, _| s.undo_remembered(),
+        ))
+}
+
+fn footer(ask: &Ask, provider: Option<&str>, notes: bool, ui: Ui) -> El {
     let origin = match (provider, ui.lang) {
         (None, UiLanguage::Ru) => "Посчитано на этом компьютере".to_owned(),
         (None, UiLanguage::En) => "Worked out on this computer".to_owned(),
+        (Some(name), UiLanguage::Ru) if notes => {
+            format!("Отрывки и заметки о тебе отправлены в {name}, звук нет")
+        }
+        (Some(name), UiLanguage::En) if notes => {
+            format!("Excerpts and notes about you went to {name}, no audio")
+        }
         (Some(name), UiLanguage::Ru) => format!("Отрывки текста отправлены в {name}, звук нет"),
         (Some(name), UiLanguage::En) => format!("Text excerpts went to {name}, no audio"),
     };

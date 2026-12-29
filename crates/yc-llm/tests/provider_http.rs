@@ -7,6 +7,7 @@ use tokio::{
     net::{TcpListener, TcpStream},
     task::JoinHandle,
 };
+use yc_core::memory::Memo;
 use yc_core::{
     Error,
     meeting::{Bookmark, MeetingId},
@@ -396,9 +397,15 @@ async fn openai_sse_answer_returns_source_citation_mapping_and_egress_note() {
         start_ms: 50_000,
         text: "Давайте созвонимся в пятницу".into(),
     };
-    let answer = answer_question(&provider, "О чём договорились?", vec![hit.clone()], |_| {})
-        .await
-        .expect("answer");
+    let answer = answer_question(
+        &provider,
+        "О чём договорились?",
+        vec![hit.clone()],
+        &Memo::default(),
+        |_| {},
+    )
+    .await
+    .expect("answer");
     assert_eq!(answer.text, "Договорились о пятнице [1].");
     assert_eq!(answer.citations[0].meeting_id, hit.meeting_id);
     assert_eq!(answer.citations[0].start_ms, 50_000);
@@ -471,7 +478,7 @@ async fn ollama_ndjson_stream_joins_split_lines_and_skips_thinking() {
         start_ms: 1_000,
         text: "Привет".into(),
     };
-    let answer = answer_question(&provider, "Что было?", vec![hit], |_| {})
+    let answer = answer_question(&provider, "Что было?", vec![hit], &Memo::default(), |_| {})
         .await
         .expect("answer");
     assert_eq!(answer.text, "Привет [1]");

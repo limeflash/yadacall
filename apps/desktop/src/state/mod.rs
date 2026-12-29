@@ -7,6 +7,7 @@ mod dictation;
 mod events;
 mod library;
 mod meeting;
+mod memory;
 mod meters;
 mod models;
 mod places;

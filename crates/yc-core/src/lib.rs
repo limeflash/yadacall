@@ -7,6 +7,7 @@
 pub mod error;
 pub mod events;
 pub mod meeting;
+pub mod memory;
 pub mod ports;
 pub mod summary;
 pub mod transcript;

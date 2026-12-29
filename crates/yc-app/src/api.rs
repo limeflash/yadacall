@@ -151,8 +151,45 @@ pub struct Citation {
 #[serde(rename_all = "camelCase")]
 pub struct SentNote {
     pub excerpts: u32,
+    /// Notes about the user that went with the question.
+    #[serde(default)]
+    pub notes: u32,
     pub provider: String,
     pub audio: bool,
+}
+
+/// What the assistant remembers of the user.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MemoryView {
+    pub enabled: bool,
+    /// The latest first.
+    pub notes: Vec<MemoryNote>,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MemoryNote {
+    pub id: u64,
+    pub text: String,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum MemoryAction {
+    Added,
+    Replaced,
+    Removed,
+}
+
+/// What a question changed in the memory.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MemoryChange {
+    /// Undoes it.
+    pub number: u64,
+    pub action: MemoryAction,
+    pub text: String,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -169,6 +206,10 @@ pub enum AskEvent {
         sent: SentNote,
         #[serde(default = "yes")]
         generated: bool,
+    },
+    /// Before the answer when the question asked for it, else after [`AskEvent::Done`].
+    Remembered {
+        changes: Vec<MemoryChange>,
     },
     Error {
         message: String,
@@ -859,6 +900,12 @@ pub trait Backend: Send + Sync + 'static {
     async fn search(&self, query: &str, folder_id: Option<&str>) -> Result<Vec<SearchHit>>;
     /// Answers from every meeting, or from `meeting_id` alone.
     async fn ask(&self, question: &str, meeting_id: Option<&str>, sink: AskSink) -> Result<()>;
+    async fn memory(&self) -> Result<MemoryView>;
+    async fn enable_memory(&self, on: bool) -> Result<()>;
+    /// Takes back what a question changed.
+    async fn undo_memory(&self, numbers: Vec<u64>) -> Result<()>;
+    async fn remove_note(&self, id: u64) -> Result<()>;
+    async fn clear_memory(&self) -> Result<()>;
     async fn list_tasks(&self, include_done: bool) -> Result<Vec<TaskItem>>;
     /// Makes a task of a dictated text; `source` says where the text went.
     async fn add_task(&self, id: &str, text: &str, source: &str) -> Result<()>;

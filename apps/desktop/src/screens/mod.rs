@@ -113,6 +113,9 @@ pub const SCENES: &[Scene] = &[
     ("settings-calls", |s| {
         s.stage(|s| s.open_settings(SettingsTab::Calls))
     }),
+    ("settings-memory", |s| {
+        s.stage(|s| s.open_settings(SettingsTab::Memory))
+    }),
     ("settings-dictation", |s| {
         s.stage(|s| s.open_settings(SettingsTab::Dictation))
     }),
