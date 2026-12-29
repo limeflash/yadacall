@@ -178,6 +178,10 @@ const ru = {
       a: 'Google ещё проверяет приложение, поэтому круг аккаунтов ограничен. Любой календарь уже можно подключить по ссылке ICS.',
     },
     {
+      q: 'На чём написано приложение?',
+      a: 'На Rust и Rune, фреймворке для нативных интерфейсов. Внутри нет ни браузера, ни Electron. Код открыт, можно посмотреть, как всё устроено.',
+    },
+    {
       q: 'Это бесплатно?',
       a: 'Да. Код открыт под лицензией MIT, встроенная модель TinyASR — под GPL-3.0.',
     },
@@ -185,6 +189,7 @@ const ru = {
   finalTitle: 'Скажи это вслух',
   footer: 'YadaCall · MIT · 2026',
   releases: 'Релизы',
+  builtWith: 'Написано на Rune',
   policy: 'Политика конфиденциальности',
   requirements: { mac: 'macOS 14.2+, Apple Silicon', win: 'Windows 10 и 11', linux: 'Ubuntu 24.04 и новее' },
   forOs: 'Для ',
@@ -371,6 +376,10 @@ const en: Dict = {
       a: 'Google is still reviewing the app, so only some accounts can sign in. Any calendar already works through an ICS link.',
     },
     {
+      q: 'What is the app built with?',
+      a: 'Rust and Rune, a native UI framework. There is no browser and no Electron inside. The code is open, so you can see how it all works.',
+    },
+    {
       q: 'Is it free?',
       a: 'Yes. The code is open under the MIT license, and the built-in TinyASR model is under GPL-3.0.',
     },
@@ -378,6 +387,7 @@ const en: Dict = {
   finalTitle: 'Say it out loud',
   footer: 'YadaCall · MIT · 2026',
   releases: 'Releases',
+  builtWith: 'Built with Rune',
   policy: 'Privacy policy',
   requirements: { mac: 'macOS 14.2+, Apple Silicon', win: 'Windows 10 and 11', linux: 'Ubuntu 24.04 or later' },
   forOs: 'For ',

@@ -1,6 +1,6 @@
 ---
 import { T, type Lang } from '../lib/i18n';
-import { REPO, RELEASES_LATEST, href } from '../lib/site';
+import { REPO, RELEASES_LATEST, RUNE, href } from '../lib/site';
 
 interface Props {
   lang: Lang;
@@ -11,6 +11,7 @@ const t = T[lang];
 <footer class="foot">
   <span>{t.footer}</span>
   <nav aria-label={t.footLinks}>
+    <a href={RUNE}>{t.builtWith}</a>
     <a href={REPO}>GitHub</a>
     <a href={RELEASES_LATEST}>{t.releases}</a>
     <a href={href(lang === 'en' ? '/en/privacy/' : '/privacy/')}>{t.policy}</a>
