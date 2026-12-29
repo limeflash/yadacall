@@ -5,8 +5,11 @@
 YadaCall записывает созвон, расшифровывает его по ходу разговора и собирает задачи.<br>
 Звук не покидает твой компьютер.
 
+<b>Нативное приложение на <a href="https://github.com/anomalyco/rune">Rune</a> и Rust, без браузера внутри.</b>
+
 <a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/github/v/release/limeflash/yadacall?style=for-the-badge&label=%D0%A1%D0%BA%D0%B0%D1%87%D0%B0%D1%82%D1%8C&labelColor=1d1d22&color=7dd3a0" alt="Скачать последнюю версию"></a>&nbsp;
 <a href="https://limeflash.github.io/yadacall/"><img src="https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-1d1d22?style=for-the-badge" alt="Открыть сайт"></a>&nbsp;
+<a href="https://github.com/anomalyco/rune"><img src="https://img.shields.io/badge/Rune%20%2B%20Rust-1d1d22?style=for-the-badge" alt="Написано на Rune и Rust"></a>&nbsp;
 <a href="README.en.md"><img src="https://img.shields.io/badge/English-1d1d22?style=for-the-badge" alt="Read in English"></a>
 
 <sub>macOS · Windows · Linux &nbsp;·&nbsp; бесплатно, MIT &nbsp;·&nbsp; без аккаунта и телеметрии</sub>
@@ -101,6 +104,12 @@ curl -fsSL https://limeflash.github.io/yadacall/install.sh | sh
 
 Каждая встреча лежит обычной папкой: текст, итоги и звук. Её можно открыть и без YadaCall. [Политика конфиденциальности](https://limeflash.github.io/yadacall/privacy/)
 
+## Написано на Rune
+
+[Rune](https://github.com/anomalyco/rune) — фреймворк для нативных интерфейсов на Rust. На нём сделано всё, что ты видишь в YadaCall: окна, экраны, мини-плеер, анимации котика и голосовые волны на шейдерах. Electron, WebView и JavaScript в приложении нет.
+
+Расшифровка, поиск и запись звука тоже написаны на Rust. Если присматриваешься к Rune, загляни в код настоящего приложения: интерфейс лежит в [`apps/desktop`](apps/desktop), общее устройство описано в [архитектуре](docs/ARCHITECTURE.md).
+
 ## Подробнее
 
 <details>
@@ -152,7 +161,7 @@ cargo run --release -p yadacall-desktop
 
 Нужен Rust. На Linux ещё `libasound2-dev libpulse-dev libxkbcommon-dev libwayland-dev`.
 
-Приложение написано на Rust и [Rune](https://github.com/anomalyco/rune), без браузера внутри. Читай дальше: [архитектура](docs/ARCHITECTURE.md), [выпуск релизов](docs/RELEASING.md), [свой Google OAuth-клиент](docs/GOOGLE_OAUTH.md).
+Читай дальше: [архитектура](docs/ARCHITECTURE.md), [выпуск релизов](docs/RELEASING.md), [свой Google OAuth-клиент](docs/GOOGLE_OAUTH.md).
 
 </details>
 
