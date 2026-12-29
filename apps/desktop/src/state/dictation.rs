@@ -216,21 +216,25 @@ impl State {
                 self.show_pill(Shown::Listening { hands_free }, None);
             }
             Event::Level(_) => {}
-            Event::Words(words) => self.dictation.words = words,
+            Event::Words(words) => {
+                self.dictation.words = words;
+                self.pill.say(self.pill_words().to_owned());
+            }
             Event::Quiet(quiet) => {
                 if let Phase::Listening { hands_free } = self.dictation.phase {
-                    let shown = if quiet {
-                        Shown::Deaf
-                    } else {
-                        Shown::Listening { hands_free }
+                    let shown = match quiet {
+                        true if self.pill_words().is_empty() => Shown::Deaf,
+                        true => Shown::Paused { hands_free },
+                        false => Shown::Listening { hands_free },
                     };
                     self.show_pill(shown, None);
                 }
             }
             Event::Thinking => {
+                let hands_free = self.dictation.phase == Phase::Listening { hands_free: true };
                 self.dictation.phase = Phase::Thinking;
                 self.chime(Chime::End);
-                self.show_pill(Shown::Thinking, None);
+                self.show_pill(Shown::Thinking { hands_free }, None);
                 self.follow_shortcuts();
             }
             Event::Finished(outcome) => {
@@ -294,6 +298,15 @@ impl State {
         self.dictation.read_history();
     }
 
+    /// The words for the pill; none when they are switched off.
+    fn pill_words(&self) -> &str {
+        if self.settings.dictation.words {
+            &self.dictation.words
+        } else {
+            ""
+        }
+    }
+
     fn chime(&self, chime: Chime) {
         if self.settings.dictation.sounds {
             chime.play();
@@ -307,6 +320,8 @@ impl State {
         self.pill.show(Pill {
             settings: pill::Look::of(&self.settings),
             shown: Some(shown),
+            words: self.pill_words().to_owned(),
+            corrected: None,
             wave: self.dictation.wave.live.clone(),
             clock: self.dictation.clock.text.clone(),
         });

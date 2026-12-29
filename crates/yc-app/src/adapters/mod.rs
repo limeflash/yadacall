@@ -56,6 +56,8 @@ pub fn parse_summary_mode(v: &serde_json::Value) -> Option<SummaryMode> {
 #[derive(Debug, Clone, Default)]
 pub struct Prefs {
     pub asr: Option<String>,
+    /// Hears dictation instead of `asr`.
+    pub dictation: Option<String>,
     pub speaker: Option<String>,
     pub text_embedding: Option<String>,
     pub llm: Option<String>,

@@ -119,6 +119,18 @@ pub const SCENES: &[Scene] = &[
     ("settings-dictation", |s| {
         s.stage(|s| s.open_settings(SettingsTab::Dictation))
     }),
+    ("settings-dictation-no-words", |s| {
+        s.stage(|s| {
+            s.open_settings(SettingsTab::Dictation);
+            s.stage(|s| {
+                let models = s.models.overview.iter_mut().flat_map(|all| &mut all.models);
+                for model in models.filter(|model| model.family == "GigaAM") {
+                    model.installed = true;
+                    s.settings.dictation.model = Some(model.id.clone());
+                }
+            });
+        })
+    }),
     ("settings-models", |s| {
         s.stage(|s| s.open_settings(SettingsTab::Models))
     }),

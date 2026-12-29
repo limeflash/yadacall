@@ -62,15 +62,16 @@ pub(crate) fn start(
     Dictation::start(history, config, load, events)
 }
 
-/// The model chosen for calls when there is one, otherwise the built-in one: it is the quickest.
+/// The model chosen for dictation, else the one for calls, else the built-in one.
 pub(crate) fn loader(hub: Arc<ModelHub>, prefs: SharedPrefs) -> LoadSpeech {
     Arc::new(move || {
         let prefs = read_prefs(&prefs);
-        let chosen = prefs
-            .asr
-            .as_deref()
-            .and_then(|id| hub.spec(id).ok())
-            .filter(|spec| spec.engine != Some(ModelEngine::TinyAsr) && hub.is_installed(spec));
+        let chosen = [&prefs.dictation, &prefs.asr]
+            .into_iter()
+            .flatten()
+            .filter_map(|id| hub.spec(id).ok())
+            .find(|spec| hub.is_installed(spec))
+            .filter(|spec| spec.engine != Some(ModelEngine::TinyAsr));
         let speech: Box<dyn Speech> = match chosen {
             Some(spec) => Box::new(WholeSpeech::new(asr_loader(&hub, spec, prefs.words)?()?)),
             None => Box::new(TinySpeech::start(

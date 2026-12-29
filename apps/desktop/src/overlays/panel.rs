@@ -7,7 +7,7 @@ use rune::{
 use yc_app::api::{DictationPress, OllamaBase, SummaryMode};
 use yc_app::integrations::AgendaEvent;
 
-use crate::components::bars::bars;
+use crate::components::bars::{Look, bars};
 use crate::components::controls::icon_button;
 use crate::components::form::{status_dot, switch};
 use crate::components::mascot::mascot;
@@ -252,12 +252,16 @@ fn where_it_runs(s: &State, ui: Ui) -> El {
         .child(status_dot(ui.c.accent))
         .child(text(words).font(fonts::CAPTION).color(ui.c.muted))
         .child(spacer())
-        .children(s.models.dictation().map(|model| {
-            text(format::model_name(&model.name).to_owned())
-                .font(fonts::mono(11.0, 400.0))
-                .color(ui.c.muted)
-                .truncate()
-        }))
+        .children(
+            s.models
+                .dictation(s.settings.dictation.model.as_deref())
+                .map(|model| {
+                    text(format::model_name(&model.name).to_owned())
+                        .font(fonts::mono(11.0, 400.0))
+                        .color(ui.c.muted)
+                        .truncate()
+                }),
+        )
 }
 
 fn logo(ui: Ui) -> El {
@@ -528,8 +532,13 @@ fn recording(s: &State, ui: Ui) -> El {
                 ),
         )
         .child(
-            bars(ui, &s.meters.wave, 40, (WIDTH - 34.0, 30.0))
-                .mask_linear(std::f32::consts::FRAC_PI_2, [(0.0, 0.25), (1.0, 1.0)]),
+            bars(
+                &s.meters.wave,
+                40,
+                (WIDTH - 34.0, 30.0),
+                Look::Lively(ui.c.accent),
+            )
+            .mask_linear(std::f32::consts::FRAC_PI_2, [(0.0, 0.25), (1.0, 1.0)]),
         )
         .child(
             row()

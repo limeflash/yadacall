@@ -125,6 +125,26 @@ pub fn section(ui: Ui, name: &'static str, aside: Option<&'static str>) -> El {
         .children(aside.map(|aside| text(aside).font(fonts::sans(12.5, 400.0)).color(ui.c.muted)))
 }
 
+/// A heading with a link to a related page on the right.
+pub fn section_link(
+    ui: Ui,
+    name: &'static str,
+    link: &'static str,
+    open: impl Fn(&mut State) + 'static,
+) -> El {
+    section(ui, name, None).child(
+        text(link)
+            .key("section-link")
+            .role("link")
+            .focusable(true)
+            .font(fonts::sans(12.5, 400.0))
+            .color(ui.c.muted)
+            .hover_group()
+            .group_color(ui.c.text)
+            .on_press(open),
+    )
+}
+
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Tone {
     Plain,

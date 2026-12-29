@@ -526,6 +526,10 @@ pub struct DictationSettings {
     pub polish: bool,
     /// Follows the habits of the app the text goes to.
     pub adapt: bool,
+    /// Shows the words over all windows while they are spoken.
+    pub words: bool,
+    /// The speech model; `None` is the one for calls.
+    pub model: Option<String>,
     /// How long the texts stay in the history; the sound is never stored.
     pub history: KeepAudio,
 }
@@ -545,6 +549,8 @@ impl Default for DictationSettings {
             sounds: true,
             polish: true,
             adapt: true,
+            words: true,
+            model: None,
             history: KeepAudio::Days7,
         }
     }

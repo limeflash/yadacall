@@ -52,6 +52,7 @@ pub struct Menus {
     pub keep_audio: SelectState,
     pub screenshot: SelectState,
     pub history: SelectState,
+    pub dictation_model: SelectState,
 }
 
 impl State {
@@ -71,15 +72,16 @@ impl State {
                 self.refresh_memory();
             }
             SettingsTab::Memory => self.refresh_memory(),
-            SettingsTab::Models => self.refresh_models(),
+            SettingsTab::Models | SettingsTab::Dictation => self.refresh_models(),
             SettingsTab::Connections | SettingsTab::Accounts => self.refresh_connections(),
-            SettingsTab::Dictation => {}
         }
     }
 
     /// Shows the change at once and saves it; the saved settings come back normalised.
     pub fn change(&mut self, patch: SettingsPatch) {
+        let model = self.settings.dictation.model.clone();
         self.settings = std::mem::take(&mut self.settings).apply(patch.clone());
+        let other_model = self.settings.dictation.model != model;
         self.settings_changed();
         self.page.writes += 1;
         let write = self.page.writes;
@@ -94,6 +96,9 @@ impl State {
                 if s.page.writes == write {
                     s.settings = saved;
                     s.settings_changed();
+                }
+                if other_model {
+                    s.dictation.reload_speech();
                 }
                 if let Some(error) = error {
                     s.fail(&error);
