@@ -29,7 +29,7 @@ case "$(uname -s)" in
     mv "$bundled"/*.dmg "$out/YadaCall_${version}_aarch64.dmg"
     ;;
   Linux)
-    bundle --format appimage,deb --icon assets/icon/icon.png
+    bundle --format appimage,deb --icon assets/icon/icon.png --category Office
     mv "$bundled"/*.AppImage "$out/YadaCall_${version}_amd64.AppImage"
     mv "$bundled"/*.deb "$out/YadaCall_${version}_amd64.deb"
     ;;
