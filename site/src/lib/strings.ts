@@ -72,8 +72,8 @@ const LIMITED_USE =
 export const PRIVACY: Record<Lang, PrivacyDoc> = {
   ru: {
     title: 'Политика конфиденциальности',
-    updated: 'Действует с 13 октября 2026',
-    updatedIso: '2026-10-13',
+    updated: 'Действует с 29 декабря 2026',
+    updatedIso: '2026-12-29',
     lead: 'Коротко: YadaCall — программа для вашего компьютера. Звук и расшифровки не покидают его, у нас нет сервера и аккаунтов, а данные Google Календаря приложение только читает и хранит у вас на устройстве.',
     tocLabel: 'Содержание',
     sections: [
@@ -92,6 +92,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
 <li>Звук записывается и обрабатывается <strong>только на вашем компьютере</strong>: расшифровку делают модели, которые работают локально и без интернета.</li>
 <li>Встречи хранятся обычными файлами в выбранной вами папке: расшифровка (<code>transcript.md</code>, <code>transcript.json</code>), итоги и, если вы так решили, звук в формате FLAC.</li>
 <li>Срок хранения звука настраивается: не хранить, 7 дней, 30 дней или всегда. Текст и итоги остаются, пока вы сами их не удалите.</li>
+<li>Помощник может запоминать то, что вы сами пишете ему о себе в вопросах. Из звонков он ничего не запоминает. Заметки лежат <strong>на вашем компьютере</strong>; в настройках их можно удалить, а память выключить.</li>
 <li>Мы никогда не получаем ни звук, ни расшифровки. Их нельзя запросить у нас, потому что у нас их нет.</li>
 </ul>`,
       },
@@ -104,7 +105,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
 <li><strong>Загрузка моделей</strong> (Hugging Face и зеркало hf-mirror) и <strong>обновлений приложения</strong> (GitHub). В таких запросах нет вашего звука и текстов; серверы, как и любой сайт, видят IP-адрес запроса.</li>
 <li><strong>Google Календарь</strong> — только если вы сами подключили аккаунт Google (подробности в разделе «Данные Google»).</li>
 <li><strong>Календарь по ICS-ссылке</strong> — если вы добавили такую ссылку, приложение скачивает по ней события.</li>
-<li><strong>Облачный провайдер итогов</strong> — только если вы выбрали его в настройках: Ollama (локально или Ollama Cloud), Anthropic (Claude), OpenRouter или любой OpenAI-совместимый сервер. Тогда <strong>текст</strong> расшифровки (целиком или фрагментами, например для итогов или вопросов ко встречам) отправляется выбранному провайдеру и обрабатывается по его собственной политике конфиденциальности. <strong>Звук не отправляется никогда.</strong> Ключи API хранятся в связке ключей системы (Keychain / Credential Manager). Если выбрать итоги на компьютере или «Без итогов», текст никуда не уходит.</li>
+<li><strong>Облачный провайдер итогов</strong> — только если вы выбрали его в настройках: Ollama (локально или Ollama Cloud), Anthropic (Claude), OpenRouter или любой OpenAI-совместимый сервер. Тогда <strong>текст</strong> расшифровки (целиком или фрагментами, например для итогов или вопросов ко встречам) отправляется выбранному провайдеру и обрабатывается по его собственной политике конфиденциальности. Вместе с вопросом помощнику уходят и ваш вопрос, и заметки памяти, если она включена. Номера банковских карт, продиктованные цифрами, приложение старается скрыть перед отправкой, но распознать может не все. <strong>Звук не отправляется никогда.</strong> Ключи API хранятся в связке ключей системы (Keychain / Credential Manager). Если выбрать итоги на компьютере или «Без итогов», текст никуда не уходит.</li>
 </ul>
 <p>Приложение показывает, что именно ушло наружу: например, «6 фрагментов текста в Claude, аудио — нет».</p>`,
       },
@@ -161,8 +162,8 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
   },
   en: {
     title: 'Privacy policy',
-    updated: 'Effective 13 October 2026',
-    updatedIso: '2026-10-13',
+    updated: 'Effective 29 December 2026',
+    updatedIso: '2026-12-29',
     lead: 'In short: YadaCall is a program for your computer. Audio and transcripts never leave it, we have no server and no accounts, and the app only reads Google Calendar data and keeps it on your device.',
     tocLabel: 'Contents',
     sections: [
@@ -181,6 +182,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
 <li>Audio is recorded and processed <strong>only on your computer</strong>: transcription is done by models that run locally, with no internet needed.</li>
 <li>Meetings are stored as plain files in a folder you choose: the transcript (<code>transcript.md</code>, <code>transcript.json</code>), the summary and, if you choose to keep it, the audio as FLAC.</li>
 <li>Audio retention is a setting: don’t keep, 7 days, 30 days or forever. Text and summaries stay until you delete them.</li>
+<li>The assistant can remember what you write to it about yourself in your questions. It remembers nothing from calls. The notes are kept <strong>on your computer</strong>; in settings you can delete them or switch memory off.</li>
 <li>We never receive your audio or transcripts. There is nothing to request from us because we do not have it.</li>
 </ul>`,
       },
@@ -193,7 +195,7 @@ export const PRIVACY: Record<Lang, PrivacyDoc> = {
 <li><strong>Downloading models</strong> (Hugging Face and the hf-mirror mirror) and <strong>app updates</strong> (GitHub). These requests contain none of your audio or text; the servers, like any website, see the IP address of the request.</li>
 <li><strong>Google Calendar</strong> — only if you connected a Google account yourself (see “Google user data” below).</li>
 <li><strong>A calendar via ICS link</strong> — if you added one, the app downloads its events from that link.</li>
-<li><strong>A cloud summary provider</strong> — only if you pick one in settings: Ollama (local or Ollama Cloud), Anthropic (Claude), OpenRouter or any OpenAI-compatible server. In that case the <strong>text</strong> of the transcript (in full or in fragments, for example for summaries or questions across meetings) is sent to the provider you chose and handled under that provider’s own privacy policy. <strong>Audio is never sent.</strong> API keys are kept in the system keychain (Keychain / Credential Manager). If you choose on-device summaries or “No summaries”, no text leaves your computer.</li>
+<li><strong>A cloud summary provider</strong> — only if you pick one in settings: Ollama (local or Ollama Cloud), Anthropic (Claude), OpenRouter or any OpenAI-compatible server. In that case the <strong>text</strong> of the transcript (in full or in fragments, for example for summaries or questions across meetings) is sent to the provider you chose and handled under that provider’s own privacy policy. When you ask the assistant, your question and the memory notes, if memory is on, are sent too. The app tries to hide bank card numbers read out in digits before sending, but it may not recognise all of them. <strong>Audio is never sent.</strong> API keys are kept in the system keychain (Keychain / Credential Manager). If you choose on-device summaries or “No summaries”, no text leaves your computer.</li>
 </ul>
 <p>The app shows exactly what went out, for example “6 text fragments to Claude, no audio.”</p>`,
       },
