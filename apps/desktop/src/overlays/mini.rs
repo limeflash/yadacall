@@ -6,7 +6,7 @@ use rune::{
     text,
 };
 
-use crate::components::bars::bars;
+use crate::components::bars::{Look, bars};
 use crate::components::mascot::mascot;
 use crate::components::shell::recording_dot;
 use crate::state::State;
@@ -155,7 +155,12 @@ fn controls(s: &State, ui: Ui) -> El {
                 .font(fonts::mono(13.0, 600.0))
                 .live_text_reflow(&s.recorder.clock.text),
         )
-        .child(bars(ui, &s.meters.wave, 14, (54.0, 18.0)))
+        .child(bars(
+            &s.meters.wave,
+            14,
+            (54.0, 18.0),
+            Look::Lively(ui.c.accent),
+        ))
         .child(button(ui, "pause", pause, glyph).on_press(|s: &mut State| s.toggle_pause()))
         .child(
             button(

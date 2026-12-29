@@ -270,8 +270,10 @@ impl EngineBackend {
     /// Copies the model/provider choices from the engine settings to the adapters.
     fn sync_prefs(&self) {
         let s = self.engine.settings();
+        let dictation = self.lock().app.dictation.clone();
         if let Ok(mut p) = self.prefs.write() {
             p.asr = s.models.asr.clone();
+            p.dictation = dictation.and_then(|dictation| dictation.model);
             p.speaker = s.models.speaker.clone();
             p.text_embedding = s.models.text_embedding.clone();
             p.llm = s.models.llm.clone();

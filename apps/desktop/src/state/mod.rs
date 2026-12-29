@@ -47,7 +47,7 @@ pub use meeting::{
     speaker_name, speaker_slot,
 };
 pub use meters::{BARS, Meters};
-pub use models::{Models, is_built_in};
+pub use models::{Models, hears_live, is_built_in};
 pub use places::Places;
 pub use playback::{BARS as WAVE_BARS, Playback};
 pub use recorder::{Finished, Line, Mark, Recorder};

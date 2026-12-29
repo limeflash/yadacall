@@ -57,9 +57,19 @@ impl Models {
             .find(|model| model.kind == kind && model.active)
     }
 
-    /// The model that hears dictation: the one chosen for calls, else the built-in one.
-    pub fn dictation(&self) -> Option<&ModelEntry> {
-        self.active(ModelKind::Asr).or_else(|| self.built_in())
+    /// The models dictation can use; a language pack works as a part of the built-in one.
+    pub fn for_dictation(&self) -> impl Iterator<Item = &ModelEntry> {
+        self.built_in()
+            .into_iter()
+            .chain(self.speech().filter(|model| model.installed))
+    }
+
+    /// The model that hears dictation: the chosen one, else the one for calls, else the built-in one.
+    pub fn dictation(&self, chosen: Option<&str>) -> Option<&ModelEntry> {
+        self.for_dictation()
+            .find(|model| Some(model.id.as_str()) == chosen)
+            .or_else(|| self.active(ModelKind::Asr))
+            .or_else(|| self.built_in())
     }
 
     fn get_mut(&mut self, id: &str) -> Option<&mut ModelEntry> {
@@ -69,6 +79,11 @@ impl Models {
             .iter_mut()
             .find(|model| model.id == id)
     }
+}
+
+/// Gives the words while they are being said; the other models give the text at the end.
+pub fn hears_live(model: &ModelEntry) -> bool {
+    model.family == TINY
 }
 
 pub fn is_built_in(model: &ModelEntry) -> bool {
