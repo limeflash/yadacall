@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — встреча</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{theme}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+
+  <header class="yc-top">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab" aria-current="page">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a><a href="RecordIdle.dc.html" aria-label="Записать звонок" class="yc-cta yc-press"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: var(--ink-on-accent)"></span><span class="yc-hide-xs">Записать</span></a></div>
+  </header>
+
+  <main class="yc-main">
+    <section aria-label="Звонок" style="flex: 1; min-height: 0; position: relative; display: flex; flex-direction: column; overflow: hidden">
+
+      <sc-if value="{{menuOpen}}" hint-placeholder-val="{{ false }}">
+        <div class="yc-pop" role="menu" aria-label="Действия со встречей" style="position: absolute; z-index: 5; top: 88px; right: max(16px, calc(50% - 304px)); width: 280px; box-sizing: border-box; padding: 6px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-pop); display: flex; flex-direction: column">
+          <button type="button" role="menuitem" class="yc-mi" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font-size: 13px; text-align: left"><span style="display: inline-flex; color: var(--muted)"><x-import component-from-global-scope="Mistgate.Icon" name="text" size="{{s16}}"></x-import></span><span style="flex: 1">Переименовать</span></button>
+          <button type="button" role="menuitem" class="yc-mi" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font-size: 13px; text-align: left"><span style="display: inline-flex; color: var(--muted)"><x-import component-from-global-scope="Mistgate.Icon" name="search" size="{{s16}}"></x-import></span><span style="flex: 1">Найти в расшифровке</span><span class="mg-mono" style="font-size: 11px; color: var(--muted)">⌘F</span></button>
+          <button type="button" role="menuitem" class="yc-mi" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font-size: 13px; text-align: left"><span style="display: inline-flex; color: var(--muted)"><x-import component-from-global-scope="Mistgate.Icon" name="refresh" size="{{s16}}"></x-import></span><span style="flex: 1">Пересобрать итоги</span></button>
+          <span aria-hidden="true" style="height: 1px; margin: 5px 4px; background: var(--border)"></span>
+          <button type="button" role="menuitem" class="yc-mi" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font-size: 13px; text-align: left"><span style="display: inline-flex; color: var(--muted)"><x-import component-from-global-scope="Mistgate.Icon" name="people" size="{{s16}}"></x-import></span><span style="flex: 1">Назвать спикеров</span><span style="font-size: 12px; color: var(--accent-text)">1 новый</span></button>
+          <span aria-hidden="true" style="height: 1px; margin: 5px 4px; background: var(--border)"></span>
+          <button type="button" role="menuitem" class="yc-mi" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--text); font-size: 13px; text-align: left"><span style="display: inline-flex; color: var(--muted)"><x-import component-from-global-scope="Mistgate.Icon" name="share" size="{{s16}}"></x-import></span><span style="flex: 1">Экспорт</span><span style="font-size: 12px; color: var(--muted)">MD · Asana</span></button>
+          <button type="button" role="menuitem" class="yc-mi" style="display: flex; align-items: center; gap: 10px; height: 36px; padding: 0 10px; border: 0; border-radius: 10px; background: transparent; color: var(--danger-text); font-size: 13px; text-align: left"><x-import component-from-global-scope="Mistgate.Icon" name="trash" size="{{s16}}"></x-import><span style="flex: 1">Удалить</span></button>
+        </div>
+      </sc-if>
+
+      <div class="yc-scroll" style="flex: 1; min-height: 0">
+        <div style="max-width: 640px; box-sizing: border-box; margin: 0 auto; padding: 8px 28px 170px; display: flex; flex-direction: column; gap: 16px">
+          <a href="Library.dc.html" class="yc-back" style="margin-bottom: -10px"><x-import component-from-global-scope="Mistgate.Icon" name="back" size="{{s14}}"></x-import>Звонки</a>
+
+          <header style="display: flex; align-items: flex-start; gap: 16px">
+            <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+              <h1 class="yc-balance" style="margin: 0; font-size: 26px; line-height: 1.2; font-weight: 650; letter-spacing: -0.035em">Синк по запуску онбординга</h1>
+              <div class="mg-mono" style="font-size: 12px; color: var(--muted)">11:02 – 11:49 · 47 мин</div>
+            </div>
+            <x-import component-from-global-scope="Mistgate.IconButton" variant="square" aria-label="Ещё" on-click="{{toggleMenu}}">
+              <svg class="yc-icf" width="16" height="16" viewBox="0 0 24 24" style="stroke-width: 0"><circle cx="5" cy="12" r="1.9"></circle><circle cx="12" cy="12" r="1.9"></circle><circle cx="19" cy="12" r="1.9"></circle></svg>
+            </x-import>
+          </header>
+
+          <x-import component-from-global-scope="Mistgate.Segmented" variant="thumb" aria-label="Раздел встречи" value="{{tab}}" on-value-change="{{setTab}}" options="{{tabOptions}}"></x-import>
+
+          <sc-if value="{{isSummary}}" hint-placeholder-val="{{ true }}">
+            <div class="yc-in" style="display: flex; flex-direction: column; gap: 24px; padding-top: 4px">
+
+              <div style="border-radius: 16px; background: var(--surface-2)">
+                <button type="button" onClick="{{togglePeople}}" aria-expanded="{{peopleOpen}}" style="display: flex; align-items: center; gap: 12px; width: 100%; padding: 9px 14px; border: 0; border-radius: 16px; background: transparent; color: var(--text); text-align: left">
+                  <span style="display: inline-flex; align-items: center; padding-left: 6px">
+                    <span style="display: inline-flex; margin-left: -6px; padding: 2px; border-radius: 50%; background: var(--surface-2)"><x-import component-from-global-scope="Mistgate.Avatar" name="Аня" index="{{n1}}" size="{{s22}}"></x-import></span>
+                    <span style="display: inline-flex; margin-left: -6px; padding: 2px; border-radius: 50%; background: var(--surface-2)"><x-import component-from-global-scope="Mistgate.Avatar" name="Борис" index="{{n2}}" size="{{s22}}"></x-import></span>
+                    <span style="display: inline-flex; margin-left: -6px; padding: 2px; border-radius: 50%; background: var(--surface-2)"><x-import component-from-global-scope="Mistgate.Avatar" name="Вика" index="{{n3}}" size="{{s22}}"></x-import></span>
+                  </span>
+                  <span style="flex: 1; min-width: 0; font-size: 14px">Аня, Борис, Вика <span style="color: var(--muted)">и гость</span></span>
+                  <span style="display: inline-flex; color: var(--muted); transform: {{peopleRot}}; transition: transform 0.3s var(--ease-spring)"><x-import component-from-global-scope="Mistgate.Icon" name="chevronRight" size="{{s14}}"></x-import></span>
+                </button>
+                <sc-if value="{{peopleOpen}}" hint-placeholder-val="{{ false }}">
+                  <div class="yc-in" style="display: flex; flex-direction: column; gap: 9px; padding: 2px 16px 14px">
+                    <div style="font-size: 12px; color: var(--muted)">Кто сколько говорил</div>
+                    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px; font-size: 13px">Вы</span><span style="flex: 1; height: 5px; border-radius: 3px; background: var(--bg); overflow: hidden; display: block"><span style="display: block; height: 100%; width: 31%; border-radius: 3px; background: var(--accent-lavender)"></span></span><span class="mg-mono yc-num" style="width: 32px; text-align: right; font-size: 12px; color: var(--muted)">31%</span></div>
+                    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px; font-size: 13px">Аня</span><span style="flex: 1; height: 5px; border-radius: 3px; background: var(--bg); overflow: hidden; display: block"><span style="display: block; height: 100%; width: 34%; border-radius: 3px; background: var(--accent-sky)"></span></span><span class="mg-mono yc-num" style="width: 32px; text-align: right; font-size: 12px; color: var(--muted)">34%</span></div>
+                    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px; font-size: 13px">Борис</span><span style="flex: 1; height: 5px; border-radius: 3px; background: var(--bg); overflow: hidden; display: block"><span style="display: block; height: 100%; width: 18%; border-radius: 3px; background: var(--accent-sand)"></span></span><span class="mg-mono yc-num" style="width: 32px; text-align: right; font-size: 12px; color: var(--muted)">18%</span></div>
+                    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px; font-size: 13px">Вика</span><span style="flex: 1; height: 5px; border-radius: 3px; background: var(--bg); overflow: hidden; display: block"><span style="display: block; height: 100%; width: 15%; border-radius: 3px; background: var(--accent-rose)"></span></span><span class="mg-mono yc-num" style="width: 32px; text-align: right; font-size: 12px; color: var(--muted)">15%</span></div>
+                    <div style="display: flex; align-items: center; gap: 10px"><span style="width: 56px; font-size: 13px; color: var(--muted)">Гость</span><span style="flex: 1; font-size: 12px; color: var(--muted)">голос не узнан</span><x-import component-from-global-scope="Mistgate.Button" size="xs">назвать</x-import></div>
+                  </div>
+                </sc-if>
+              </div>
+
+              <section style="display: flex; flex-direction: column; gap: 8px">
+                <x-import component-from-global-scope="Mistgate.SectionLabel" as="h2">О чём встреча</x-import>
+                <p class="yc-pretty" style="margin: 0; font-size: 15px; line-height: 1.65">Релиз нового онбординга переносим с 17 на 24 октября: бэкенд не успевает с эндпоинтом прогресса, а без него приложение не помнит, где человек остановился.</p>
+                <p class="yc-pretty" style="margin: 0; font-size: 15px; line-height: 1.65">Экран разрешений уходит со старта — покажем его после первого звонка. Два варианта приветствия проверим A/B-тестом на 10% новых.</p>
+              </section>
+
+              <section style="display: flex; flex-direction: column; gap: 8px">
+                <x-import component-from-global-scope="Mistgate.SectionLabel" as="h2">Договорённости</x-import>
+                <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+                  <li style="display: flex; align-items: baseline; gap: 10px; font-size: 15px; line-height: 1.55"><span aria-hidden="true" style="flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); transform: translateY(-4px)"></span><button type="button" class="yc-dash" onClick="{{seekTo.s312}}" style="flex: 1">Релиз — 24 октября вместо 17-го</button><span class="mg-mono" style="flex: none; font-size: 11px; color: var(--muted)">05:12</span></li>
+                  <li style="display: flex; align-items: baseline; gap: 10px; font-size: 15px; line-height: 1.55"><span aria-hidden="true" style="flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); transform: translateY(-4px)"></span><button type="button" class="yc-dash" onClick="{{seekTo.s760}}" style="flex: 1">Экран разрешений — после первого звонка</button><span title="Из твоей заметки во время звонка" role="img" aria-label="Из твоей заметки" style="flex: none; display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--tone-sand)"><svg class="yc-ic" width="11" height="11" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"></path></svg></span><span class="mg-mono" style="flex: none; font-size: 11px; color: var(--muted)">12:40</span></li>
+                  <li style="display: flex; align-items: baseline; gap: 10px; font-size: 15px; line-height: 1.55"><span aria-hidden="true" style="flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); transform: translateY(-4px)"></span><button type="button" class="yc-dash" onClick="{{seekTo.s1265}}" style="flex: 1">Два приветствия — в A/B-тест на 10% новых</button><span class="mg-mono" style="flex: none; font-size: 11px; color: var(--muted)">21:05</span></li>
+                </ul>
+              </section>
+
+              <section style="display: flex; flex-direction: column; gap: 6px">
+                <x-import component-from-global-scope="Mistgate.SectionLabel" as="h2">Задачи</x-import>
+                <label style="display: flex; align-items: center; gap: 12px; padding: 4px 0; cursor: pointer">
+                  <input type="checkbox" class="yc-check" checked="{{done.t0}}" onChange="{{toggle.t0}}">
+                  <span class="{{cls.t0}}" style="flex: 1; min-width: 0; font-size: 15px">Обновить макеты экрана разрешений</span>
+                  <span style="flex: none; font-size: 12px; color: var(--muted)">вы · 15 окт</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 12px; padding: 4px 0; cursor: pointer">
+                  <input type="checkbox" class="yc-check" checked="{{done.t1}}" onChange="{{toggle.t1}}">
+                  <span class="{{cls.t1}}" style="flex: 1; min-width: 0; font-size: 15px">Собрать билд с новым порядком экранов</span>
+                  <span style="flex: none; font-size: 12px; color: var(--muted)">Борис · 16 окт</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 12px; padding: 4px 0; cursor: pointer">
+                  <input type="checkbox" class="yc-check" checked="{{done.t2}}" onChange="{{toggle.t2}}">
+                  <span class="{{cls.t2}}" style="flex: 1; min-width: 0; font-size: 15px">Финальные тексты приветствий</span>
+                  <span style="flex: none; font-size: 12px; color: var(--muted)">Аня · 17 окт</span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 12px; padding: 4px 0; cursor: pointer">
+                  <input type="checkbox" class="yc-check" checked="{{done.t3}}" onChange="{{toggle.t3}}">
+                  <span class="{{cls.t3}}" style="flex: 1; min-width: 0; font-size: 15px">Эндпоинт прогресса онбординга</span>
+                  <span style="flex: none; font-size: 12px; color: var(--muted)">Вика · 21 окт</span>
+                </label>
+              </section>
+
+              <section style="display: flex; flex-direction: column; gap: 8px">
+                <x-import component-from-global-scope="Mistgate.SectionLabel" as="h2">Осталось открытым</x-import>
+                <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px">
+                  <li style="display: flex; align-items: baseline; gap: 10px; font-size: 15px; line-height: 1.55"><span aria-hidden="true" style="flex: none; width: 4px; height: 4px; border-radius: 50%; background: var(--muted); transform: translateY(-4px)"></span><button type="button" class="yc-dash" onClick="{{seekTo.s2530}}" style="flex: 1">Нужен ли отдельный онбординг для iPad?</button><span class="mg-mono" style="flex: none; font-size: 11px; color: var(--muted)">42:10</span></li>
+                </ul>
+              </section>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{isTranscript}}" hint-placeholder-val="{{ false }}">
+            <div class="yc-in" style="display: flex; flex-direction: column; gap: 12px; padding-top: 4px">
+              <sc-for list="{{lines}}" as="l" hint-placeholder-count="8">
+                <sc-if value="{{l.mine}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; justify-content: flex-end; padding-left: 64px">
+                    <div class="{{l.on}}" style="display: flex; flex-direction: column; gap: 2px; padding: 9px 13px 7px; border: 1px solid transparent; border-radius: 18px 18px 6px 18px; background: var(--accent-soft)">
+                      <p class="yc-pretty" style="margin: 0; font-size: 14px; line-height: 1.55"><sc-for list="{{l.words}}" as="w" hint-placeholder-count="10"><span style="color: {{w.c}}; transition: color 0.15s">{{w.w}}</span><span> </span></sc-for></p>
+                      <span style="align-self: flex-end; display: inline-flex; align-items: center; gap: 6px"><sc-if value="{{l.eq}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 10px"><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out infinite"></span><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out 0.2s infinite"></span><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out 0.4s infinite"></span></span></sc-if><button type="button" class="yc-tcx mg-mono" onClick="{{l.go}}" style="padding: 0; border: 0; background: none; font-size: 11px; color: var(--muted); cursor: pointer">{{l.tc}}</button></span>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{l.theirs}}" hint-placeholder-val="{{ true }}">
+                  <div style="display: flex; align-items: flex-end; gap: 9px; padding-right: 64px">
+                    <x-import component-from-global-scope="Mistgate.Avatar" name="{{l.name}}" index="{{l.idx}}" size="{{s28}}"></x-import>
+                    <div class="{{l.on}}" style="min-width: 0; display: flex; flex-direction: column; gap: 2px; padding: 8px 13px 7px; border: 1px solid transparent; border-radius: 18px 18px 18px 6px; background: var(--surface-2)">
+                      <button type="button" class="yc-dash" style="align-self: flex-start; font-size: 12px; font-weight: 600; color: var(--muted)">{{l.name}}</button>
+                      <p class="yc-pretty" style="margin: 0; font-size: 14px; line-height: 1.55"><sc-for list="{{l.words}}" as="w" hint-placeholder-count="10"><span style="color: {{w.c}}; transition: color 0.15s">{{w.w}}</span><span> </span></sc-for></p>
+                      <span style="align-self: flex-end; display: inline-flex; align-items: center; gap: 6px"><sc-if value="{{l.eq}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 10px"><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out infinite"></span><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out 0.2s infinite"></span><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out 0.4s infinite"></span></span></sc-if><button type="button" class="yc-tcx mg-mono" onClick="{{l.go}}" style="padding: 0; border: 0; background: none; font-size: 11px; color: var(--muted); cursor: pointer">{{l.tc}}</button></span>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{l.guest}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: flex-end; gap: 9px; padding-right: 64px">
+                    <span aria-hidden="true" style="width: 28px; height: 28px; box-sizing: border-box; flex: none; border-radius: 50%; border: 1.5px dashed var(--faint); color: var(--muted); display: grid; place-items: center; font-size: 12px; font-weight: 650">?</span>
+                    <div class="{{l.on}}" style="min-width: 0; display: flex; flex-direction: column; gap: 3px; padding: 8px 13px 7px; border: 1px dashed var(--faint); border-radius: 18px 18px 18px 6px; background: var(--surface-2)">
+                      <span style="display: flex; align-items: center; gap: 8px"><span style="font-size: 12px; font-weight: 600; color: var(--muted)">Гость</span><x-import component-from-global-scope="Mistgate.Button" size="xs">кто это?</x-import></span>
+                      <p class="yc-pretty" style="margin: 0; font-size: 14px; line-height: 1.55"><sc-for list="{{l.words}}" as="w" hint-placeholder-count="10"><span style="color: {{w.c}}; transition: color 0.15s">{{w.w}}</span><span> </span></sc-for></p>
+                      <span style="align-self: flex-end; display: inline-flex; align-items: center; gap: 6px"><sc-if value="{{l.eq}}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="display: flex; align-items: flex-end; gap: 2px; height: 10px"><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out infinite"></span><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out 0.2s infinite"></span><span style="display: block; width: 2px; height: 3px; border-radius: 1px; background: var(--accent-text); animation: ycEq 0.7s ease-in-out 0.4s infinite"></span></span></sc-if><button type="button" class="yc-tcx mg-mono" onClick="{{l.go}}" style="padding: 0; border: 0; background: none; font-size: 11px; color: var(--muted); cursor: pointer">{{l.tc}}</button></span>
+                    </div>
+                  </div>
+                </sc-if>
+                <sc-if value="{{l.mark}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; justify-content: center"><span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 10px; border-radius: 12px; background: var(--tone-sand-bg); color: var(--tone-sand); font-size: 12px"><svg class="yc-ic" width="12" height="12" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"></path></svg>{{l.text}}</span></div>
+                </sc-if>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+
+      <div aria-hidden="true" style="position: absolute; left: 0; right: 10px; bottom: 0; height: 150px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg) 58%)"></div>
+      <div style="position: absolute; left: 24px; right: 24px; bottom: 16px; max-width: 600px; margin: 0 auto; display: flex; flex-direction: column; gap: 8px">
+        <sc-if value="{{showPlayer}}" hint-placeholder-val="{{ false }}">
+          <div class="yc-in" style="display: flex; align-items: center; gap: 10px; height: 44px; box-sizing: border-box; padding: 0 6px; border: 1px solid var(--border); border-radius: 22px; background: var(--dock); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow-dock)">
+            <button type="button" class="yc-press" onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="flex: none; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink-on-accent); display: grid; place-items: center">
+              <sc-if value="{{paused}}" hint-placeholder-val="{{ true }}"><svg class="yc-icf" width="12" height="12" viewBox="0 0 24 24" style="margin-left: 2px"><path d="M7 4.5v15l12.5-7.5z"></path></svg></sc-if>
+              <sc-if value="{{playing}}" hint-placeholder-val="{{ false }}"><svg class="yc-ic" width="12" height="12" viewBox="0 0 24 24" style="stroke-width: 3.4"><path d="M8 5v14M16 5v14"></path></svg></sc-if>
+            </button>
+            <span class="mg-mono yc-num" style="flex: none; font-size: 12px; color: var(--muted)"><span style="color: var(--text)">{{posLabel}}</span> / 47:12</span>
+            <button type="button" onClick="{{seekBar}}" aria-label="Перемотать запись" style="flex: 1; min-width: 80px; height: 28px; position: relative; display: flex; align-items: center; gap: 2px; padding: 0; border: 0; background: none; cursor: pointer">
+              <sc-for list="{{bars}}" as="b" hint-placeholder-count="90">
+                <span style="display: block; flex: 1; min-width: 1px; border-radius: 2px; height: {{b.h}}px; background: {{b.c}}; opacity: {{b.o}}"></span>
+              </sc-for>
+              <span aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{headPct}}%; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text)"></span>
+            </button>
+            <x-import component-from-global-scope="Mistgate.Button" size="sm" variant="ghost" on-click="{{cycleSpeed}}" aria-label="Скорость">{{speed}}</x-import>
+          </div>
+        </sc-if>
+        <form style="display: flex; align-items: center; gap: 10px; height: 48px; box-sizing: border-box; padding: 0 5px 0 18px; border: 1px solid var(--border); border-radius: 24px; background: var(--dock); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow-dock)">
+          <label style="flex: 1; min-width: 0; display: flex">
+            <span class="mg-sr">Вопрос о встрече</span>
+            <input type="text" placeholder="Спросить об этом звонке" style="flex: 1; min-width: 0; height: 36px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; outline-offset: 6px">
+          </label>
+          <button type="button" aria-label="Спросить о встрече" class="yc-press" style="flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--muted); display: grid; place-items: center">
+            <x-import component-from-global-scope="Mistgate.Icon" name="arrowUp" size="{{s16}}"></x-import>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"theme":{"editor":"enum","default":"dark","options":["dark","light","system"]},"tab":{"editor":"enum","default":"summary","options":["summary","transcript"]},"menu":{"editor":"boolean","default":false},"$preview":{"width":640,"height":720}}'>
+var DUR = 2832;
+var SPK_COLOR = ['var(--accent-lavender)', 'var(--accent-sky)', 'var(--accent-sand)', 'var(--accent-rose)', 'var(--muted)'];
+var SEG = [[0, 0], [80, 1], [312, 3], [340, 0], [405, 2], [520, 1], [700, 0], [760, 1], [785, 0], [900, 2], [1050, 2], [1180, 1], [1400, 0], [1560, 3], [1700, 2], [1812, 4], [1830, 1], [2100, 0], [2250, 3], [2390, 0], [2530, 2], [2675, 1], [2760, 0]];
+var SEEKS = [312, 760, 1265, 2530];
+var LINES = [
+  { t: 4, end: 80, who: 0, name: 'Вы', text: 'Всем привет. Сегодня коротко: сроки онбординга, экран разрешений и тексты приветствия.' },
+  { t: 80, end: 312, who: 1, name: 'Аня', text: 'По срокам всё упирается в прогресс онбординга — без него мы не помним, где человек остановился.' },
+  { t: 312, end: 340, who: 3, name: 'Вика', text: 'Честно, к семнадцатому эндпоинт не успеваю. Реально — двадцать первое, плюс пара дней на тесты.' },
+  { t: 340, end: 405, who: 0, name: 'Вы', text: 'Тогда двигаем релиз на двадцать четвёртое. Возражения есть?' },
+  { t: 405, end: 760, who: 2, name: 'Борис', text: 'Мне так даже удобнее — успею собрать билд с новым порядком экранов.' },
+  { mark: true, text: '12:40 · твоя закладка: экран разрешений' },
+  { t: 760, end: 785, who: 1, name: 'Аня', text: 'И давайте уберём экран разрешений со старта. Людей пугает микрофон до того, как они вообще кому-то позвонили.' },
+  { t: 785, end: 1812, who: 0, name: 'Вы', text: 'Согласен. Показываем после первого звонка — макеты обновлю я.' },
+  { t: 1812, end: 1998, who: 4, name: 'Гость', text: 'Можно уточню — а пуши после онбординга тоже переезжают на двадцать четвёртое?' },
+  { t: 1998, end: 2832, who: 1, name: 'Аня', text: 'Тексты приветствий доведу до четверга и скину в канал.' }
+];
+
+function fmt(s) {
+  s = Math.max(0, Math.round(s));
+  var m = Math.floor(s / 60), r = s % 60;
+  return (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+}
+function speakerAt(t) {
+  var k = 0;
+  for (var i = 0; i < SEG.length; i++) { if (t >= SEG[i][0]) k = SEG[i][1]; else break; }
+  return k;
+}
+
+class Component extends DCLogic {
+  componentDidMount() {
+    var self = this;
+    this._timer = setInterval(function () {
+      var s = self.state || {};
+      if (!s.playing) return;
+      var step = { '1×': 1, '1,5×': 1.5, '2×': 2 }[s.speed || '1×'] || 1;
+      var p = (s.pos == null ? 760 : s.pos) + step * 0.25;
+      self.setState({ pos: Math.min(DUR, p), playing: p < DUR });
+    }, 250);
+  }
+  componentWillUnmount() { clearInterval(this._timer); }
+  renderVals() {
+    var self = this;
+    var s = this.state || {};
+    var tab = s.tab || this.props.tab || 'summary';
+    var menuOpen = s.menu == null ? !!this.props.menu : s.menu;
+    var pos = s.pos == null ? 760 : s.pos;
+    var playing = !!s.playing;
+    var done = Object.assign({ t0: true, t1: false, t2: false, t3: false }, s.done || {});
+    var peopleOpen = !!s.people;
+
+    var N = 90, bars = [];
+    for (var i = 0; i < N; i++) {
+      var t = (i + 0.5) / N * DUR;
+      var a = Math.abs(Math.sin((i + 1) * 12.9898) * 43758.5453) % 1;
+      var b = Math.abs(Math.sin((i + 7) * 78.233) * 12543.21) % 1;
+      bars.push({ h: Math.round(4 + a * 13 + b * 8), c: SPK_COLOR[speakerAt(t)], o: t <= pos ? 1 : 0.28 });
+    }
+
+    var go = function (t) { return function () { self.setState({ pos: t, playing: true, touched: true }); }; };
+    var seekTo = {};
+    SEEKS.forEach(function (t) { seekTo['s' + t] = go(t); });
+
+    var toggle = {}, cls = {};
+    ['t0', 't1', 't2', 't3'].forEach(function (k) {
+      toggle[k] = function () { var d = Object.assign({}, done); d[k] = !done[k]; self.setState({ done: d }); };
+      cls[k] = done[k] ? 'yc-task-done' : '';
+    });
+
+    var lines = LINES.map(function (l) {
+      if (l.mark) return { mark: true, mine: false, theirs: false, guest: false, text: l.text };
+      return {
+        mark: false,
+        mine: l.who === 0,
+        theirs: l.who > 0 && l.who < 4,
+        guest: l.who === 4,
+        name: l.name,
+        idx: l.who,
+        text: l.text,
+        tc: fmt(l.t),
+        go: go(l.t),
+        on: pos >= l.t && pos < l.end ? 'yc-bub-on' : '',
+        eq: playing && pos >= l.t && pos < l.end,
+        words: l.text.split(' ').map(function (w, k) {
+          var active = playing && pos >= l.t && pos < l.end;
+          var said = Math.floor((pos - l.t) / 0.42);
+          return { w: w, c: active && k >= said ? 'var(--muted)' : 'var(--text)' };
+        })
+      };
+    });
+
+    var speed = s.speed || '1×';
+
+    return {
+      accent: this.props.accent || '#7dd3a0',
+      theme: this.props.theme === 'system' ? ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light') : (this.props.theme || 'dark'),
+      n1: 1, n2: 2, n3: 3,
+      s12: 12, s14: 14, s16: 16, s22: 22, s28: 28,
+      tab: tab,
+      isSummary: tab !== 'transcript',
+      isTranscript: tab === 'transcript',
+      tabOptions: [
+        { value: 'summary', label: 'Итоги' },
+        { value: 'transcript', label: 'Расшифровка' }
+      ],
+      setTab: function (v) { self.setState({ tab: v, menu: false }); },
+      menuOpen: menuOpen,
+      toggleMenu: function () { self.setState({ menu: !menuOpen }); },
+      peopleOpen: peopleOpen,
+      peopleRot: peopleOpen ? 'rotate(90deg)' : 'rotate(0deg)',
+      togglePeople: function () { self.setState({ people: !peopleOpen }); },
+      showPlayer: tab === 'transcript' || playing || !!s.touched,
+      bars: bars,
+      headPct: (pos / DUR * 100).toFixed(2),
+      posLabel: fmt(pos),
+      playing: playing,
+      paused: !playing,
+      playLabel: playing ? 'Пауза' : 'Слушать',
+      togglePlay: function () { self.setState({ playing: !playing, touched: true }); },
+      seekBar: function (e) {
+        var r = e.currentTarget.getBoundingClientRect();
+        var x = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+        self.setState({ pos: Math.round(x * DUR), touched: true });
+      },
+      speed: speed,
+      cycleSpeed: function () {
+        var order = ['1×', '1,5×', '2×'];
+        self.setState({ speed: order[(order.indexOf(speed) + 1) % order.length] });
+      },
+      seekTo: seekTo,
+      done: done,
+      toggle: toggle,
+      cls: cls,
+      lines: lines
+    };
+  }
+}
+</script>
+</body>
+</html>

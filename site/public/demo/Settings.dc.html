@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — настройки</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{themeAttr}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45; transition: background-color 0.5s, color 0.5s">
+
+  <header class="yc-top">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><sc-if value="{{callsOn}}" hint-placeholder-val="{{ true }}"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></sc-if></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear" aria-current="page"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div>
+  </header>
+  <main class="yc-main">
+    <div class="yc-scroll yc-set">
+    <nav class="yc-side" aria-label="Разделы настроек"><a href="Settings.dc.html" class="yc-snav" aria-current="{{nav.gen}}">Общие</a><sc-if value="{{callsOn}}" hint-placeholder-val="{{ true }}"><a href="SettingsCalls.dc.html" class="yc-snav" aria-current="{{nav.calls}}">Звонки</a></sc-if><sc-if value="{{dictOn}}" hint-placeholder-val="{{ true }}"><a href="SettingsDictation.dc.html" class="yc-snav" aria-current="{{nav.dict}}">Диктовка</a></sc-if><a href="Models.dc.html" class="yc-snav" aria-current="{{nav.models}}">Модели</a><sc-if value="{{callsOn}}" hint-placeholder-val="{{ true }}"><a href="Integrations.dc.html" class="yc-snav" aria-current="{{nav.conn}}">Подключения</a></sc-if></nav>
+      <div class="yc-setbody"><sc-if value="{{isGen}}" hint-placeholder-val="{{ true }}"><div class="yc-in" style="display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0"><h1 class="mg-sr">Общие</h1><div class="yc-box"><label class="yc-opt" style="min-height: 68px"><span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 12px; background: {{dictBg}}; color: {{dictFg}}; display: grid; place-items: center; transition: background-color 0.3s, color 0.3s"><svg class="yc-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg></span><span class="yc-optt"><span style="font-weight: 600">Диктовка</span><small>Зажал клавишу, сказал — текст в любом приложении</small></span><x-import component-from-global-scope="Mistgate.Switch" checked="{{dictOn}}" on-checked-change="{{setDict}}"></x-import></label><label class="yc-opt" style="min-height: 68px"><span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 12px; background: {{callsBg}}; color: {{callsFg}}; display: grid; place-items: center; transition: background-color 0.3s, color 0.3s"><svg class="yc-ic" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"></path></svg></span><span class="yc-optt"><span style="font-weight: 600">Звонки</span><small>Запись, расшифровка, итоги и задачи</small></span><x-import component-from-global-scope="Mistgate.Switch" checked="{{callsOn}}" on-checked-change="{{setCalls}}"></x-import></label></div><sc-if value="{{oneOff}}" hint-placeholder-val="{{ false }}"><p class="yc-in" style="margin: 0; padding: 0 4px; font-size: 12.5px; color: var(--muted)">{{offNote}}</p></sc-if><div class="yc-lab"><h2>Вид</h2></div>        <div role="radiogroup" aria-label="Тема" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{themeOpts}}" as="o" hint-placeholder-count="3">
+            <button type="button" role="radio" aria-checked="{{o.on}}" onClick="{{o.pick}}" class="yc-lift" style="display: flex; flex-direction: column; gap: 8px; padding: 6px 6px 9px; border: 0; border-radius: 16px; background: {{o.bg}}; box-shadow: {{o.ring}}; color: var(--text); transform: scale({{o.scale}}); transition: box-shadow 0.3s, background-color 0.3s, transform 0.35s var(--ease-spring)">
+              <span style="position: relative; display: block; height: 66px; border-radius: 11px; overflow: hidden; box-shadow: 0 0 0 1px {{o.frame}}">
+                <span style="position: absolute; inset: 0; display: block; background: {{o.aBg}}">
+                  <span style="position: absolute; left: 50%; top: 14px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--accent)"></span>
+                  <span style="position: absolute; left: 10px; right: 10px; bottom: 9px; height: 9px; border-radius: 4px; background: {{o.aSurf}}; box-shadow: inset 0 0 0 1px {{o.aLine}}"></span>
+                </span>
+                <span style="position: absolute; inset: 0; display: block; background: {{o.bBg}}; clip-path: {{o.clip}}">
+                  <span style="position: absolute; left: 50%; top: 14px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--accent)"></span>
+                  <span style="position: absolute; left: 10px; right: 10px; bottom: 9px; height: 9px; border-radius: 4px; background: {{o.bSurf}}; box-shadow: inset 0 0 0 1px {{o.bLine}}"></span>
+                </span>
+              </span>
+              <span style="display: flex; align-items: center; justify-content: center; gap: 5px; height: 16px">
+                <sc-if value="{{o.on}}" hint-placeholder-val="{{ false }}"><span class="yc-popin" style="width: 14px; height: 14px; border-radius: 50%; background: var(--accent); display: grid; place-items: center"><span style="display: block; width: 3px; height: 6px; margin-top: -2px; border-right: 1.8px solid var(--ink-on-accent); border-bottom: 1.8px solid var(--ink-on-accent); transform: rotate(45deg)"></span></span></sc-if>
+                <span style="font-size: 12px; font-weight: {{o.weight}}; color: {{o.color}}">{{o.label}}</span>
+              </span>
+            </button>
+          </sc-for>
+        </div>
+        <div style="padding: 10px 2px 4px">
+          <x-import component-from-global-scope="Mistgate.AccentPicker" value="{{accent}}" on-change="{{setAccent}}" custom-label="Свой"></x-import>
+        </div>
+
+<div class="yc-lab"><h2>Система</h2></div><div class="yc-box"><div class="yc-opt"><span class="yc-optt"><span>Микрофон</span></span><span style="flex: none; width: 210px"><x-import component-from-global-scope="Mistgate.Select" compact="{{yes}}" aria-label="Микрофон" value="{{mic}}" on-value-change="{{setMic}}" options="{{micOptions}}"></x-import></span></div><label class="yc-opt"><span class="yc-optt"><span>Запуск при входе</span></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label><label class="yc-opt"><span class="yc-optt"><span>Значок в Dock</span><small>Без него останется только в меню-баре</small></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label><div class="yc-opt"><span class="yc-optt"><span>Язык</span></span><x-import component-from-global-scope="Mistgate.LangToggle" value="{{ui}}" on-value-change="{{setUi}}"></x-import></div></div><div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 8px 4px 0; font-size: 12px; color: var(--muted)"><span>YadaCall 0.2.0 · MIT</span><span><a href="https://github.com/limeflash/yadacall" style="color: inherit">Исходники</a> · <a href="Models.dc.html" style="color: inherit">Лицензии</a></span></div></div></sc-if><sc-if value="{{isCalls}}" hint-placeholder-val="{{ false }}"><div class="yc-in" style="display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0"><h1 class="mg-sr">Звонки</h1><div class="yc-box"><label class="yc-opt"><span class="yc-optt"><span>Предлагать запись</span><small>Когда на компьютере начался звонок</small></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label><label class="yc-opt"><span class="yc-optt"><span>Останавливать запись</span><small>Когда все вышли из звонка</small></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label><label class="yc-opt"><span class="yc-optt"><span>Мини-плеер поверх окон</span></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label><label class="yc-opt"><span class="yc-optt"><span>Узнавать голоса</span><small>Имена берёт из Zoom, Meet и Teams, голоса помнит с прошлых звонков</small></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label></div><div class="yc-lab"><h2>Итоги</h2></div><div class="yc-box"><div class="yc-opt"><span class="yc-optt"><span>Кто собирает</span><small>{{llmNote}}</small></span><span style="flex: none; width: 210px"><x-import component-from-global-scope="Mistgate.Select" compact="{{yes}}" aria-label="Кто собирает итоги" value="{{llm}}" on-value-change="{{setLlm}}" options="{{llmOptions}}"></x-import></span></div><div class="yc-opt"><span class="yc-optt"><span>Язык итогов</span></span><span style="flex: none; width: 210px"><x-import component-from-global-scope="Mistgate.Select" compact="{{yes}}" aria-label="Язык итогов" value="{{sumLang}}" on-value-change="{{setSumLang}}" options="{{sumLangOptions}}"></x-import></span></div></div><div class="yc-lab"><h2>Хранение</h2></div><div class="yc-box"><div class="yc-opt"><span class="yc-optt"><span>Звук звонков</span><small>Текст и итоги остаются всегда</small></span><span style="flex: none; width: 210px"><x-import component-from-global-scope="Mistgate.Select" compact="{{yes}}" aria-label="Сколько хранить звук" value="{{keep}}" on-value-change="{{setKeep}}" options="{{keepOptions}}"></x-import></span></div><div class="yc-opt"><span class="yc-optt"><span>Папка</span><small>~/Созвоны</small></span><x-import component-from-global-scope="Mistgate.Button" size="sm">Открыть</x-import></div></div><div class="yc-lab"><h2>Клавиши</h2></div><div class="yc-box"><div class="yc-opt"><span class="yc-optt"><span>Начать или остановить запись</span></span><x-import component-from-global-scope="Mistgate.Kbd" keys="{{kRec}}"></x-import></div><div class="yc-opt"><span class="yc-optt"><span>Закладка</span></span><x-import component-from-global-scope="Mistgate.Kbd" keys="{{kMark}}"></x-import></div></div></div></sc-if><sc-if value="{{isDict}}" hint-placeholder-val="{{ false }}"><div class="yc-in" style="display: flex; flex-direction: column; gap: 10px; width: 100%; min-width: 0"><h1 class="mg-sr">Диктовка</h1><div class="yc-box"><div class="yc-opt"><span class="yc-optt"><span>Клавиша</span><small>Два быстрых нажатия — говорить без рук</small></span><span style="display: inline-flex; align-items: center; gap: 10px"><x-import component-from-global-scope="Mistgate.Kbd" keys="{{kDict}}"></x-import><x-import component-from-global-scope="Mistgate.Button" size="sm">Изменить</x-import></span></div><div class="yc-opt"><span class="yc-optt"><span>Как работает</span></span><x-import component-from-global-scope="Mistgate.Segmented" variant="inset" aria-label="Как работает клавиша" value="{{press}}" on-value-change="{{setPress}}" options="{{pressOptions}}"></x-import></div><div class="yc-opt"><span class="yc-optt"><span>Вставить последнее ещё раз</span></span><x-import component-from-global-scope="Mistgate.Kbd" keys="{{kAgain}}"></x-import></div><label class="yc-opt"><span class="yc-optt"><span>Звук в начале и в конце</span></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label></div><div class="yc-lab"><h2>Текст</h2></div><div class="yc-box"><label class="yc-opt"><span class="yc-optt"><span>Причёсывать</span><small>Убирает «эээ», повторы и оговорки</small></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label><label class="yc-opt"><span class="yc-optt"><span>Подстраиваться под приложение</span><small>В мессенджерах без точки в конце, в редакторах кода — дословно</small></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import></label></div><div class="yc-lab"><h2>Словарь</h2><span style="font-size: 12.5px; color: var(--muted)">общий для диктовки и звонков</span></div><div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{words}}" as="w" hint-placeholder-count="4"><span class="yc-dict"><span><sc-if value="{{w.a}}" hint-placeholder-val="{{ true }}"><span style="color: var(--muted)">{{w.a}} → </span></sc-if><b style="font-weight: 600">{{w.b}}</b></span><button type="button" onClick="{{w.del}}" aria-label="{{w.lbl}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s12}}"></x-import></button></span></sc-for></div>
+        <form onSubmit="{{addWord}}" style="display: flex; gap: 8px"><label style="flex: 1; min-width: 0; display: flex"><span class="mg-sr">Новое слово</span><input type="text" value="{{word}}" onChange="{{setWord}}" placeholder="Имя, термин или название" style="flex: 1; min-width: 0; height: 40px; box-sizing: border-box; margin: 0; padding: 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px"></label><button type="submit" class="yc-press" style="height: 40px; padding: 0 16px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer">Добавить</button></form><div class="yc-lab"><h2>Хранение</h2></div><div class="yc-box"><div class="yc-opt"><span class="yc-optt"><span>История диктовок</span><small>Звук не сохраняется никогда</small></span><span style="flex: none; width: 210px"><x-import component-from-global-scope="Mistgate.Select" compact="{{yes}}" aria-label="Сколько хранить историю" value="{{hist}}" on-value-change="{{setHist}}" options="{{histOptions}}"></x-import></span></div></div></div></sc-if></div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"theme":{"editor":"enum","default":"dark","options":["dark","light","system"]},"section":{"editor":"enum","default":"gen","options":["gen","calls","dict"]},"startCalls":{"editor":"boolean","default":true},"$preview":{"width":640,"height":720}}'>
+var L = { Bg: '#f8f8f6', Surf: '#ffffff', Line: '#e3e3df' };
+var D = { Bg: '#0c0c0e', Surf: '#1d1d22', Line: '#2c2c33' };
+
+
+class Component extends DCLogic {
+  state = { words: [['джира', 'Jira'], ['гугл мит', 'Google Meet'], ['тильт', 'Tilt'], ['', 'Ковалёва'], ['', 'онбординг']], word: '' };
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    this.mqh = () => this.forceUpdate();
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.mqh);
+  }
+  componentWillUnmount() {
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.mqh);
+  }
+  renderVals() {
+    const s = this.state;
+    const accent = s.accent || this.props.accent || '#7dd3a0';
+    const pref = s.theme || this.props.theme || 'dark';
+    const dark = pref === 'system' ? !!(this.mq && this.mq.matches) : pref !== 'light';
+    const set = (k) => (v) => this.setState({ [k]: v });
+    const themeOpts = [['system', 'Система', L, D, 'polygon(62% 0, 100% 0, 100% 100%, 38% 100%)'], ['light', 'Светлая', L, L, 'none'], ['dark', 'Тёмная', D, D, 'none']].map((x) => {
+      const on = pref === x[0], A = x[2], B = x[3];
+      return {
+        label: x[1], on: on, clip: x[4], pick: () => this.setState({ theme: x[0] }),
+        bg: on ? 'var(--accent-soft)' : 'var(--surface)',
+        ring: on ? 'inset 0 0 0 2px var(--accent)' : 'inset 0 0 0 1px var(--border)',
+        frame: dark ? 'rgba(255,255,255,.1)' : 'rgba(0,0,0,.08)',
+        color: on ? 'var(--text)' : 'var(--muted)', weight: on ? 800 : 600, scale: on ? '1' : '0.97',
+        aBg: A.Bg, aSurf: A.Surf, aLine: A.Line, bBg: B.Bg, bSurf: B.Surf, bLine: B.Line
+      };
+    });
+    const callsOn = s.callsOn == null ? this.props.startCalls !== false : s.callsOn, dictOn = s.dictOn !== false;
+    const sec = this.props.section || 'gen';
+    const LLM = { local: 'Gemma 4, на этом компьютере', ollama: 'Через твою Ollama', claude: 'Уйдёт только текст, звук останется здесь', off: 'Будет только расшифровка' };
+    const llm = s.llm || 'local';
+    return {
+      accent: accent,
+      themeAttr: dark ? 'dark' : 'light',
+      markVariant: dark ? 'white' : 'black',
+      yes: true, s12: 12, s16: 16, s18: 18,
+      nav: { gen: sec === 'gen' ? 'page' : 'false', calls: sec === 'calls' ? 'page' : 'false', dict: sec === 'dict' ? 'page' : 'false', models: 'false', conn: 'false' },
+      isGen: sec === 'gen', isCalls: sec === 'calls', isDict: sec === 'dict',
+      callsOn: callsOn, dictOn: dictOn, oneOff: !callsOn || !dictOn,
+      callsBg: callsOn ? 'var(--accent-soft)' : 'var(--surface-2)', callsFg: callsOn ? 'var(--accent-text)' : 'var(--muted)',
+      dictBg: dictOn ? 'var(--accent-soft)' : 'var(--surface-2)', dictFg: dictOn ? 'var(--accent-text)' : 'var(--muted)',
+      setCalls: (v) => this.setState(v ? { callsOn: true } : { callsOn: false, dictOn: true }),
+      setDict: (v) => this.setState(v ? { dictOn: true } : { dictOn: false, callsOn: true }),
+      offNote: callsOn ? 'Диктовка спрятана из приложения и трея. Клавиша свободна.' : 'Звонки спрятаны из приложения и трея. Записи на месте и вернутся вместе с переключателем.',
+      kRec: ['⌥', '⇧', 'R'], kMark: ['⌥', '⇧', 'M'], kDict: ['⌥'], kAgain: ['⌥', '⇧', 'V'],
+      themeOpts: themeOpts, setAccent: (hex) => this.setState({ accent: hex }),
+      ui: s.ui || 'ru', setUi: set('ui'),
+      mic: s.mic || 'mbp', setMic: set('mic'),
+      micOptions: [{ value: 'mbp', label: 'MacBook Pro', hint: 'встроенный' }, { value: 'airpods', label: 'AirPods Pro', hint: 'Bluetooth' }, { value: 'mv7', label: 'Shure MV7', hint: 'USB' }],
+      press: s.press || 'hold', setPress: set('press'), pressOptions: [{ value: 'hold', label: 'Держать' }, { value: 'toggle', label: 'Нажать' }],
+      words: s.words.map((w, i) => ({ a: w[0], b: w[1], lbl: 'Убрать ' + w[1], del: () => this.setState({ words: s.words.filter((x, k) => k !== i) }) })),
+      word: s.word, setWord: (e) => this.setState({ word: e.target.value }),
+      addWord: (e) => { e.preventDefault(); const v = s.word.trim(); if (v) this.setState({ words: s.words.concat([['', v]]), word: '' }); },
+      hist: s.hist || '7', setHist: set('hist'),
+      histOptions: [{ value: '0', label: 'Не хранить' }, { value: '7', label: '7 дней' }, { value: '30', label: '30 дней' }, { value: 'all', label: 'Всегда' }],
+      llm: llm, setLlm: set('llm'), llmNote: LLM[llm],
+      llmOptions: [{ value: 'local', label: 'Этот компьютер' }, { value: 'ollama', label: 'Ollama' }, { value: 'claude', label: 'Claude по API' }, { value: 'off', label: 'Без итогов' }],
+      sumLang: s.sumLang || 'auto', setSumLang: set('sumLang'),
+      sumLangOptions: [{ value: 'auto', label: 'Как в звонке' }, { value: 'ru', label: 'Русский' }, { value: 'en', label: 'English' }],
+      keep: s.keep || '7', setKeep: set('keep'),
+      keepOptions: [{ value: '0', label: 'Не хранить' }, { value: '7', label: '7 дней' }, { value: '30', label: '30 дней' }, { value: 'all', label: 'Всегда' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

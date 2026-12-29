@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>YadaCall</title>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="yadacall.css">
+<link rel="stylesheet" href="mistgate.css">
+<style>html,body{margin:0;height:100%;overflow:hidden;background:#0c0c0e}</style>
+<script>
+window.__resources = {
+  'https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js': 'react.js',
+  'https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js': 'react-dom.js',
+  '/_blob/b2f556d2efc9158d066f1fa28be675dc': 'cat.webp',
+};
+</script>
+<script src="react.js"></script>
+<script src="react-dom.js"></script>
+<script src="mistgate.js"></script>
+<script src="support.js"></script>
+</head>
+<body>
+<x-dc>
+<div class="mg" data-theme="dark" style="--accent: #7dd3a0; --app-h: 100vh">
+<sc-if value="{{a.Dictation}}"><dc-import name="Dictation"></dc-import></sc-if>
+<sc-if value="{{a.Recording}}"><dc-import name="Recording"></dc-import></sc-if>
+<sc-if value="{{a.RecordIdle}}"><dc-import name="Recording" start="idle"></dc-import></sc-if>
+<sc-if value="{{a.Library}}"><dc-import name="Library"></dc-import></sc-if>
+<sc-if value="{{a.Main}}"><dc-import name="Main"></dc-import></sc-if>
+<sc-if value="{{a.Transcript}}"><dc-import name="Main" tab="transcript"></dc-import></sc-if>
+<sc-if value="{{a.Ask}}"><dc-import name="Ask"></dc-import></sc-if>
+<sc-if value="{{a.Calendar}}"><dc-import name="Calendar"></dc-import></sc-if>
+<sc-if value="{{a.Settings}}"><dc-import name="Settings"></dc-import></sc-if>
+<sc-if value="{{a.SettingsCalls}}"><dc-import name="Settings" section="calls"></dc-import></sc-if>
+<sc-if value="{{a.SettingsDictation}}"><dc-import name="Settings" section="dict"></dc-import></sc-if>
+<sc-if value="{{a.Models}}"><dc-import name="Models"></dc-import></sc-if>
+<sc-if value="{{a.Integrations}}"><dc-import name="Integrations"></dc-import></sc-if>
+<sc-if value="{{a.Accounts}}"><dc-import name="Accounts"></dc-import></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+const SCREENS = ['Dictation', 'Recording', 'RecordIdle', 'Library', 'Main', 'Transcript', 'Ask', 'Calendar', 'Settings', 'SettingsCalls', 'SettingsDictation', 'Models', 'Integrations', 'Accounts'];
+class Component extends DCLogic {
+  state = { screen: SCREENS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'Dictation' };
+  open(screen) {
+    if (!SCREENS.includes(screen)) return;
+    this.setState({ screen });
+    if (parent !== window) parent.postMessage({ yadacallScreen: screen }, location.origin);
+  }
+  componentDidMount() {
+    this.onMessage = (e) => { if (e.origin === location.origin && e.data && e.data.openScreen) this.open(e.data.openScreen); };
+    this.onClick = (e) => {
+      const link = e.target.closest && e.target.closest('a[href]');
+      const screen = link && /([A-Za-z]+)\.dc\.html/.exec(link.getAttribute('href') || '');
+      if (!screen) return;
+      e.preventDefault();
+      e.stopPropagation();
+      this.open(screen[1]);
+    };
+    window.addEventListener('message', this.onMessage);
+    document.addEventListener('click', this.onClick, true);
+  }
+  componentWillUnmount() {
+    window.removeEventListener('message', this.onMessage);
+    document.removeEventListener('click', this.onClick, true);
+  }
+  renderVals() {
+    return { a: Object.fromEntries(SCREENS.map((s) => [s, s === this.state.screen])) };
+  }
+}
+</script>
+</body>
+</html>

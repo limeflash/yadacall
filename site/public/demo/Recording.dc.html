@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — запись</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{themeAttr}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+
+  <header class="yc-top yc-top--clear">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab" aria-current="page">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div>
+  </header>
+
+  <main class="yc-main" style="overflow: visible">
+    <canvas ref="{{setBg}}" aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 100%; height: 520px; pointer-events: none; -webkit-mask-image: linear-gradient(#000 45%, transparent 80%); mask-image: linear-gradient(#000 45%, transparent 80%)"></canvas>
+
+    <div class="yc-scroll" style="position: relative; flex: 1; min-height: 0">
+      <div style="max-width: 440px; box-sizing: border-box; margin: 0 auto; padding: 12px 24px 20px; display: flex; flex-direction: column; align-items: stretch; gap: 12px">
+
+        <div class="yc-stage" data-rest="{{stageRest}}">
+          <canvas ref="{{setCanvas}}" aria-hidden="true"></canvas>
+          <span aria-hidden="true" class="yc-dive" data-in="{{inside}}"><dc-import name="Mark" accent="{{accent}}" hint-size="88px,88px"></dc-import></span>
+          <button type="button" class="yc-orb" data-on="{{inside}}" data-calm="{{calm}}" onClick="{{orbClick}}" aria-label="{{orbLabel}}" style="cursor: {{orbCursor}}">
+            <span class="yc-fill" aria-hidden="true"></span><span class="yc-dot" aria-hidden="true"></span><span class="yc-glyph" aria-hidden="true" style="left: 14px; bottom: 11px; font-size: 13px; color: var(--text)">запись</span>
+            <span ref="{{setEyes}}" class="yc-eyes" aria-hidden="true"><i></i><i></i></span>
+          </button>
+        </div>
+
+        <div style="display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: -2px">
+<sc-if value="{{orbRec}}" hint-placeholder-val="{{ true }}"><div class="mg-mono yc-num" style="font-size: 32px; font-weight: 600; letter-spacing: -0.04em; color: {{timerColor}}; transition: color 0.4s">{{timer}}</div></sc-if><sc-if value="{{orbProc}}" hint-placeholder-val="{{ false }}"><div class="mg-mono yc-num" style="font-size: 32px; font-weight: 600; letter-spacing: -0.04em">{{jobPct}}</div></sc-if><sc-if value="{{rest}}" hint-placeholder-val="{{ false }}"><h1 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 650; letter-spacing: -0.035em">{{headline}}</h1></sc-if>
+          <div style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted); text-align: center">
+            <sc-if value="{{orbRec}}" hint-placeholder-val="{{ false }}"><span class="{{dotCls}}" style="width: 6px; height: 6px; border-radius: 50%; background: {{dotColor}}"></span></sc-if>
+            {{statusLine}}
+          </div>
+        </div>
+
+        <sc-if value="{{orbRec}}" hint-placeholder-val="{{ false }}">
+          <div class="yc-in" style="display: flex; flex-direction: column; align-items: center; gap: 12px">
+            <label style="display: flex; width: 100%">
+              <span class="mg-sr">Название звонка</span>
+              <input type="text" value="{{title}}" onChange="{{setTitle}}" placeholder="Без названия" style="flex: 1; min-width: 0; margin: 0; padding: 4px 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 16px; font-weight: 600; letter-spacing: -0.02em; text-align: center; outline-offset: 4px">
+            </label>
+
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: -8px">
+              <button type="button" onClick="{{toggleMic}}" aria-pressed="{{micOn}}" class="yc-chipbtn" style="display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: {{micColor}}; font-size: 12px">
+                <svg class="yc-ic" width="13" height="13" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM5 11a7 7 0 0 0 14 0M12 18v3"></path></svg>
+                Микрофон
+                <span aria-hidden="true" style="display: inline-flex; align-items: flex-end; gap: 2px; height: 10px"><sc-for list="{{meLevel}}" as="l" hint-placeholder-count="4"><span style="display: block; width: 2px; border-radius: 1px; height: {{l.h}}; background: {{l.c}}; transition: background-color 0.15s"></span></sc-for></span>
+              </button>
+              <button type="button" onClick="{{toggleSys}}" aria-pressed="{{sysOn}}" class="yc-chipbtn" style="display: inline-flex; align-items: center; gap: 7px; height: 28px; padding: 0 11px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: {{sysColor}}; font-size: 12px">
+                <svg class="yc-ic" width="13" height="13" viewBox="0 0 24 24"><path d="M3 5h18v11H3zM8 20h8M12 16v4"></path></svg>
+                Звук Zoom
+                <span aria-hidden="true" style="display: inline-flex; align-items: flex-end; gap: 2px; height: 10px"><sc-for list="{{themLevel}}" as="l" hint-placeholder-count="4"><span style="display: block; width: 2px; border-radius: 1px; height: {{l.h}}; background: {{l.c}}; transition: background-color 0.15s"></span></sc-for></span>
+              </button>
+            </div>
+
+            <div style="display: flex; align-items: flex-end; justify-content: center; gap: 28px">
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+                <button type="button" class="yc-press" onClick="{{togglePause}}" aria-label="{{pauseLabel}}" style="width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); display: grid; place-items: center">
+                  <sc-if value="{{notPaused}}" hint-placeholder-val="{{ true }}"><svg class="yc-ic" width="16" height="16" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M8 5v14M16 5v14"></path></svg></sc-if>
+                  <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg class="yc-icf" width="15" height="15" viewBox="0 0 24 24" style="margin-left: 2px"><path d="M7 4.5v15l12.5-7.5z"></path></svg></sc-if>
+                </button>
+                <span style="font-size: 11px; color: var(--muted)">{{pauseLabel}}</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+                <button type="button" class="yc-press" onClick="{{toggleRec}}" aria-label="Завершить и собрать итоги" style="width: 56px; height: 56px; border: 0; border-radius: 50%; background: var(--accent); color: var(--ink-on-accent); display: grid; place-items: center">
+                  <svg class="yc-icf" width="18" height="18" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"></rect></svg>
+                </button>
+                <span style="font-size: 11px; color: var(--muted)">Завершить</span>
+              </div>
+              <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+                <button type="button" class="yc-press" onClick="{{addMark}}" aria-label="Поставить закладку" title="Отметить важное место · ⌥⇧M" style="width: 44px; height: 44px; border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--text); display: grid; place-items: center">
+                  <svg class="yc-ic" width="16" height="16" viewBox="0 0 24 24"><path d="M7 4h10v16l-5-4-5 4z"></path></svg>
+                </button>
+                <span style="font-size: 11px; color: var(--muted)">Закладка</span>
+              </div>
+            </div>
+
+            <form onSubmit="{{addNote}}" style="width: 100%; display: flex; flex-direction: column; gap: 6px">
+              <label style="display: flex; align-items: center; gap: 10px; height: 42px; box-sizing: border-box; padding: 0 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface)">
+                <span style="display: inline-flex; color: var(--tone-sand)"><svg class="yc-ic" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-4-5 4z"></path></svg></span><span class="mg-sr">Заметка к этому моменту</span>
+                <input type="text" value="{{note}}" onChange="{{setNote}}" placeholder="Заметка — попадёт в итоги" style="flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; outline: none">
+                <span class="mg-mono" style="font-size: 11px; color: var(--muted)">↵</span>
+              </label>
+              <sc-if value="{{hasMarks}}" hint-placeholder-val="{{ true }}"><span style="display: flex; flex-direction: column; gap: 2px">
+                <sc-for list="{{marks}}" as="m" hint-placeholder-count="1"><span class="yc-in" style="display: flex; gap: 10px; padding: 0 14px; font-size: 12.5px; color: var(--muted)"><span class="mg-mono yc-num" style="color: var(--tone-sand)">{{m.t}}</span><span class="yc-ellipsis" style="flex: 1; min-width: 0">{{m.n}}</span></span></sc-for>
+              </span></sc-if>
+            </form>
+
+            <sc-if value="{{silenceWarn}}" hint-placeholder-val="{{ false }}">
+              <div class="yc-in" style="width: 100%; box-sizing: border-box; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--warning-soft); border: 1px solid var(--warning-line)">
+                <span class="yc-rec" style="width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--warning)"></span>
+                <span style="font-size: 12px; line-height: 1.35"><b>Собеседника не слышно.</b> Проверь, что звонок идёт через этот компьютер.</span>
+              </div>
+            </sc-if>
+
+            <section aria-label="Расшифровка на лету" style="width: 100%; height: 68px; box-sizing: border-box; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; gap: 6px; padding-top: 4px; -webkit-mask-image: linear-gradient(transparent, #000 55%); mask-image: linear-gradient(transparent, #000 55%)">
+              <sc-if value="{{hasLive}}" hint-placeholder-val="{{ true }}">
+                <p style="margin: 0; font-size: 13px; line-height: 1.5; text-align: center; color: var(--muted); opacity: 0.6"><span style="font-weight: 600">Собеседник</span> — Да, мы убрали третью колонку и подняли кнопку оплаты выше.</p>
+                <p style="margin: 0; font-size: 13px; line-height: 1.5; text-align: center; color: var(--muted)"><span style="font-weight: 600">Собеседник</span> — А на мобильном кнопка не уезжает под клавиатуру?</p>
+                <p class="yc-caret" style="margin: 0; font-size: 13px; line-height: 1.5; text-align: center; color: var(--text)"><span style="font-weight: 600">Я</span> — Проверю на айфоне, но по макету она должна оставаться над</p>
+              </sc-if>
+              <sc-if value="{{noLive}}" hint-placeholder-val="{{ false }}">
+                <p class="yc-caret" style="margin: 0; font-size: 13px; line-height: 1.5; text-align: center; color: var(--muted)">Текст появится, как только кто-то заговорит</p>
+              </sc-if>
+            </section>
+          </div>
+        </sc-if>
+
+<sc-if value="{{orbProc}}" hint-placeholder-val="{{ false }}"><p class="yc-pretty yc-caret" style="margin: 12px 0 0; font-size: 15px; line-height: 1.6; text-align: center">{{said}}</p></sc-if>
+        <sc-if value="{{orbDone}}" hint-placeholder-val="{{ false }}">
+          <div class="yc-in" style="display: flex; flex-direction: column; gap: 12px; padding: 14px; border-radius: 16px; background: var(--accent-soft); border: 1px solid var(--accent-line)">
+            <div style="display: flex; flex-direction: column; gap: 2px; min-width: 0">
+              <span style="font-size: 14px; font-weight: 650">Расшифровка и итоги готовы</span>
+              <span class="yc-ellipsis" style="font-size: 12px; color: var(--muted)">{{jobTitle}}</span>
+            </div>
+            <div style="display: flex; gap: 6px">
+              <a href="Main.dc.html" class="yc-press" style="flex: 1; height: 36px; display: grid; place-items: center; border-radius: 11px; background: var(--accent); color: var(--ink-on-accent); font-size: 13px; font-weight: 650; text-decoration: none">Открыть</a>
+              <button type="button" onClick="{{copy}}" class="yc-press" style="flex: 1.3; height: 36px; border: 1px solid var(--border); border-radius: 11px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600">{{copyLabel}}</button>
+            </div>
+          </div>
+        </sc-if>
+
+        <sc-if value="{{showForm}}" hint-placeholder-val="{{ true }}">
+          <div class="yc-in" style="display: flex; flex-direction: column; gap: 8px">
+            <label style="display: flex">
+              <span class="mg-sr">Название звонка</span>
+              <input type="text" value="{{title}}" onChange="{{setTitle}}" placeholder="{{titlePlaceholder}}" style="width: 100%; height: 44px; box-sizing: border-box; margin: 0; padding: 0 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; font-weight: 500">
+            </label>
+            <div style="border: 1px solid var(--border); border-radius: 14px; background: var(--surface)">
+              
+              <div style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 8px 10px 8px 14px; box-sizing: border-box">
+                <span style="flex: 1; min-width: 0; font-size: 13px; font-weight: 600">Микрофон</span>
+                <div style="flex: none; width: 176px"><x-import component-from-global-scope="Mistgate.Select" compact="{{yes}}" aria-label="Микрофон" value="{{mic}}" on-value-change="{{setMic}}" options="{{micOptions}}"></x-import></div>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+
+<sc-if value="{{showForm}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{toggleRec}}" class="yc-press" style="display: flex; align-items: center; justify-content: center; gap: 10px; height: 48px; border: 0; border-radius: 14px; background: var(--accent); color: var(--ink-on-accent); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: var(--ink-on-accent)"></span>Начать запись<span class="mg-mono" style="font-size: 12px; opacity: 0.7">⌥⇧R</span></button></sc-if>
+        <sc-if value="{{showTip}}" hint-placeholder-val="{{ true }}">
+          <div class="yc-in" style="position: relative; overflow: hidden; display: flex; align-items: center; gap: 12px; padding: 10px 8px 10px 10px; border-radius: 16px; background: var(--surface); border: 1px solid var(--border)">
+            <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 11px; background: var(--surface-2); color: var(--muted); display: grid; place-items: center">
+              <svg class="yc-ic" width="18" height="18" viewBox="0 0 24 24"><path d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z"></path></svg>
+            </span>
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+              <span style="font-size: 13px; font-weight: 650">Лучше в наушниках</span>
+              <span style="font-size: 12px; line-height: 1.35; color: var(--muted)">Так твой голос и собеседник не смешаются</span>
+            </span>
+            <x-import component-from-global-scope="Mistgate.IconButton" variant="close" aria-label="Скрыть подсказку" on-click="{{hideTip}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s12}}"></x-import></x-import>
+          </div>
+        </sc-if>
+      </div>
+    </div>
+
+    <sc-if value="{{copied}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%)">
+        <x-import component-from-global-scope="Mistgate.Toast" message="Расшифровка и итоги в буфере — в Markdown"></x-import>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"theme":{"editor":"enum","default":"dark","options":["dark","light","system"]},"start":{"editor":"enum","default":"recording","options":["recording","idle","processing"]},"$preview":{"width":640,"height":720}}'>
+var PLACEHOLDERS = ['Как назовём звонок?', 'Синк по онбордингу', 'Интервью с кандидатом', 'Один на один с Аней', 'Звонок с подрядчиком'];
+var SPK = ['авто', '1', '2', '3+'];
+var SAID = 'Да, мы убрали третью колонку и подняли кнопку оплаты выше. А на мобильном она не уезжает под клавиатуру? Проверю на айфоне, но по макету она должна оставаться над ней.';
+var LETTERS = 'да мы убрали третью колонку и подняли кнопку оплаты выше а на '.split('');
+function pad(n) { return (n < 10 ? '0' : '') + n; }
+function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+function mixc(a, b, k) { return a.map(function (v, i) { return Math.round(v + (b[i] - v) * k); }); }
+function css(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (a == null ? 1 : a) + ')'; }
+function level(v, color) {
+  var out = [];
+  for (var j = 0; j < 4; j++) out.push({ h: (4 + j * 2) + 'px', c: v > (j + 0.5) / 4 ? color : 'var(--faint)' });
+  return out;
+}
+
+class Component extends DCLogic {
+  state = {
+    phase: (this.props.start || 'recording') === 'idle' ? 'idle' : this.props.start === 'processing' ? 'proc' : 'rec',
+    startAt: Date.now() - ((this.props.start || 'recording') === 'idle' ? 0 : 768000),
+    now: Date.now(),
+    paused: false, pauseAt: 0,
+    meT: (this.props.start || 'recording') === 'idle' ? 0 : 412,
+    themT: (this.props.start || 'recording') === 'idle' ? 0 : 356,
+    themSilent: 0, job: 0, jobTitle: '', title: (this.props.start || 'recording') === 'idle' ? '' : 'Ревью дизайна личного кабинета',
+    ph: 0, tip: true, spk: 0, mic: 'mbp',
+    marks: (this.props.start || 'recording') === 'idle' ? [] : [{ t: '03:14', n: 'Закладка' }, { t: '09:58', n: 'Кнопку оплаты поднять выше' }],
+    copied: false
+  };
+  anim = { rec: 0, proc: 0, hov: 0, lm: 0, lt: 0, burst: 0, cat: 0 };
+  sim = { who: 'me', left: 70 };
+  ripples = [];
+  setEyes = (el) => { this.eyes = el; };
+  setCanvas = (el) => { this.canvas = el; };
+  setBg = (el) => { this.bg = el; };
+
+  componentDidMount() {
+    this.iv = setInterval(() => this.step(), 100);
+    this.phv = setInterval(() => { if (!this.state.title && this.state.phase === 'idle') this.setState((s) => ({ ph: s.ph + 1 })); }, 2600);
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    this.mqh = () => this.forceUpdate();
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.mqh);
+    const rq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.still = !!(rq && rq.matches);
+    const loop = (ts) => { this.draw(ts); this.drawBg(ts); this.raf = requestAnimationFrame(loop); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() {
+    clearInterval(this.iv); clearInterval(this.phv); cancelAnimationFrame(this.raf); clearTimeout(this.ct); clearTimeout(this.rt);
+    if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.mqh);
+  }
+
+  step() {
+    const s = this.state, up = {};
+    if (s.phase === 'rec' && !s.paused) {
+      const sm = this.sim;
+      if (--sm.left <= 0) {
+        const r = Math.random();
+        sm.who = r < 0.42 ? 'me' : r < 0.86 ? 'them' : r < 0.95 ? 'none' : 'both';
+        sm.left = 12 + Math.floor(Math.random() * 35);
+      }
+      const me = sm.who === 'me' || sm.who === 'both', th = sm.who === 'them' || sm.who === 'both';
+      up.now = Date.now();
+      up.meT = s.meT + (me ? 1 : 0);
+      up.themT = s.themT + (th ? 1 : 0);
+      up.themSilent = th ? 0 : s.themSilent + 1;
+    }
+    if (s.phase === 'proc') {
+      const j = Math.min(100, s.job + 1.2);
+      up.job = j;
+      if (j >= 100) { up.phase = 'done'; if (this.props.start === 'processing') { clearTimeout(this.rt); this.rt = setTimeout(() => this.setState({ phase: 'proc', job: 0 }), 4500); } }
+    }
+    if (Object.keys(up).length) this.setState(up);
+  }
+
+  drawBg(ts) {
+    const c = this.bg; if (!c || ts - (this._bgT || 0) < 33) return; this._bgT = ts;
+    const W = c.clientWidth || 640, H = 520, dpr = window.devicePixelRatio || 1;
+    if (c.width !== Math.round(W * dpr)) { c.width = Math.round(W * dpr); c.height = Math.round(H * dpr); }
+    const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const s = this.state, a = this.anim, t = ts / 1000, dark = this._dark, acc = rgb(this._acc);
+    const them = dark ? [215, 215, 225] : [70, 70, 80], ink = dark ? [255, 255, 255] : [20, 20, 26];
+    const cx = W / 2, cy = 144, G = 16;
+    if (!this.still && s.phase === 'rec' && !s.paused && ts - (this._lastRip || 0) > 320 && Math.max(a.lm, a.lt) > 0.3) { this.ripples.push({ t0: t, me: a.lm >= a.lt, amp: Math.max(a.lm, a.lt) }); this._lastRip = ts; }
+    this.ripples = this.ripples.filter((r) => t - r.t0 < 3);
+    for (let y = G / 2; y < H; y += G) for (let x = (cx % G); x < W; x += G) {
+      const dx = x - cx, d = Math.hypot(dx, y - cy);
+      if (d < 116) continue;
+      const fall = Math.max(0, 1 - d / 360);
+      let rip = 0, me = true;
+      for (const r of this.ripples) {
+        const k = Math.exp(-((d - 104 - (t - r.t0) * 110) ** 2) / 120) * r.amp * (1 - (t - r.t0) / 3);
+        if (k > rip) { rip = k; me = r.me; }
+      }
+      const side = dx < 0, glow = rip > 0.02 ? rip * (me === side ? 0.8 : 0.2) : 0, z = 1.2 + glow * 1.4;
+      g.fillStyle = css(glow > 0.05 ? (side ? acc : them) : ink, Math.min(1, 0.03 + fall * 0.09 + glow));
+      g.fillRect(x - z / 2, y - z / 2, z, z);
+    }
+  }
+
+  draw(ts) {
+    const c = this.canvas; if (!c) return;
+    const W = 260, H = 264, dpr = window.devicePixelRatio || 1;
+    if (c.width !== W * dpr) { c.width = W * dpr; c.height = H * dpr; }
+    const g = c.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H);
+    const s = this.state, a = this.anim, still = this.still, t = still ? 0.4 : ts / 1000, cx = 130, cy = 136;
+    const rec = s.phase === 'rec', live = rec && !s.paused, proc = s.phase === 'proc', who = this.sim.who;
+    a.rec += ((rec ? 1 : 0) - a.rec) * (rec ? 0.07 : 0.14);
+    a.proc += ((proc ? 1 : 0) - a.proc) * 0.09;
+    const tm = live && (who === 'me' || who === 'both') ? 0.55 + 0.45 * Math.abs(Math.sin(t * 7.3)) : 0.04;
+    const tt = live && (who === 'them' || who === 'both') ? 0.55 + 0.45 * Math.abs(Math.sin(t * 6.1 + 1)) : 0.04;
+    a.lm += (tm - a.lm) * 0.18; a.lt += (tt - a.lt) * 0.18;
+    /* глаза: при записи смотрят на того, кто говорит, при распознавании бегут по строке, на паузе закрыты */
+    let ex = 0, ey = 0;
+    if (live) ex = Math.max(-1, Math.min(1, (a.lt - a.lm) * 1.5)) * 13;
+    if (proc && !still) { const q = (t * 0.75) % 1; ex = q < 0.84 ? -14 + 28 * (q / 0.84) : 14 - 28 * ((q - 0.84) / 0.16); ey = 5; }
+    this.ex = (this.ex || 0) + (ex - (this.ex || 0)) * 0.16; this.ey = (this.ey || 0) + (ey - (this.ey || 0)) * 0.1;
+    this.es = (this.es == null ? 1 : this.es) + ((s.paused && rec ? 0.12 : proc ? 0.7 : 1) - (this.es == null ? 1 : this.es)) * 0.16;
+    if (this.eyes) { this.eyes.style.translate = this.ex.toFixed(1) + 'px ' + this.ey.toFixed(1) + 'px'; this.eyes.style.scale = '1 ' + this.es.toFixed(2); }
+    const N = LETTERS.length, acc = rgb(this._acc), dark = this._dark, them = dark ? [215, 215, 225] : [80, 80, 92], ink = dark ? [243, 243, 245] : [22, 22, 26];
+    const vis = Math.max(a.rec, a.proc); if (vis < 0.01) return;
+    const p = proc ? s.job / 100 * N : a.proc > 0.01 ? N : 0, R0 = 56 + 12 * Math.min(1, vis * 1.2);
+    g.lineCap = 'round'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let i = 0; i < N; i++) {
+      const th = i / N * Math.PI * 2 - Math.PI / 2, side = Math.cos(th) < 0, x = Math.cos(th), y = Math.sin(th);
+      const age = p - i;
+      const wave = (Math.sin(i * 1.9 + t * 11) * 0.5 + 0.5) * (Math.sin(i * 0.7 - t * 6.4) * 0.5 + 0.5);
+      const rest = Math.abs(Math.sin(i * 2.7) * Math.cos(i * 0.9)) * 22 + 3;
+      if (age > 0 && a.proc > 0.02) {
+        const k = Math.min(1, age / 3), pop = 1 + Math.sin(k * Math.PI) * 0.6, r = (R0 + 16 + (1 - k) * 10) * (0.45 + 0.55 * a.proc);
+        g.save(); g.translate(cx + x * r, cy + y * r); g.rotate(th + Math.PI / 2); g.scale(pop, pop);
+        g.font = "600 12px 'JetBrains Mono', monospace";
+        g.fillStyle = css(mixc(acc, ink, Math.min(1, age / 9)), a.proc * (0.55 + 0.45 * k));
+        g.fillText(LETTERS[i], 0, 0); g.restore();
+        continue;
+      }
+      const lvl = side ? a.lm : a.lt, L = ((3 + lvl * (4 + wave * 30)) * a.rec + rest * a.proc) / Math.max(1, a.rec + a.proc);
+      const al = (0.3 + lvl * 0.7) * a.rec * (s.paused ? 0.4 : 1) + 0.32 * a.proc;
+      g.lineWidth = 3; g.strokeStyle = css(side ? acc : them, Math.min(1, al));
+      g.beginPath(); g.moveTo(cx + x * R0, cy + y * R0); g.lineTo(cx + x * (R0 + L), cy + y * (R0 + L)); g.stroke();
+    }
+  }
+
+  renderVals() {
+    const s = this.state;
+    const pref = this.props.theme || 'dark';
+    const dark = pref === 'system' ? !!(this.mq && this.mq.matches) : pref !== 'light';
+    this._dark = dark;
+    const acc = /^#[0-9a-f]{6}$/i.test(this.props.accent || '') ? this.props.accent : '#7dd3a0';
+    this._acc = acc;
+    const phase = s.phase;
+    const rec = phase === 'rec';
+    const sec = rec ? Math.max(0, Math.floor((s.now - s.startAt) / 1000)) : 0;
+    const timer = sec >= 3600 ? Math.floor(sec / 3600) + ':' + pad(Math.floor(sec / 60) % 60) + ':' + pad(sec % 60) : pad(Math.floor(sec / 60)) + ':' + pad(sec % 60);
+    const tot = s.meT + s.themT;
+    const enough = tot >= 40;
+    const meP = enough ? Math.round(s.meT / tot * 100) : 0;
+    const hov = !!this.hover;
+    const a = this.anim;
+    return {
+      accent: acc,
+      themeAttr: dark ? 'dark' : 'light',
+      glow: 'color-mix(in oklch, ' + acc + ' ' + (dark ? 22 : 30) + '%, transparent)',
+      yes: true,
+      s12: 12, s16: 16,
+      setCanvas: this.setCanvas, setEyes: this.setEyes, inside: rec || phase === 'proc' ? '1' : '0', calm: (rec && s.paused) || phase === 'proc' ? '1' : '0', rest: phase === 'idle' || phase === 'done', stageRest: phase === 'idle' || phase === 'done' ? '1' : '0', headline: phase === 'done' ? 'Готово' : 'Новая запись',
+      said: SAID.split(' ').slice(0, Math.ceil(SAID.split(' ').length * s.job / 100)).join(' '), setBg: this.setBg,
+      orbIdle: phase === 'idle', notIdle: phase !== 'idle', orbRec: rec, notRec: !rec, orbProc: phase === 'proc', orbDone: phase === 'done',
+      orbLabel: rec ? 'Идёт запись' : phase === 'proc' ? 'Распознаю' : 'Начать запись',
+      orbCursor: rec || phase === 'proc' ? 'default' : 'pointer',
+      orbClick: () => {
+        if (s.phase === 'idle' || s.phase === 'done') {
+          this.sim = { who: 'me', left: 75 };
+          this.setState({ phase: 'rec', paused: false, startAt: Date.now(), now: Date.now(), meT: 0, themT: 0, themSilent: 0, marks: [] });
+        }
+      },
+      micOn: s.mic1 !== false,
+      sysOn: s.sys1 !== false,
+      micColor: s.mic1 !== false ? 'var(--text)' : 'var(--muted)',
+      sysColor: s.sys1 !== false ? 'var(--text)' : 'var(--muted)',
+      toggleMic: () => this.setState({ mic1: s.mic1 === false }),
+      toggleSys: () => this.setState({ sys1: s.sys1 === false }),
+      orbEnter: () => { this.hover = true; this.forceUpdate(); },
+      orbLeave: () => { this.hover = false; this.forceUpdate(); },
+      catTf: hov ? 'scale(.5)' : 'scale(1)', catO: hov ? 0 : 1, catBlur: hov ? '4px' : '0px',
+      monoTf: hov ? 'scale(1)' : 'scale(.4)', monoO: hov ? 1 : 0,
+      recDot: hov ? '30px' : '0px', recRing: hov ? '10px' : '0px',
+      procInk: dark ? '#f3f3f5' : '#16161a',
+      toggleRec: () => {
+        if (s.phase === 'proc') return;
+        if (s.phase !== 'rec') {
+          this.sim = { who: 'me', left: 75 };
+          return this.setState({ phase: 'rec', paused: false, startAt: Date.now(), now: Date.now(), meT: 0, themT: 0, themSilent: 0, marks: [] });
+        }
+        this.setState({ phase: 'proc', paused: false, job: 0, jobTitle: (s.title || 'Без названия') + ' · ' + timer });
+      },
+      paused: s.paused,
+      notPaused: !s.paused,
+      pauseLabel: s.paused ? 'Дальше' : 'Пауза',
+      togglePause: () => {
+        if (!s.paused) this.setState({ paused: true, pauseAt: Date.now() });
+        else { const n = Date.now(); this.setState({ paused: false, startAt: s.startAt + (n - s.pauseAt), now: n }); }
+      },
+      dotCls: s.paused ? '' : 'yc-rec',
+      dotColor: s.paused ? 'var(--warning)' : 'var(--danger)',
+      timer: timer,
+      timerColor: rec ? 'var(--text)' : 'var(--faint)',
+      statusLine: rec ? (s.paused ? 'Пауза — звук не пишется' : 'Идёт запись · всё остаётся на компьютере')
+        : phase === 'proc' ? 'Звук становится текстом на этом компьютере'
+        : phase === 'done' ? 'Нажми на котика, чтобы записать ещё'
+        : 'Микрофон и звук звонка, на этом компьютере',
+      mePct: enough ? meP + '%' : '—',
+      themPct: enough ? (100 - meP) + '%' : '—',
+      meLevel: level(s.paused || s.mic1 === false ? 0 : a.lm, 'var(--ok)'),
+      themLevel: level(s.paused || s.sys1 === false ? 0 : a.lt, 'var(--ok)'),
+      silenceWarn: rec && !s.paused && s.themSilent > 60,
+      marks: s.marks.slice(-1),
+      note: s.note || '', setNote: (e) => this.setState({ note: e.target.value }),
+      addNote: (e) => { e.preventDefault(); const n = (s.note || '').trim(); this.setState({ marks: s.marks.concat([{ t: timer, n: n || 'Закладка' }]), note: '' }); },
+      hasMarks: s.marks.length > 0,
+      addMark: () => this.setState({ marks: s.marks.concat([{ t: timer, n: 'Закладка' }]) }),
+      hasLive: sec > 20,
+      noLive: sec <= 20,
+      jobPct: Math.floor(s.job) + '%',
+      jobTitle: s.jobTitle,
+      copy: () => { this.setState({ copied: true }); clearTimeout(this.ct); this.ct = setTimeout(() => this.setState({ copied: false }), 2400); },
+      copied: s.copied,
+      copyLabel: s.copied ? 'Скопировано' : 'Скопировать',
+      showForm: phase === 'idle',
+      title: s.title,
+      setTitle: (e) => this.setState({ title: e.target.value }),
+      titlePlaceholder: PLACEHOLDERS[s.ph % PLACEHOLDERS.length],
+      spkValue: s.spk === 0 ? 'Авто' : SPK[s.spk],
+      spkMin: s.spk === 0, spkMax: s.spk === SPK.length - 1,
+      spkDec: () => this.setState((st) => ({ spk: Math.max(0, st.spk - 1) })),
+      spkInc: () => this.setState((st) => ({ spk: Math.min(SPK.length - 1, st.spk + 1) })),
+      mic: s.mic,
+      setMic: (v) => this.setState({ mic: v }),
+      micOptions: [
+        { value: 'mbp', label: 'MacBook Pro', hint: 'встроенный' },
+        { value: 'airpods', label: 'AirPods Pro', hint: 'Bluetooth' },
+        { value: 'mv7', label: 'Shure MV7', hint: 'USB' }
+      ],
+      showTip: phase === 'idle' && s.tip,
+      hideTip: () => this.setState({ tip: false })
+    };
+  }
+}
+</script>
+</body>
+</html>

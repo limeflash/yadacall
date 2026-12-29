@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — модели</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{themeAttr}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+
+  <header class="yc-top">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear" aria-current="page"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div>
+  </header>
+
+  <main class="yc-main">
+    <div class="yc-scroll yc-set">
+    <nav class="yc-side" aria-label="Разделы настроек"><a href="Settings.dc.html" class="yc-snav">Общие</a><a href="SettingsCalls.dc.html" class="yc-snav">Звонки</a><a href="SettingsDictation.dc.html" class="yc-snav">Диктовка</a><a href="Models.dc.html" class="yc-snav" aria-current="page">Модели</a><a href="Integrations.dc.html" class="yc-snav">Подключения</a></nav>
+      <div class="yc-in yc-setbody" style=" display: flex; flex-direction: column; gap: 14px">
+
+        <h1 class="mg-sr">Модели</h1>
+
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{base}}" as="m" hint-placeholder-count="1">
+            <div style="position: relative; display: flex; flex-direction: column; gap: 9px; padding: 12px 12px 12px 14px; border: 1px solid {{m.border}}; border-radius: 14px; background: var(--surface); transition: border-color 0.3s">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="display: flex; align-items: center; gap: 8px; min-width: 0">
+                    <span class="yc-ellipsis" style="font-size: 14px; font-weight: 600">{{m.name}}</span>
+                    <sc-if value="{{m.isDef}}" hint-placeholder-val="{{ false }}"><span class="yc-popin" style="flex: none; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--accent); color: var(--ink-on-accent); font-size: 11px; font-weight: 650; display: inline-flex; align-items: center">основная</span></sc-if>
+                    <sc-if value="{{m.builtin}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; color: var(--muted)">уже внутри</span></sc-if>
+                    <sc-if value="{{m.isVoice}}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">{{m.tag}}</span></sc-if>
+                  </span>
+                  <span style="font-size: 12px; color: var(--muted)"><span class="mg-mono">{{m.size}}</span> · {{m.note}}</span>
+                </span>
+
+                <sc-if value="{{m.showMakeDef}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.makeDef}}">Сделать основной</x-import>
+                </sc-if>
+                <sc-if value="{{m.showDelete}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Удалить модель" on-click="{{m.remove}}"><x-import component-from-global-scope="Mistgate.Icon" name="trash" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isIdle}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.start}}">
+                    <svg class="yc-ic" width="12" height="12" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+                    Скачать
+                  </x-import>
+                </sc-if>
+                <sc-if value="{{m.isLoading}}" hint-placeholder-val="{{ false }}">
+                  <span class="mg-mono yc-num" style="font-size: 13px; font-weight: 600; color: var(--accent-text)">{{m.pct}}</span>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Пауза" on-click="{{m.pause}}"><svg class="yc-ic" width="13" height="13" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M8 5v14M16 5v14"></path></svg></x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isPaused}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.resume}}">Продолжить</x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isVerify}}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted)"><svg class="yc-ic yc-spin" width="13" height="13" viewBox="0 0 24 24" style="color: var(--accent-text); stroke-width: 3"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>проверяю</span>
+                </sc-if>
+                <sc-if value="{{m.isError}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.resume}}">
+                    <x-import component-from-global-scope="Mistgate.Icon" name="refresh" size="{{s12}}"></x-import>
+                    Повторить
+                  </x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{m.showBar}}" hint-placeholder-val="{{ false }}">
+                <div class="yc-in" style="display: flex; flex-direction: column; gap: 6px">
+                  <span aria-hidden="true" style="position: relative; display: block; height: 6px; border-radius: 3px; overflow: hidden; background: var(--surface-2)">
+                    <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{m.pct}}; border-radius: 3px; background: {{m.barBg}}; background-size: 200% 100%; animation: {{m.barAnim}}; transition: width 0.2s"></span>
+                  </span>
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: {{m.lineColor}}">
+                    <span class="mg-mono yc-num" style="flex: 1">{{m.line}}</span>
+                    <span class="mg-mono yc-num">{{m.eta}}</span>
+                  </span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div><div class="yc-lab"><h2>Ещё языки</h2><span style="font-size: 12.5px; color: var(--muted)">по 30 МБ</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px"><sc-for list="{{langs}}" as="l" hint-placeholder-count="6"><button type="button" class="yc-press yc-in" aria-pressed="{{l.on}}" onClick="{{l.pick}}" style="position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid {{l.line}}; border-radius: 12px; background: {{l.bg}}; color: {{l.c}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><span aria-hidden="true" style="position: absolute; inset: 0; transform-origin: 0 50%; transform: scaleX({{l.p}}); background: var(--accent-soft); transition: transform 0.2s linear"></span><span style="position: relative; display: inline-flex"><x-import component-from-global-scope="Mistgate.Icon" name="{{l.i}}" size="{{s12}}"></x-import></span><span style="position: relative">{{l.t}}</span></button></sc-for><sc-if value="{{hasMore}}" hint-placeholder-val="{{ true }}"><button type="button" class="yc-clear" onClick="{{more}}" style="height: 36px">Все языки</button></sc-if></div>
+        <div class="yc-lab"><h2>Другие модели</h2></div>        <div style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{alt}}" as="m" hint-placeholder-count="2">
+            <div style="position: relative; display: flex; flex-direction: column; gap: 9px; padding: 12px 12px 12px 14px; border: 1px solid {{m.border}}; border-radius: 14px; background: var(--surface); transition: border-color 0.3s">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="display: flex; align-items: center; gap: 8px; min-width: 0">
+                    <span class="yc-ellipsis" style="font-size: 14px; font-weight: 600">{{m.name}}</span>
+                    <sc-if value="{{m.isDef}}" hint-placeholder-val="{{ false }}"><span class="yc-popin" style="flex: none; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--accent); color: var(--ink-on-accent); font-size: 11px; font-weight: 650; display: inline-flex; align-items: center">основная</span></sc-if>
+                    <sc-if value="{{m.builtin}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; color: var(--muted)">уже внутри</span></sc-if>
+                    <sc-if value="{{m.isVoice}}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">{{m.tag}}</span></sc-if>
+                  </span>
+                  <span style="font-size: 12px; color: var(--muted)"><span class="mg-mono">{{m.size}}</span> · {{m.note}}</span>
+                </span>
+
+                <sc-if value="{{m.showMakeDef}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.makeDef}}">Сделать основной</x-import>
+                </sc-if>
+                <sc-if value="{{m.showDelete}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Удалить модель" on-click="{{m.remove}}"><x-import component-from-global-scope="Mistgate.Icon" name="trash" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isIdle}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.start}}">
+                    <svg class="yc-ic" width="12" height="12" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+                    Скачать
+                  </x-import>
+                </sc-if>
+                <sc-if value="{{m.isLoading}}" hint-placeholder-val="{{ false }}">
+                  <span class="mg-mono yc-num" style="font-size: 13px; font-weight: 600; color: var(--accent-text)">{{m.pct}}</span>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Пауза" on-click="{{m.pause}}"><svg class="yc-ic" width="13" height="13" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M8 5v14M16 5v14"></path></svg></x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isPaused}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.resume}}">Продолжить</x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isVerify}}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted)"><svg class="yc-ic yc-spin" width="13" height="13" viewBox="0 0 24 24" style="color: var(--accent-text); stroke-width: 3"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>проверяю</span>
+                </sc-if>
+                <sc-if value="{{m.isError}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.resume}}">
+                    <x-import component-from-global-scope="Mistgate.Icon" name="refresh" size="{{s12}}"></x-import>
+                    Повторить
+                  </x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{m.showBar}}" hint-placeholder-val="{{ false }}">
+                <div class="yc-in" style="display: flex; flex-direction: column; gap: 6px">
+                  <span aria-hidden="true" style="position: relative; display: block; height: 6px; border-radius: 3px; overflow: hidden; background: var(--surface-2)">
+                    <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{m.pct}}; border-radius: 3px; background: {{m.barBg}}; background-size: 200% 100%; animation: {{m.barAnim}}; transition: width 0.2s"></span>
+                  </span>
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: {{m.lineColor}}">
+                    <span class="mg-mono yc-num" style="flex: 1">{{m.line}}</span>
+                    <span class="mg-mono yc-num">{{m.eta}}</span>
+                  </span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div><div class="yc-lab"><h2>Для звонков</h2></div>        <div style="display: flex; flex-direction: column; gap: 6px">
+          <sc-for list="{{calls}}" as="m" hint-placeholder-count="2">
+            <div style="position: relative; display: flex; flex-direction: column; gap: 9px; padding: 12px 12px 12px 14px; border: 1px solid {{m.border}}; border-radius: 14px; background: var(--surface); transition: border-color 0.3s">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                  <span style="display: flex; align-items: center; gap: 8px; min-width: 0">
+                    <span class="yc-ellipsis" style="font-size: 14px; font-weight: 600">{{m.name}}</span>
+                    <sc-if value="{{m.isDef}}" hint-placeholder-val="{{ false }}"><span class="yc-popin" style="flex: none; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--accent); color: var(--ink-on-accent); font-size: 11px; font-weight: 650; display: inline-flex; align-items: center">основная</span></sc-if>
+                    <sc-if value="{{m.builtin}}" hint-placeholder-val="{{ false }}"><span style="flex: none; font-size: 12px; color: var(--muted)">уже внутри</span></sc-if>
+                    <sc-if value="{{m.isVoice}}" hint-placeholder-val="{{ false }}"><span style="flex: none; height: 20px; padding: 0 8px; border-radius: 10px; background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 600; display: inline-flex; align-items: center">{{m.tag}}</span></sc-if>
+                  </span>
+                  <span style="font-size: 12px; color: var(--muted)"><span class="mg-mono">{{m.size}}</span> · {{m.note}}</span>
+                </span>
+
+                <sc-if value="{{m.showMakeDef}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.makeDef}}">Сделать основной</x-import>
+                </sc-if>
+                <sc-if value="{{m.showDelete}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Удалить модель" on-click="{{m.remove}}"><x-import component-from-global-scope="Mistgate.Icon" name="trash" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isIdle}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.start}}">
+                    <svg class="yc-ic" width="12" height="12" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"></path></svg>
+                    Скачать
+                  </x-import>
+                </sc-if>
+                <sc-if value="{{m.isLoading}}" hint-placeholder-val="{{ false }}">
+                  <span class="mg-mono yc-num" style="font-size: 13px; font-weight: 600; color: var(--accent-text)">{{m.pct}}</span>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Пауза" on-click="{{m.pause}}"><svg class="yc-ic" width="13" height="13" viewBox="0 0 24 24" style="stroke-width: 3"><path d="M8 5v14M16 5v14"></path></svg></x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isPaused}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.resume}}">Продолжить</x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+                <sc-if value="{{m.isVerify}}" hint-placeholder-val="{{ false }}">
+                  <span style="display: inline-flex; align-items: center; gap: 7px; font-size: 12px; color: var(--muted)"><svg class="yc-ic yc-spin" width="13" height="13" viewBox="0 0 24 24" style="color: var(--accent-text); stroke-width: 3"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>проверяю</span>
+                </sc-if>
+                <sc-if value="{{m.isError}}" hint-placeholder-val="{{ false }}">
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" on-click="{{m.resume}}">
+                    <x-import component-from-global-scope="Mistgate.Icon" name="refresh" size="{{s12}}"></x-import>
+                    Повторить
+                  </x-import>
+                  <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отменить загрузку" on-click="{{m.cancel}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+                </sc-if>
+              </div>
+
+              <sc-if value="{{m.showBar}}" hint-placeholder-val="{{ false }}">
+                <div class="yc-in" style="display: flex; flex-direction: column; gap: 6px">
+                  <span aria-hidden="true" style="position: relative; display: block; height: 6px; border-radius: 3px; overflow: hidden; background: var(--surface-2)">
+                    <span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{m.pct}}; border-radius: 3px; background: {{m.barBg}}; background-size: 200% 100%; animation: {{m.barAnim}}; transition: width 0.2s"></span>
+                  </span>
+                  <span style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: {{m.lineColor}}">
+                    <span class="mg-mono yc-num" style="flex: 1">{{m.line}}</span>
+                    <span class="mg-mono yc-num">{{m.eta}}</span>
+                  </span>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+        </div>
+
+
+      </div>
+    </div>
+
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%)">
+        <x-import component-from-global-scope="Mistgate.Toast" message="{{toastText}}" action-label="Сделать основной" on-action="{{toastAction}}"></x-import>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"theme":{"editor":"enum","default":"dark","options":["dark","light","system"]},"$preview":{"width":640,"height":720}}'>
+var MODELS = [
+  { id: 'turbo', name: 'TinyASR', mb: 32, size: '32 МБ', note: 'русский, английский, украинский · GPL-3.0', builtin: true },
+  { id: 'parakeet', name: 'GigaAM v3', mb: 230, size: '230 МБ', note: 'только русский' },
+  { id: 'large', name: 'Whisper turbo', mb: 1620, size: '1,62 ГБ', note: '99 языков, медленнее' },
+  { id: 'q5', name: 'Gemma 4 E2B', mb: 2800, size: '2,8 ГБ', note: 'собирает итоги', voice: true, calls: true },
+  { id: 'voices', name: 'CAM++', mb: 28, size: '28 МБ', note: 'различает собеседников', voice: true, calls: true }
+];
+var LANGS = ['Турецкий', 'Испанский', 'Немецкий', 'Французский', 'Польский', 'Китайский'];
+var MORE = ['Итальянский', 'Португальский', 'Чешский', 'Словацкий', 'Азербайджанский', 'Узбекский', 'Персидский', 'Хинди'];
+
+function mbLabel(mb) {
+  return mb >= 1000 ? (mb / 1000).toFixed(2).replace('.', ',') + ' ГБ' : Math.round(mb) + ' МБ';
+}
+
+class Component extends DCLogic {
+  state = {
+    def: 'turbo',
+    st: {
+      turbo: { s: 'ready', p: 100 },
+      parakeet: { s: 'loading', p: 61 },
+      q5: { s: 'error', p: 34 },
+      large: { s: 'idle', p: 0 },
+      voices: { s: 'ready', p: 100 }
+    },
+    speed: 8.4,
+    toast: null
+  };
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    this.iv = setInterval(() => this.tick(), 120);
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tt); }
+  tick() {
+    const st = Object.assign({}, this.state.st);
+    let ch = false, toast = null;
+    const speed = Math.max(5.2, Math.min(12.6, this.state.speed + (Math.random() - 0.5) * 0.8));
+    MODELS.forEach((m) => {
+      const x = st[m.id];
+      if (x.s === 'loading') {
+        const add = (speed * 0.12) / m.mb * 100;
+        const p = Math.min(100, x.p + add);
+        st[m.id] = p >= 100 ? { s: 'verify', p: 100, v: 14 } : { s: 'loading', p: p };
+        ch = true;
+      } else if (x.s === 'verify') {
+        const v = (x.v || 0) - 1;
+        if (v <= 0) { st[m.id] = { s: 'ready', p: 100 }; toast = m.id; } else st[m.id] = { s: 'verify', p: 100, v: v };
+        ch = true;
+      }
+    });
+    const lp = this.state.lp;
+    if (lp && Object.keys(lp).some((k) => lp[k] < 100)) { const n = {}; Object.keys(lp).forEach((k) => { n[k] = Math.min(100, lp[k] + (lp[k] < 100 ? 4 : 0)); }); this.setState({ lp: n }); }
+    if (ch) {
+      const up = { st: st, speed: speed };
+      if (toast && !MODELS.find((m) => m.id === toast).voice) {
+        up.toast = toast;
+        clearTimeout(this.tt);
+        this.tt = setTimeout(() => this.setState({ toast: null }), 5000);
+      }
+      this.setState(up);
+    }
+  }
+  setSt(id, v) { const st = Object.assign({}, this.state.st); st[id] = v; this.setState({ st: st }); }
+  renderVals() {
+    const s = this.state;
+    const pref = this.props.theme || 'dark';
+    const dark = pref === 'system' ? !!(this.mq && this.mq.matches) : pref !== 'light';
+    let used = 0, active = null;
+    const rows = MODELS.map((m) => {
+      const x = s.st[m.id], isDef = s.def === m.id;
+      if (x.s === 'ready') used += m.mb;
+      if (x.s === 'loading' && !active) active = { m: m, p: x.p };
+      const done = (m.mb * x.p / 100);
+      const left = Math.max(0, m.mb - done);
+      const eta = left / s.speed;
+      const etaLabel = eta > 60 ? '~' + Math.ceil(eta / 60) + ' мин' : '~' + Math.max(1, Math.round(eta)) + ' с';
+      const line = x.s === 'loading' ? mbLabel(done) + ' из ' + m.size + ' · ' + s.speed.toFixed(1).replace('.', ',') + ' МБ/с'
+        : x.s === 'paused' ? 'На паузе · ' + mbLabel(done) + ' из ' + m.size
+        : x.s === 'error' ? 'Связь прервалась на ' + Math.floor(x.p) + '% — докачаю с этого места'
+        : x.s === 'verify' ? 'Скачано · сверяю контрольную сумму'
+        : '';
+      return {
+        name: m.name, size: m.size, note: m.note,
+        isDef: isDef && x.s === 'ready',
+        isVoice: false, tag: '', builtin: !!m.builtin, calls: !!m.calls,
+        border: isDef ? 'var(--accent-line)' : x.s === 'error' ? 'var(--warning-line)' : 'var(--border)',
+        showMakeDef: x.s === 'ready' && !isDef && !m.voice,
+        showDelete: x.s === 'ready' && !isDef && !m.voice && !m.builtin,
+        isIdle: x.s === 'idle',
+        isLoading: x.s === 'loading',
+        isPaused: x.s === 'paused',
+        isVerify: x.s === 'verify',
+        isError: x.s === 'error',
+        showBar: x.s === 'loading' || x.s === 'paused' || x.s === 'error' || x.s === 'verify',
+        pct: Math.floor(x.p) + '%',
+        barBg: x.s === 'loading' ? 'var(--accent)' : x.s === 'error' ? 'var(--warning)' : x.s === 'verify' ? 'var(--accent)' : 'var(--faint)',
+        barAnim: x.s === 'loading' ? 'none' : 'none',
+        line: line,
+        lineColor: x.s === 'error' ? 'var(--warning-text)' : 'var(--muted)',
+        eta: x.s === 'loading' ? etaLabel : '',
+        start: () => this.setSt(m.id, { s: 'loading', p: 0 }),
+        pause: () => this.setSt(m.id, { s: 'paused', p: x.p }),
+        resume: () => this.setSt(m.id, { s: 'loading', p: x.p }),
+        cancel: () => this.setSt(m.id, { s: 'idle', p: 0 }),
+        remove: () => this.setSt(m.id, { s: 'idle', p: 0 }),
+        makeDef: () => this.setState({ def: m.id })
+      };
+    });
+    const toastM = s.toast ? MODELS.find((m) => m.id === s.toast) : null;
+    return {
+      accent: this.props.accent || '#7dd3a0',
+      themeAttr: dark ? 'dark' : 'light',
+      s12: 12, s14: 14, s16: 16,
+      base: rows.filter((m) => m.builtin), alt: rows.filter((m) => !m.builtin && !m.calls), calls: rows.filter((m) => m.calls),
+      hasMore: !s.more, more: () => this.setState({ more: true }),
+      langs: LANGS.concat(s.more ? MORE : []).map((t) => {
+        const p = (s.lp || { 'Турецкий': 100 })[t], on = p === 100, set = (v) => { const n = Object.assign({}, s.lp || { 'Турецкий': 100 }); if (v == null) delete n[t]; else n[t] = v; this.setState({ lp: n }); };
+        return { t: t, on: on, p: p && !on ? p / 100 : 0, i: on ? 'check' : p ? 'x' : 'plus', line: on ? 'var(--accent-line)' : 'var(--border)', bg: on ? 'var(--accent-soft)' : 'transparent', c: on ? 'var(--accent-text)' : 'var(--text)', pick: () => set(p == null ? 4 : null) };
+      }),
+      usedLabel: mbLabel(used),
+      usedW: Math.min(100, used / 48000 * 100 * 8).toFixed(1) + '%',
+      dlActive: !!active,
+      dlName: active ? 'Качаю ' + active.m.name : '',
+      dlPct: active ? Math.floor(active.p) + '%' : '0%',
+      toast: !!toastM,
+      toastText: toastM ? toastM.name + ' скачана и проверена' : '',
+      toastAction: () => { if (s.toast) this.setState({ def: s.toast, toast: null }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — маскот</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<sc-if value="{{isColor}}" hint-placeholder-val="{{ true }}">
+  <div class="ycm-anim" style="position: relative; width: 100%; aspect-ratio: 1 / 1; filter: {{tint}}">
+    <img src="{{src}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none">
+    <div style="position: absolute; inset: 0; animation: {{anim.look}}"><span style="position: absolute; left: 45.15%; top: 59.31%; width: 7.40%; height: 15.12%; transform: rotate(-0.1deg)"><span style="display: block; width: 100%; height: 100%; border-radius: 999px; background: {{eye}}; animation: {{anim.blink}}"></span></span><span style="position: absolute; left: 66.09%; top: 57.76%; width: 6.47%; height: 14.81%; transform: rotate(0.7deg)"><span style="display: block; width: 100%; height: 100%; border-radius: 999px; background: {{eye}}; animation: {{anim.blink}}"></span></span></div>
+  </div>
+</sc-if>
+<sc-if value="{{notColor}}" hint-placeholder-val="{{ false }}">
+  <svg viewBox="0 0 100 100" role="img" aria-label="YadaCall" style="display: block; width: 100%; height: auto; color: {{fg}}" fill="currentColor"><g transform="translate(50 56) scale(0.82) translate(-50 -53)"><path fill-rule="evenodd" stroke="currentColor" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" d="M27 23L23.500 46C21 50 20 55 20 60C20 76 32 83 50 83S80 76 80 60C80 55 79 50 76.500 46L73 23L59.500 35Q50 33 40.500 35zM31.5 52.75a6.75 6.75 0 0 1 13.5 0v11.5a6.75 6.75 0 0 1 -13.5 0zM55 52.75a6.75 6.75 0 0 1 13.5 0v11.5a6.75 6.75 0 0 1 -13.5 0z"></path></g><path d="M9 52a41 41 0 0 1 82 0" fill="none" stroke="currentColor" stroke-width="7"></path><rect x="4" y="48" width="14" height="30" rx="7"></rect><rect x="82" y="48" width="14" height="30" rx="7"></rect></svg>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"variant":{"editor":"enum","default":"color","options":["color","white","black"]},"animated":{"editor":"boolean","default":true},"$preview":{"width":260,"height":260}}'>
+var YC_CAT = {
+ "7dd3a0": "/_blob/b2f556d2efc9158d066f1fa28be675dc",
+ "8ec8ea": "/_blob/bcb1ac9bc65e87a929955058e43a0123",
+ "b0cc90": "/_blob/65c105a82dd8933ee69ffa9683b4c7b6",
+ "b8acf2": "/_blob/22d4bad9a67a43ae74747c83f0e567c8",
+ "dcc68c": "/_blob/71d0c72ae329511a33d7d0cbbf2e4690",
+ "e6a6b0": "/_blob/92b4078109660bc27f1bf072676644c0"
+};
+var YC_EYE = { '7dd3a0': '#7dffb8', '8ec8ea': '#8fe0ff', 'b0cc90': '#d3ff96', 'b8acf2': '#cfc2ff', 'dcc68c': '#ffe38a', 'e6a6b0': '#ffb3c1' };
+/* В standalone-экспорт вшит только мятный котик, остальные акценты красим из него */
+class Component extends DCLogic {
+  renderVals() {
+    var v = this.props.variant || 'color', on = this.props.animated == null ? true : !!this.props.animated;
+    var anim = on ? { blink: 'ycmBlink 4.8s ease-in-out infinite', look: 'ycmLook 7s ease-in-out infinite' } : { blink: 'none', look: 'none' };
+    var key = String(this.props.accent || '#7dd3a0').toLowerCase().replace('#', ''), R = window.__resources, mint = YC_CAT['7dd3a0'];
+    var src = YC_CAT[key] || mint, tint = 'none', eye = YC_EYE[key] || YC_EYE['7dd3a0'];
+    if (R && R[mint] && !R[src]) { src = mint; eye = YC_EYE['7dd3a0']; }
+    if (src === mint && key !== '7dd3a0' && /^[0-9a-f]{6}$/.test(key)) {
+      var r = parseInt(key.slice(0, 2), 16) / 255, g = parseInt(key.slice(2, 4), 16) / 255, b = parseInt(key.slice(4, 6), 16) / 255, mx = Math.max(r, g, b), d = mx - Math.min(r, g, b), h = 0;
+      if (d) h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4;
+      tint = 'hue-rotate(' + Math.round(((h * 60 + 360 - 144 + 540) % 360) - 180) + 'deg)';
+    }
+    return { isColor: v === 'color', notColor: v !== 'color', anim: anim, fg: v === 'white' ? '#ffffff' : '#0c0c0e', src: (R && R[src]) || src, tint: tint, eye: eye };
+  }
+}
+</script>
+</body>
+</html>

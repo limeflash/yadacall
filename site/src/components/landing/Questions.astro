@@ -1,0 +1,17 @@
+---
+import Icon from '../Icon.astro';
+import type { Dict } from '../../lib/i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+<section id="questions" class="sec sec-next">
+  <div class="wrap">
+    <h2 class="rv">{t.questionsTitle}</h2>
+    <div class="qa rv">
+      {t.questions.map(({ q, a }) => <details><summary>{q}<Icon name="plus" size={24} width={1.8} /></summary><p>{a}</p></details>)}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — звонки</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{theme}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+  <header class="yc-top">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab" aria-current="page">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a><a href="Recording.dc.html" aria-label="Идёт запись, 12:48 — вернуться к записи" class="yc-cta yc-press"><span class="yc-rec" style="width: 8px; height: 8px; border-radius: 50%; background: var(--ink-on-accent)"></span><span class="mg-mono yc-num">12:48</span></a></div>
+  </header>
+  <main class="yc-main">
+    <div class="yc-scroll" style="flex: 1; min-height: 0">
+      <div class="yc-in" style="max-width: 672px; box-sizing: border-box; margin: 0 auto; padding: 14px 24px 100px; display: flex; flex-direction: column">
+
+        <a href="Calendar.dc.html" class="yc-lift" style="display: flex; align-items: center; gap: 14px; padding: 14px 14px 14px 18px; border: 1px solid var(--accent-line); border-radius: 18px; background: var(--surface); color: var(--text); text-decoration: none">
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <span class="yc-ellipsis" style="font-size: 17px; font-weight: 650; letter-spacing: -0.02em">1:1 с Аней</span>
+            <span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)"><span class="mg-mono" style="color: var(--accent-text); font-weight: 600">15:00</span> · через 1 ч 47 мин, запишу сам</span>
+          </span>
+          <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 12px; border-radius: 11px; background: var(--surface-2); font-size: 13px; font-weight: 600">Весь день<x-import component-from-global-scope="Mistgate.Icon" name="chevronRight" size="{{s12}}"></x-import></span>
+        </a>
+
+        <div style="display: flex; align-items: center; gap: 18px; padding: 22px 12px 0">
+          <button type="button" class="yc-tlink" aria-pressed="{{isAll}}" onClick="{{showAll}}" style="color: {{allC}}; font-weight: {{allW}}">Все звонки</button>
+          <button type="button" class="yc-tlink" aria-pressed="{{isTasks}}" onClick="{{showTasks}}" style="display: inline-flex; align-items: center; gap: 7px; color: {{taskC}}; font-weight: {{taskW}}">Мои задачи <span class="mg-mono" style="min-width: 18px; height: 18px; box-sizing: border-box; padding: 0 5px; border-radius: 9px; background: var(--accent-soft); color: var(--accent-text); font-size: 11px; font-weight: 600; display: grid; place-items: center">{{taskN}}</span></button>
+          <span style="flex: 1"></span>
+          <button type="button" class="yc-act" aria-label="Загрузить готовую запись" title="Загрузить аудио или видео"><x-import component-from-global-scope="Mistgate.Icon" name="upload" size="{{s16}}"></x-import></button>
+        </div>
+
+        <sc-if value="{{isAll}}" hint-placeholder-val="{{ true }}"><div class="yc-in" style="display: flex; flex-direction: column">
+          <div class="yc-day">Сегодня</div>
+          <a href="Recording.dc.html" class="yc-item"><span class="mg-mono yc-num" style="font-size: 12px; color: var(--muted)">13:00</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="yc-ellipsis" style="font-size: 15px; font-weight: 600">Ревью дизайна личного кабинета</span><span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Идёт запись, текст пишется на лету</span></span><span style="font-size: 12px; color: var(--muted)"><span style="display: inline-flex; align-items: center; gap: 6px; color: var(--text); font-weight: 600"><span class="yc-rec" style="width: 7px; height: 7px; border-radius: 50%; background: var(--danger)"></span><span class="mg-mono yc-num">12:48</span></span></span></a><a href="Main.dc.html" class="yc-item"><span class="mg-mono yc-num" style="font-size: 12px; color: var(--muted)">11:02</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="yc-ellipsis" style="font-size: 15px; font-weight: 600">Синк по запуску онбординга</span><span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Релиз переносим на 24 октября, экран разрешений — после первого звонка</span></span><span style="font-size: 12px; color: var(--muted)">47 мин</span></a><a href="Main.dc.html" class="yc-item"><span class="mg-mono yc-num" style="font-size: 12px; color: var(--muted)">10:00</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="yc-ellipsis" style="font-size: 15px; font-weight: 600">Стендап дизайн-команды</span><span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Распознаю на компьютере</span></span><span style="font-size: 12px; color: var(--muted)"><span class="mg-mono yc-num" style="font-weight: 600; color: var(--accent-text)">{{procPct}}</span></span></a>
+          <div class="yc-day">Пятница, 9 октября</div>
+          <a href="Main.dc.html" class="yc-item"><span class="mg-mono yc-num" style="font-size: 12px; color: var(--muted)">16:00</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="yc-ellipsis" style="font-size: 15px; font-weight: 600">1:1 с Аней</span><span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Рост до лида; ревью портфолио — раз в месяц</span></span><span style="font-size: 12px; color: var(--muted)">31 мин</span></a><a href="Main.dc.html" class="yc-item"><span class="mg-mono yc-num" style="font-size: 12px; color: var(--muted)">10:00</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="yc-ellipsis" style="font-size: 15px; font-weight: 600">Планирование спринта 43</span><span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Взяли 23 задачи; редизайн настроек — в следующий спринт</span></span><span style="font-size: 12px; color: var(--muted)">1 ч 12 мин</span></a>
+          <div class="yc-day">Четверг, 8 октября</div>
+          <a href="Main.dc.html" class="yc-item"><span class="mg-mono yc-num" style="font-size: 12px; color: var(--muted)">15:00</span><span style="min-width: 0; display: flex; flex-direction: column; gap: 2px"><span class="yc-ellipsis" style="font-size: 15px; font-weight: 600">Ретро спринта 41</span><span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Ревью макетов — раньше, созвонов в пятницу — меньше</span></span><span style="font-size: 12px; color: var(--muted)">45 мин</span></a>
+        </div></sc-if>
+
+        <sc-if value="{{isTasks}}" hint-placeholder-val="{{ false }}"><div class="yc-in" style="display: flex; flex-direction: column; padding-top: 10px">
+          <sc-for list="{{tasks}}" as="k" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 10px 12px">
+              <input type="checkbox" class="yc-check" aria-label="{{k.t}}" checked="{{k.done}}" onChange="{{k.toggle}}">
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span class="{{k.cls}}" style="font-size: 15px">{{k.t}}</span><a href="{{k.href}}" style="align-self: flex-start; font-size: 12.5px; color: var(--muted); text-decoration: none">{{k.from}}</a></span>
+              <span style="font-size: 12.5px; color: var(--muted)">{{k.due}}</span>
+            </div>
+          </sc-for>
+        </div></sc-if>
+      </div>
+    </div>
+
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 10px; bottom: 0; height: 110px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg) 60%)"></div>
+    <form style="position: absolute; left: 28px; right: 28px; bottom: 18px; max-width: 616px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 48px; box-sizing: border-box; padding: 0 5px 0 18px; border: 1px solid var(--border); border-radius: 24px; background: var(--dock); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow-dock)">
+      <label style="flex: 1; min-width: 0; display: flex">
+        <span class="mg-sr">Вопрос ко всем встречам</span>
+        <input type="text" placeholder="Найти или спросить по всем звонкам" style="flex: 1; min-width: 0; height: 36px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; outline-offset: 6px">
+      </label>
+      <a href="Ask.dc.html" aria-label="Спросить по всем встречам" class="yc-press" style="flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--surface-2); color: var(--muted); display: grid; place-items: center; text-decoration: none">
+        <x-import component-from-global-scope="Mistgate.Icon" name="arrowUp" size="{{s16}}"></x-import>
+      </a>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "color", "default": "#7dd3a0", "options": ["#7dd3a0", "#b8acf2", "#8ec8ea", "#e6a6b0"]}, "theme": {"editor": "enum", "default": "dark", "options": ["dark", "light", "system"]}, "$preview": {"width": 640, "height": 720}}'>
+function themeOf(p) {
+  if (p === 'system') return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  return p || 'dark';
+}
+var TASKS = [
+  { t: 'Обновить макеты экрана разрешений', from: 'Синк по запуску онбординга', due: 'до 15 окт', href: 'Main.dc.html' },
+  { t: 'Прислать Ане план роста до лида', from: '1:1 с Аней', due: 'до 16 окт', href: 'Main.dc.html' },
+  { t: 'Забрать сертификат из копицентра', from: 'Из диктовки', due: 'без срока', href: 'Dictation.dc.html' }
+];
+class Component extends DCLogic {
+  state = { p: 64, view: 'all', done: {} };
+  componentDidMount() { this._t = setInterval(() => this.setState((s) => ({ p: s.p >= 99 ? 12 : s.p + 1 })), 220); }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const s = this.state, all = s.view === 'all';
+    return {
+      accent: this.props.accent || '#7dd3a0', theme: themeOf(this.props.theme), s12: 12, s16: 16,
+      procPct: s.p + '%', isAll: all, isTasks: !all,
+      showAll: () => this.setState({ view: 'all' }), showTasks: () => this.setState({ view: 'tasks' }),
+      allC: all ? 'var(--text)' : 'var(--muted)', taskC: all ? 'var(--muted)' : 'var(--text)', allW: all ? 700 : 500, taskW: all ? 500 : 700,
+      taskN: TASKS.filter((t, i) => !s.done[i]).length,
+      tasks: TASKS.map((t, i) => Object.assign({}, t, { done: !!s.done[i], cls: s.done[i] ? 'yc-task-done' : '', toggle: () => this.setState({ done: Object.assign({}, s.done, { [i]: !s.done[i] }) }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

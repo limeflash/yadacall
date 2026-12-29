@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import type { Lang } from '../lib/i18n';
+import { PRIVACY, X } from '../lib/strings';
+import { href } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const doc = PRIVACY[lang];
+const x = X[lang];
+const paths = { ru: '/privacy/', en: '/en/privacy/' };
+const home = href(lang === 'en' ? '/en/' : '/');
+---
+<Base lang={lang} title={x.privacyTitle} description={x.privacyDescription} paths={paths} current={lang}>
+  <div class="wrap yl-doc">
+      <a class="yl-back" href={home}>← {x.back}</a>
+      <article class="yl-prose">
+        <header class="yl-prose-head">
+          <h1>{doc.title}</h1>
+          <p class="yl-prose-date"><time datetime={doc.updatedIso}>{doc.updated}</time></p>
+          <p class="yl-prose-lead">{doc.lead}</p>
+        </header>
+        <nav class="yl-toc" aria-label={doc.tocLabel}>
+          <span class="yl-toc-t">{doc.tocLabel}</span>
+          <ol>
+            {doc.sections.map((s) => <li><a href={`#${s.id}`}>{s.h}</a></li>)}
+          </ol>
+        </nav>
+        {doc.sections.map((s, i) => (
+          <section id={s.id} aria-labelledby={`${s.id}-h`}>
+            <h2 id={`${s.id}-h`}><span class="mg-mono">{String(i + 1).padStart(2, '0')}</span>{s.h}</h2>
+            <Fragment set:html={s.html} />
+          </section>
+        ))}
+      </article>
+  </div>
+</Base>

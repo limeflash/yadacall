@@ -1,11 +1,8 @@
 ---
-import '../styles/fonts.css';
 import '../styles/tokens.css';
 import '../styles/base.css';
 import '../styles/landing.css';
 import '../styles/site.css';
-import onestCyr from '../assets/fonts/Onest-cyrillic-343120f6.woff2?url';
-import onestLatin from '../assets/fonts/Onest-latin-04a5efeb.woff2?url';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { abs, href } from '../lib/site';
@@ -29,8 +26,7 @@ const { lang, title, description, paths, current, landing = false, noindex = fal
 const x = X[lang];
 const canonical = abs(paths[current]);
 const og = abs(lang === 'en' ? '/og-en.png' : '/og.png');
-// Preload the Onest subsets the first screen needs: the RU page uses both (wordmark + Cyrillic), EN only latin.
-const preload = lang === 'ru' ? [onestCyr, onestLatin] : [onestLatin];
+const preload = (lang === 'ru' ? ['onest-cyrillic', 'onest-latin'] : ['onest-latin']).map((font) => href(`/fonts/${font}.woff2`));
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -57,7 +53,7 @@ const jsonLd = {
     {!noindex && <link rel="alternate" hreflang="ru" href={abs(paths.ru)} />}
     {!noindex && <link rel="alternate" hreflang="en" href={abs(paths.en)} />}
     {!noindex && <link rel="alternate" hreflang="x-default" href={abs(paths.ru)} />}
-    <link rel="icon" type="image/png" sizes="48x48" href={href('/favicon.png')} />
+    <link rel="icon" type="image/png" sizes="96x96" href={href('/favicon.png')} />
     <link rel="apple-touch-icon" href={href('/apple-touch-icon.png')} />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={x.siteName} />
@@ -74,20 +70,24 @@ const jsonLd = {
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={og} />
+    <link rel="stylesheet" href={href('/fonts/fonts.css')} />
     {preload.map((u) => <link rel="preload" as="font" type="font/woff2" href={u} crossorigin />)}
     {landing && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
-    <div class="mg yl" lang={x.locale} data-theme="dark" id="yl-root" style="--accent: #7dd3a0; position: relative; overflow-x: clip; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 16px; line-height: 1.5">
+    <div class="mg ln" data-theme="dark" id="page">
       <a class="mg-skip" href="#main">{x.skip}</a>
       <Header lang={lang} landing={landing} paths={paths} current={current} />
       <main id="main">
         <slot />
       </main>
-      <Footer lang={lang} />
+      {!landing && <div class="wrap"><Footer lang={lang} /></div>}
     </div>
     <script>
-      import '../scripts/nav';
+      const nav = document.getElementById('nav')!;
+      const paint = () => (nav.dataset.solid = window.scrollY > 12 ? '1' : '0');
+      window.addEventListener('scroll', paint, { passive: true });
+      paint();
     </script>
   </body>
 </html>

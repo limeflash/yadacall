@@ -1,0 +1,42 @@
+---
+import Cat from '../Cat.astro';
+import Footer from '../Footer.astro';
+import type { Dict, Lang } from '../../lib/i18n';
+import { dlUrl, type DlOs, type ReleaseData } from '../../lib/release';
+import { INSTALL_COMMAND } from '../../lib/site';
+
+interface Props {
+  t: Dict;
+  lang: Lang;
+  release: ReleaseData;
+}
+const { t, lang, release } = Astro.props;
+const systems: { os: DlOs; name: string }[] = [
+  { os: 'mac', name: 'macOS' },
+  { os: 'win', name: 'Windows' },
+  { os: 'linux', name: 'Linux' },
+];
+---
+<section id="download" class="fin">
+  <div class="finbg" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="fin-t">
+      <h2>{t.finalTitle}</h2>
+      <div class="dkw">
+        <a class="dk" href={dlUrl(release, 'mac')} data-download="auto">
+          <span class="dkcat" aria-hidden="true"><Cat /></span>
+          <b>{t.download}</b>
+          <span class="dkos" id="download-needs" data-mac={t.requirements.mac} data-win={t.requirements.win} data-linux={t.requirements.linux}>{t.requirements.mac}</span>
+        </a>
+        <div class="osls">
+          {systems.map(({ os, name }) => <a class="osl" href={dlUrl(release, os)} data-download={os} hidden={os === 'mac'}>{t.forOs}{name}</a>)}
+        </div>
+        <div class="term" id="terminal" hidden={!release.macZip}>
+          <span>{t.terminal}</span>
+          <div><code>{INSTALL_COMMAND}</code><button type="button" data-copy={INSTALL_COMMAND} data-copied={t.copied}>{t.copy}</button></div>
+        </div>
+      </div>
+    </div>
+    <Footer lang={lang} />
+  </div>
+</section>

@@ -1,0 +1,64 @@
+---
+import Cat from '../Cat.astro';
+import type { Dict } from '../../lib/i18n';
+import type { ReleaseData } from '../../lib/release';
+import { dlUrl } from '../../lib/release';
+import { REPO } from '../../lib/site';
+
+interface Props {
+  t: Dict;
+  release: ReleaseData;
+}
+const { t, release } = Astro.props;
+const columns = t.keyboard.right[0]!.length;
+const sides = [
+  t.keyboard.left.map((row) => ({ keys: [...row], wide: null })),
+  t.keyboard.right.map((row, i) => ({ keys: [...row], wide: i === 0 ? null : { label: i === 1 ? '↵' : '⇧', span: columns - row.length } })),
+];
+---
+<section id="top" class="hero">
+  <div class="wrap hero-t">
+    <h1 aria-label={t.titleLabel}><span aria-hidden="true">{t.title.map((line) => <span class="h1l">{[...line].map((c) => <span class="ch">{c}</span>)}</span>)}</span></h1>
+    <script is:inline>
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll('.ch').forEach((c) => (c.dataset.o = '0'));
+    </script>
+    <div class="hero-s">
+      <p class="lead">{t.lead}</p>
+      <div class="hero-b">
+        <a class="btn btn-a" href={dlUrl(release, 'mac')} data-download="auto" data-for={t.downloadFor} data-any={t.downloadAny}>{t.downloadFor}macOS</a>
+        <a class="btn btn-b" href={REPO}>{t.source}</a>
+      </div>
+    </div>
+  </div>
+  <p class="say" aria-hidden="true"><small id="say-app"></small><span id="say-text" class="yc-caret"></span></p>
+  <p class="tip">{t.keyTip}</p>
+  <div class="kb" id="keyboard">
+    {sides.map((rows, side) => (
+      <Fragment>
+        {side === 1 && (
+          <div class="kc">
+            <span class="kcat" aria-hidden="true" data-in="0"><Cat /></span>
+            <button type="button" class="kbig" aria-pressed="false" aria-label={t.keyLabel}>
+              <span class="fill" aria-hidden="true"></span>
+              <span class="gl gl-sign" aria-hidden="true">⌥</span>
+              <span class="gl gl-name" aria-hidden="true">option</span>
+              <span class="gl glm" aria-hidden="true">{t.holdMe}</span>
+              <span class="ey" aria-hidden="true"><i></i><i></i></span>
+            </button>
+            <span class="k ksp" aria-hidden="true" data-k=" "></span>
+          </div>
+        )}
+        <div class="kside" aria-hidden="true" style={`--n: ${rows[0]!.keys.length}`}>
+          <div class="kh">
+            {rows.map(({ keys, wide }) => (
+              <div class="kr">
+                {keys.map((key) => <span class="k" data-k={key}>{key}</span>)}
+                {wide && <span class="k kw" style={`--w: ${wide.span}`}>{wide.label}</span>}
+              </div>
+            ))}
+          </div>
+        </div>
+      </Fragment>
+    ))}
+  </div>
+</section>
