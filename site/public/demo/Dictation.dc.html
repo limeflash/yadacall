@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — диктовка</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{theme}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+  <header class="yc-top yc-top--clear">
+    <div style="display: flex; min-width: 0"></div>
+    <div style="display: flex; justify-content: center"><sc-if value="{{callsOn}}" hint-placeholder-val="{{ true }}"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab">Звонки</a><a href="Dictation.dc.html" class="yc-tab" aria-current="page">Диктовка</a></nav></sc-if></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div>
+  </header>
+  <main class="yc-main">
+    <canvas ref="{{setCv}}" aria-hidden="true" style="position: absolute; left: 0; top: -60px; width: 100%; height: 360px; pointer-events: none"></canvas>
+    <div style="position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column">
+      <div style="flex: none; height: 268px; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 4px 24px 0; box-sizing: border-box">
+        <span aria-hidden="true" style="position: relative; z-index: 1; display: block; width: 88px; height: 88px; margin-bottom: -16px; pointer-events: none" class="yc-dive" data-in="{{dive}}"><dc-import name="Mark" accent="{{accent}}" hint-size="88px,88px"></dc-import></span>
+        <button ref="{{setKey}}" type="button" class="yc-key" aria-pressed="{{on}}" aria-label="Клавиша Option: зажми и говори" onPointerDown="{{down}}" onPointerUp="{{up}}" onPointerCancel="{{up}}" onKeyDown="{{kdown}}" onKeyUp="{{kup}}" onBlur="{{blur}}">
+          <span class="yc-fill" aria-hidden="true"></span>
+          <span class="yc-glyph" style="right: 14px; top: 20px; font-size: 22px; line-height: 1">⌥</span>
+          <span class="yc-glyph" style="left: 14px; bottom: 11px; font-size: 13px">option</span>
+          <span class="yc-eyes" aria-hidden="true"><i></i><i></i></span>
+        </button>
+        <div style="width: 100%; margin-top: 24px; display: flex; flex-direction: column; align-items: center; gap: 2px">
+          <sc-if value="{{idle}}" hint-placeholder-val="{{ true }}">
+            <h1 style="margin: 0; font-size: 22px; line-height: 1.3; font-weight: 650; letter-spacing: -0.035em">Зажми и говори</h1>
+            <p style="margin: 0; font-size: 13.5px; color: var(--muted)">{{hint}}</p>
+          </sc-if>
+          <sc-if value="{{on}}" hint-placeholder-val="{{ false }}">
+            <p class="yc-caret yc-balance" style="margin: 0; font-size: 17px; line-height: 1.4; font-weight: 600">{{live}}</p>
+          </sc-if>
+        </div>
+      </div>
+
+      <section class="yc-hist" aria-label="История диктовок" style="flex: 1; min-height: 0; display: flex; flex-direction: column; margin: 0 16px">
+        <div style="flex: none; display: flex; align-items: center; gap: 4px; height: 52px; margin: 0 8px; padding: 0 8px 0 16px">
+          <sc-if value="{{noFind}}" hint-placeholder-val="{{ true }}"><h2 style="flex: 1; margin: 0; font-size: 13px; font-weight: 600; color: var(--muted)">Сегодня</h2></sc-if>
+          <sc-if value="{{find}}" hint-placeholder-val="{{ false }}"><label style="flex: 1; min-width: 0; display: flex"><span class="mg-sr">Найти в диктовках</span><input ref="{{setFind}}" type="text" value="{{q}}" onChange="{{setQ}}" placeholder="Найти" style="flex: 1; min-width: 0; margin: 0; padding: 0; border: 0; outline: none; background: transparent; color: var(--text); font: inherit; font-size: 14px"></label></sc-if>
+          <button type="button" class="yc-act" onClick="{{toggleFind}}" aria-label="{{findLabel}}" aria-pressed="{{find}}"><x-import component-from-global-scope="Mistgate.Icon" name="{{findI}}" size="{{s14}}"></x-import></button>
+          <sc-if value="{{canClear}}" hint-placeholder-val="{{ true }}"><button type="button" class="yc-clear" onClick="{{clearAll}}">Очистить</button></sc-if>
+        </div>
+        <div class="yc-scroll" style="flex: 1; min-height: 0; padding: 0 8px 16px; -webkit-mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(transparent, #000 10px, #000 calc(100% - 28px), transparent)">
+        <sc-if value="{{blank}}" hint-placeholder-val="{{ false }}"><p class="yc-in" style="margin: 0; padding: 72px 24px; text-align: center; font-size: 14px; color: var(--muted)">Здесь появится всё, что надиктуешь</p></sc-if>
+        <sc-if value="{{empty}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 16px; font-size: 14px; color: var(--muted)">Такого ты не говорил</p></sc-if>
+        <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+          <div class="yc-hrow {{r.cls}}">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px"><span class="yc-clamp" style="font-size: 14.5px; line-height: 1.45">{{r.text}}</span><span style="font-size: 12px; color: var(--muted)">{{r.app}} · {{r.time}}</span></span>
+            <sc-if value="{{callsOn}}" hint-placeholder-val="{{ true }}"><button type="button" class="yc-act yc-more" aria-pressed="{{r.isTask}}" onClick="{{r.task}}" aria-label="Сделать задачей" title="Сделать задачей" style="color: {{r.taskC}}"><x-import component-from-global-scope="Mistgate.Icon" name="{{r.taskI}}" size="{{s14}}"></x-import></button></sc-if>
+            <button type="button" class="yc-act yc-more" onClick="{{r.del}}" aria-label="Удалить" title="Удалить"><x-import component-from-global-scope="Mistgate.Icon" name="trash" size="{{s14}}"></x-import></button>
+            <button type="button" class="yc-act" onClick="{{r.copy}}" aria-label="Скопировать" title="Скопировать" style="color: {{r.copyC}}"><x-import component-from-global-scope="Mistgate.Icon" name="{{r.copyI}}" size="{{s14}}"></x-import></button>
+          </div>
+        </sc-for>
+        </div>
+      </section>
+    </div>
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%)"><sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="Mistgate.Toast" message="{{toast}}" action-label="Вернуть" on-action="{{undo}}"></x-import></sc-if><sc-if value="{{noUndo}}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="Mistgate.Toast" message="{{toast}}"></x-import></sc-if></div></sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent": {"editor": "color", "default": "#7dd3a0", "options": ["#7dd3a0", "#b8acf2", "#8ec8ea", "#e6a6b0"]}, "theme": {"editor": "enum", "default": "dark", "options": ["dark", "light", "system"]}, "mode": {"editor": "enum", "default": "both", "options": ["both", "dictation"]}, "$preview": {"width": 640, "height": 720}}'>
+function themeOf(p) {
+  if (p === 'system') return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  return p || 'dark';
+}
+var SAY = [
+  'Привет! Макеты настроек залил, посмотри, пожалуйста, до вечера.',
+  'Завести в Jira баг: на айфоне кнопка оплаты уезжает под клавиатуру.',
+  'Созвон в Google Meet переносим на полчаса, я ещё на встрече.'
+];
+var HINT = 'Текст встанет под курсор в любой программе';
+function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
+class Component extends DCLogic {
+  state = {
+    on: false, lock: false, w: 0, i: 0, hint: HINT, toast: '', tasks: {}, copied: null,
+    rows: [
+      { id: 1, time: '14:52', text: 'Аня, привет! Макеты экрана разрешений обновил, ссылка в задаче. Посмотри второй вариант — там запрос микрофона уже после звонка.', app: 'Telegram' },
+      { id: 2, time: '13:20', text: 'Проверить контраст вторичного текста в светлой теме, сейчас на грани.', app: 'Заметки' },
+      { id: 3, time: '12:07', text: 'Сделай компонент карточки компактнее: отступ 12, радиус 14, и убери тень.', app: 'Claude' },
+      { id: 5, time: '12:01', text: 'Борис, билд с новым порядком экранов посмотрел, всё ок, можно в тест', app: 'Slack' },
+      { id: 4, time: '11:55', text: 'Забрать сертификат из копицентра.', app: 'Без поля ввода, в буфере' }
+    ]
+  };
+  lv = 0;
+  setCv = (el) => { this.cv = el; };
+  setKey = (el) => { this.key = el; };
+  componentDidMount() {
+    this.rq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.iv = setInterval(() => { if (this.state.on) this.setState((s) => ({ w: Math.min(s.w + 1, SAY[s.i].split(' ').length) })); }, 210);
+    const loop = (t) => { this.raf = requestAnimationFrame(loop); this.draw(t); };
+    this.raf = requestAnimationFrame(loop);
+  }
+  componentWillUnmount() { clearInterval(this.iv); cancelAnimationFrame(this.raf); clearTimeout(this.tt); }
+  say(m, back) { this.setState({ toast: m, back: back || null }); clearTimeout(this.tt); this.tt = setTimeout(() => this.setState({ toast: '', copied: null, back: null }), back ? 6000 : 2200); }
+  press() {
+    if (this.state.lock) { this.stopNow = true; return; }
+    const n = Date.now();
+    this.dbl = n - (this.lastTap || 0) < 450;
+    this.t0 = n;
+    this.setState({ on: true, w: 0, lock: this.dbl, hint: HINT });
+  }
+  release() {
+    if (this.stopNow) { this.stopNow = false; this.finish(); return; }
+    if (!this.state.on || this.state.lock || this.dbl) return;
+    if (Date.now() - this.t0 < 300) { this.lastTap = Date.now(); this.setState({ on: false, w: 0, hint: 'Держи, пока говоришь. Ещё раз — и можно без рук' }); return; }
+    this.finish();
+  }
+  finish() {
+    const s = this.state, d = new Date(), z = (x) => (x < 10 ? '0' : '') + x;
+    const text = SAY[s.i].split(' ').slice(0, Math.max(1, s.w)).join(' ').replace(/[,:]$/, '');
+    this.dbl = false; this.lastTap = 0;
+    this.setState({ on: false, lock: false, w: 0, i: (s.i + 1) % SAY.length, rows: [{ id: Date.now(), time: z(d.getHours()) + ':' + z(d.getMinutes()), text: text, app: 'Telegram', fresh: true }].concat(s.rows) });
+    this.say('Вставлено в Telegram');
+  }
+  draw(ts) {
+    const c = this.cv; if (!c || !this.key || ts - (this.lt || 0) < 32) return; this.lt = ts;
+    const still = this.rq && this.rq.matches;
+    const W = c.clientWidth, H = c.clientHeight, k = window.devicePixelRatio || 1;
+    if (!W) return;
+    if (c.width !== Math.round(W * k)) { c.width = Math.round(W * k); c.height = Math.round(H * k); }
+    const g = c.getContext('2d'); g.setTransform(k, 0, 0, k, 0, 0); g.clearRect(0, 0, W, H);
+    const a = c.getBoundingClientRect(), b = this.key.getBoundingClientRect(), sc = a.width / W || 1;
+    const cx = (b.left + b.width / 2 - a.left) / sc, cy = (b.top + b.height / 2 - a.top) / sc;
+    const on = this.state.on || !!this.props.held, t = still ? 1 : ts / 1000, dark = themeOf(this.props.theme) === 'dark';
+    this.lv += ((on ? 1 : 0) - this.lv) * 0.16;
+    const A = rgb(this.props.accent || '#7dd3a0').join(','), I = dark ? '255,255,255' : '20,20,26';
+    for (let y = 8; y < H; y += 16) for (let x = (cx % 16); x < W; x += 16) {
+      const d = Math.hypot(x - cx, y - cy), f = Math.max(0, 1 - d / 330) * Math.max(0, 1 - y / H);
+      if (f <= 0.02) continue;
+      const r = this.lv * Math.max(0, Math.sin(d / 26 - t * 5)) * f;
+      g.fillStyle = r > 0.12 ? 'rgba(' + A + ',' + (0.1 + r * 0.7).toFixed(2) + ')' : 'rgba(' + I + ',' + (0.13 * f).toFixed(3) + ')';
+      g.fillRect(x - 0.8, y - 0.8, 1.6 + r, 1.6 + r);
+    }
+    const n = Math.max(0, Math.floor((W / 2 - 92) / 8));
+    for (let i = 0; i < n; i++) {
+      const e = Math.pow(1 - i / n, 1.1);
+      const v = Math.abs(Math.sin(i * 1.7 + t * 7.1) * Math.cos(i * 0.6 - t * 4.3));
+      const calm = (1 - this.lv) * 12 * (0.5 + 0.5 * Math.sin(i * 0.55 - t * 1.6)) * e;
+      const h = 4 + calm + this.lv * (8 + 62 * v) * e;
+      g.fillStyle = 'rgba(' + A + ',' + ((0.3 + 0.55 * this.lv) * e + 0.04).toFixed(2) + ')';
+      [-1, 1].forEach((q) => { const x = cx + q * (76 + i * 8); g.beginPath(); if (g.roundRect) g.roundRect(x - 2, cy - h / 2, 4, h, 2); else g.rect(x - 2, cy - h / 2, 4, h); g.fill(); });
+    }
+  }
+  renderVals() {
+    const hit = (r) => !this.state.q || (r.text + ' ' + r.app).toLowerCase().indexOf(this.state.q.toLowerCase()) >= 0;
+    const s = this.state, on = s.on || !!this.props.held, isKey = (e) => e.key === ' ' || e.key === 'Enter';
+    return {
+      accent: this.props.accent || '#7dd3a0', theme: themeOf(this.props.theme), s14: 14, s16: 16,
+      callsOn: (this.props.mode || 'both') !== 'dictation',
+      setCv: this.setCv, setKey: this.setKey,
+      on: on, idle: !on, dive: on ? '1' : '0', hint: s.hint,
+      live: s.w ? SAY[s.i].split(' ').slice(0, s.w).join(' ') : 'Слушаю',
+      onHint: s.lock ? 'Без рук · нажми ⌥, чтобы закончить' : 'Отпусти — и текст вставится',
+      down: (e) => { if (e.button) return; try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {} this.press(); },
+      up: () => this.release(),
+      kdown: (e) => { if (isKey(e)) { e.preventDefault(); if (!e.repeat) this.press(); } },
+      kup: (e) => { if (isKey(e)) { e.preventDefault(); this.release(); } },
+      blur: () => { if (this.state.on && !this.state.lock) this.finish(); },
+      keepNote: 'Храню 7 дней, звук — нет', toast: s.toast,
+      find: !!s.find, noFind: !s.find, q: s.q || '', findI: s.find ? 'x' : 'search', findLabel: s.find ? 'Закрыть поиск' : 'Найти в диктовках',
+      setFind: (el) => { if (el && !this.fd) { this.fd = true; el.focus({ preventScroll: true }); } },
+      setQ: (e) => this.setState({ q: e.target.value }), toggleFind: () => { this.fd = false; this.setState({ find: !s.find, q: '' }); },
+      canClear: s.rows.length > 0 && !s.find, blank: s.rows.length === 0, canUndo: !!s.back, noUndo: !s.back,
+      clearAll: () => { this.setState({ rows: [] }); this.say('История очищена', s.rows); },
+      undo: () => { this.setState({ rows: s.back || s.rows, toast: '', back: null }); clearTimeout(this.tt); },
+      empty: !!s.q && !s.rows.some(hit),
+      rows: s.rows.filter(hit).map((r) => Object.assign({}, r, {
+        cls: r.fresh ? 'yc-in' : '', isTask: !!s.tasks[r.id],
+        taskI: s.tasks[r.id] ? 'check' : 'list', del: () => { this.setState({ rows: s.rows.filter((x) => x.id !== r.id) }); this.say('Удалено', s.rows); },
+        taskC: s.tasks[r.id] ? 'var(--accent-text)' : 'var(--muted)', copyC: s.copied === r.id ? 'var(--accent-text)' : 'var(--muted)', copyI: s.copied === r.id ? 'check' : 'copy',
+        task: () => { const n = Object.assign({}, s.tasks, { [r.id]: !s.tasks[r.id] }); this.setState({ tasks: n }); this.say(n[r.id] ? 'Добавлено в «Мои задачи»' : 'Убрано из задач'); },
+        copy: () => { this.setState({ copied: r.id }); this.say('Скопировано'); }
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>

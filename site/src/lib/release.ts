@@ -22,12 +22,11 @@ export interface ReleaseData {
   deb?: Asset;
 }
 
-/** Design numbers, used when the release has no matching asset or the API is unreachable. */
+/** Used when the API is unreachable. */
 export const FALLBACK: ReleaseData = {
-  version: '0.1.1',
+  version: '0.2.0',
   url: 'https://github.com/limeflash/yadacall/releases/latest',
 };
-export const FALLBACK_MB = { mac: 21, win: 16 } as const;
 
 interface RawAsset {
   name?: string;
@@ -63,11 +62,6 @@ export function parseRelease(raw: unknown): ReleaseData | null {
     }
   }
   return out;
-}
-
-/** "21" for 21 121 640 bytes (decimal megabytes, rounded: matches the sizes in the design). */
-export function mb(asset: Asset | undefined, fallback: number): number {
-  return asset && asset.size > 0 ? Math.round(asset.size / 1e6) : fallback;
 }
 
 /** Download URL for an OS, falling back to the releases page. */

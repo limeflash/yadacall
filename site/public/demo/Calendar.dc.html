@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — календарь встреч</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{themeAttr}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+
+  <header class="yc-top">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab" aria-current="page">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a><a href="RecordIdle.dc.html" aria-label="Записать звонок" class="yc-cta yc-press"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: var(--ink-on-accent)"></span><span class="yc-hide-xs">Записать</span></a></div>
+  </header>
+
+  <main class="yc-main">
+    <div class="yc-scroll" style="flex: 1; min-height: 0">
+      <div class="yc-in" style="max-width: 600px; box-sizing: border-box; margin: 0 auto; padding: 8px 28px 48px; display: flex; flex-direction: column; gap: 6px">
+
+        <a href="Library.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); text-decoration: none">
+          <x-import component-from-global-scope="Mistgate.Icon" name="back" size="{{s14}}"></x-import>
+          Звонки
+        </a>
+
+        <header style="display: flex; align-items: flex-end; gap: 16px; padding: 4px 0 10px">
+          <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+            <h1 style="margin: 0; font-size: 28px; line-height: 1.15; font-weight: 650; letter-spacing: -0.04em">Сегодня</h1>
+            <span style="font-size: 13px; color: var(--muted)">понедельник, 12 октября</span>
+          </div>
+          <a href="Accounts.dc.html" aria-label="Аккаунты Google: рабочий и личный" class="yc-press" style="flex: none; display: inline-flex; align-items: center; gap: 4px; height: 30px; padding: 0 6px 0 4px; border-radius: 15px; color: var(--muted); text-decoration: none">
+            <span aria-hidden="true" style="display: inline-flex">
+              <span style="width: 22px; height: 22px; border-radius: 50%; background: #b8acf2; color: #0c0c0e; font-size: 11px; font-weight: 650; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg)">Р</span>
+              <span style="width: 22px; height: 22px; margin-left: -3px; border-radius: 50%; background: #8ec8ea; color: #0c0c0e; font-size: 11px; font-weight: 650; display: grid; place-items: center; box-shadow: 0 0 0 2px var(--bg)">Л</span>
+            </span>
+            <x-import component-from-global-scope="Mistgate.Icon" name="chevronRight" size="{{s12}}"></x-import>
+          </a>
+        </header>
+
+        <x-import component-from-global-scope="Mistgate.FilterChips" aria-label="Чей календарь" value="{{filter}}" on-value-change="{{setFilter}}" options="{{filterOptions}}"></x-import>
+
+        <button type="button" class="yc-row" onClick="{{togglePast}}" aria-expanded="{{showPast}}" style="display: flex; align-items: center; gap: 8px; margin-top: 10px; padding: 7px 10px 7px 8px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-size: 12.5px; text-align: left">
+          <span style="display: inline-flex; transform: rotate({{pastRot}}); transition: transform 0.25s var(--ease-out-soft)"><x-import component-from-global-scope="Mistgate.Icon" name="chevronRight" size="{{s12}}"></x-import></span>
+          <span style="flex: 1">Ранее · {{pastCount}}</span>
+        </button>
+
+        <sc-if value="{{showPast}}" hint-placeholder-val="{{ false }}">
+          <div class="yc-in" style="display: flex; flex-direction: column">
+            <sc-for list="{{past}}" as="m" hint-placeholder-count="3">
+              <a href="{{m.href}}" class="yc-row" style="display: flex; align-items: center; gap: 12px; padding: 8px 10px 8px 0; border-radius: 12px; color: var(--muted); text-decoration: none">
+                <span class="mg-mono yc-num" style="flex: none; width: 50px; text-align: right; font-size: 12px">{{m.t}}</span>
+                <span aria-hidden="true" style="flex: none; width: 3px; height: 18px; border-radius: 2px; background: {{m.color}}; opacity: 0.45"></span>
+                <span class="yc-ellipsis" style="flex: 1; min-width: 0; font-size: 13.5px">{{m.title}}</span>
+                <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px">
+                  <sc-if value="{{m.proc}}" hint-placeholder-val="{{ false }}"><svg class="yc-ic yc-spin" width="11" height="11" viewBox="0 0 24 24" style="color: var(--busy); stroke-width: 3.2"><path d="M12 3a9 9 0 1 0 9 9"></path></svg></sc-if>
+                  <sc-if value="{{m.done}}" hint-placeholder-val="{{ true }}"><x-import component-from-global-scope="Mistgate.StatusDot" kind="ok"></x-import></sc-if>
+                  {{m.note}}
+                </span>
+              </a>
+            </sc-for>
+          </div>
+        </sc-if>
+
+        <div aria-hidden="true" style="display: flex; align-items: center; gap: 10px; padding: 6px 0 4px">
+          <span class="mg-mono yc-num" style="flex: none; width: 50px; text-align: right; font-size: 11px; font-weight: 600; color: var(--accent-text)">{{nowShort}}</span>
+          <span style="width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px var(--accent-soft)"></span>
+          <span style="flex: 1; height: 1px; background: linear-gradient(90deg, var(--accent-line), transparent)"></span>
+        </div>
+
+        <sc-if value="{{hasNext}}" hint-placeholder-val="{{ true }}">
+          <article class="yc-in" style="display: flex; flex-direction: column; gap: 16px; padding: 16px 18px 16px 0; border: 1px solid var(--accent-line); border-radius: 20px; background: var(--surface)">
+            <div style="display: flex; align-items: flex-start; gap: 12px">
+              <span style="flex: none; width: 62px; display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
+                <span class="mg-mono" style="font-size: 17px; line-height: 1.3; font-weight: 600; letter-spacing: -0.02em">{{next.t}}</span>
+                <span style="font-size: 11.5px; color: var(--muted)">{{next.dur}}</span>
+              </span>
+              <span aria-hidden="true" style="flex: none; align-self: stretch; width: 3px; border-radius: 2px; background: {{next.color}}"></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px">
+                <span style="display: flex; align-items: center; gap: 10px">
+                  <span class="yc-ellipsis" style="flex: 1; min-width: 0; font-size: 18px; line-height: 1.3; font-weight: 650; letter-spacing: -0.025em">{{next.title}}</span>
+                  <span class="mg-mono yc-num" style="flex: none; font-size: 12.5px; font-weight: 600; color: {{next.cdColor}}">{{next.cd}}</span>
+                </span>
+                <span class="yc-ellipsis" style="font-size: 12.5px; color: var(--muted)">{{next.label}} · {{next.who}}</span>
+              </span>
+            </div>
+
+            <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-left: 77px">
+              <a href="Recording.dc.html" class="yc-press" style="flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; border-radius: 12px; background: var(--accent); color: var(--ink-on-accent); font-size: 14px; font-weight: 600; text-decoration: none"><x-import component-from-global-scope="Mistgate.Icon" name="video" size="{{s14}}"></x-import>Войти и записать</a>
+              <x-import component-from-global-scope="Mistgate.Button" variant="ghost" on-click="{{joinOnly}}">Без записи</x-import>
+            </div>
+          </article>
+        </sc-if>
+
+        <div style="display: flex; flex-direction: column; padding-top: 6px">
+          <sc-for list="{{later}}" as="m" hint-placeholder-count="3">
+            <div class="yc-row" style="display: flex; align-items: center; gap: 12px; padding: 10px 6px 10px 0; border-radius: 14px">
+              <span class="mg-mono" style="flex: none; width: 50px; text-align: right; font-size: 13px; font-weight: 600">{{m.t}}</span>
+              <span aria-hidden="true" style="flex: none; width: 3px; height: 30px; border-radius: 2px; background: {{m.color}}"></span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                <span class="yc-ellipsis" style="font-size: 14px; font-weight: 600">{{m.title}}</span>
+                <span style="display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12px; color: var(--muted)">
+                  <span class="yc-ellipsis">{{m.label}} · {{m.dur}}</span>
+                  <sc-if value="{{m.clash}}" hint-placeholder-val="{{ false }}">
+                    <span style="flex: none; display: inline-flex; align-items: center; gap: 4px; color: var(--warning-text)">· накладка</span>
+                  </sc-if>
+                </span>
+              </span>
+              <button type="button" class="yc-press" aria-pressed="{{m.rec}}" aria-label="{{m.recAria}}" onClick="{{m.toggle}}" style="flex: none; display: inline-flex; align-items: center; gap: 6px; height: 26px; padding: 0 10px; border: 1px solid {{m.recBorder}}; border-radius: 13px; background: {{m.recBg}}; color: {{m.recColor}}; font: inherit; font-size: 12px; font-weight: 600; transition: background-color 0.2s, border-color 0.2s, color 0.2s">
+                <span aria-hidden="true" style="width: 7px; height: 7px; border-radius: 50%; background: {{m.recDot}}; box-shadow: inset 0 0 0 1.5px {{m.recRing}}"></span>
+                {{m.recLabel}}
+              </button>
+            </div>
+          </sc-for>
+        </div>
+
+        <sc-if value="{{clashNote}}" hint-placeholder-val="{{ true }}">
+          <span class="yc-in yc-pretty" style="display: flex; align-items: flex-start; gap: 7px; padding: 0 6px 0 62px; font-size: 12px; color: var(--muted)">
+            <span style="display: inline-flex; padding-top: 2px; color: var(--warning-text)"><x-import component-from-global-scope="Mistgate.Icon" name="warn" size="{{s12}}"></x-import></span>
+            В 16:30 звонки из двух аккаунтов идут одновременно — запишу тот, в который зайдёшь.
+          </span>
+        </sc-if>
+
+        <div style="display: flex; align-items: center; gap: 12px; padding: 22px 0 6px">
+          <span style="flex: none; width: 50px"></span>
+          <span style="font-size: 12px; font-weight: 600; color: var(--muted)">Завтра</span>
+        </div>
+        <div style="display: flex; flex-direction: column">
+          <sc-for list="{{tomorrow}}" as="m" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 12px; padding: 6px 6px 6px 0; color: var(--muted)">
+              <span class="mg-mono" style="flex: none; width: 50px; text-align: right; font-size: 12px">{{m.t}}</span>
+              <span aria-hidden="true" style="flex: none; width: 3px; height: 16px; border-radius: 2px; background: {{m.color}}; opacity: 0.45"></span>
+              <span class="yc-ellipsis" style="flex: 1; min-width: 0; font-size: 13.5px">{{m.title}}<span class="mg-sr"> · {{m.label}}</span></span>
+            </div>
+          </sc-for>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%)">
+        <x-import component-from-global-scope="Mistgate.Toast" message="{{toastText}}"></x-import>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"theme":{"editor":"enum","default":"dark","options":["dark","light","system"]},"$preview":{"width":640,"height":720}}'>
+var ACC = {
+  work: { label: 'Рабочий', email: 'work@example.com', color: '#b8acf2' },
+  home: { label: 'Личный', email: 'me@example.com', color: '#8ec8ea' }
+};
+var PEOPLE_BG = ['#e6a6b0', '#dcc68c', '#8ec8ea', '#b0cc90', '#b8acf2'];
+var NOW0 = 14 * 3600 + 55 * 60 + 48;
+var PAST = [
+  { t: '10:00', title: 'Стендап дизайн-команды', acc: 'work', note: 'итоги', href: 'Main.dc.html' },
+  { t: '11:02', title: 'Синк по запуску онбординга', acc: 'work', note: 'итоги', href: 'Main.dc.html' },
+  { t: '13:00', title: 'Ревью дизайна личного кабинета', acc: 'work', note: 'расшифровываю', proc: true, href: 'Library.dc.html' }
+];
+var UP = [
+  { id: 'anya', t: '15:00', start: 15 * 3600, min: 30, title: '1:1 с Аней', acc: 'work', people: ['Аня'], who: 'Аня Ковалёва' },
+  { id: 'buh', t: '15:30', start: 15.5 * 3600, min: 30, title: 'Звонок с бухгалтером', acc: 'home', people: ['И'], who: 'Ирина' },
+  { id: 'client', t: '16:00', start: 16 * 3600, min: 60, title: 'Ревью макетов у заказчика', acc: 'work', people: ['О', 'М', '+3'], who: 'Олег, Мария и ещё 3' },
+  { id: 'realtor', t: '16:30', start: 16.5 * 3600, min: 30, title: 'Созвон с риелтором', acc: 'home', people: ['С'], who: 'Сергей' }
+];
+var TOMORROW = [
+  { t: '10:00', title: 'Стендап дизайн-команды', acc: 'work' },
+  { t: '12:00', title: 'Планирование спринта 44', acc: 'work' },
+  { t: '19:00', title: 'Урок английского', acc: 'home' }
+];
+function two(n) { return (n < 10 ? '0' : '') + n; }
+function clock(s) { s = Math.floor(s); return two(Math.floor(s / 3600) % 24) + ':' + two(Math.floor(s / 60) % 60); }
+function until(left) {
+  if (left <= 0) { var g = -left; return 'идёт ' + Math.floor(g / 60) + ':' + two(g % 60); }
+  if (left < 600) return 'через ' + Math.floor(left / 60) + ':' + two(left % 60);
+  var m = Math.round(left / 60);
+  if (m < 60) return 'через ' + m + ' мин';
+  return 'через ' + Math.floor(m / 60) + ' ч' + (m % 60 ? ' ' + (m % 60) + ' мин' : '');
+}
+function dur(min) { return min >= 60 ? (min / 60) + ' ч' : min + ' мин'; }
+function wordMeet(n) { return n === 1 ? 'встреча' : n < 5 ? 'встречи' : 'встреч'; }
+
+class Component extends DCLogic {
+  state = { el: 0, filter: 'all', showPast: false, rec: { anya: true, buh: false, client: true, realtor: false }, toast: '' };
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+    this.iv = setInterval(() => this.setState({ el: this.state.el + 1 }), 1000);
+  }
+  componentWillUnmount() { clearInterval(this.iv); clearTimeout(this.tt); }
+  flash(text) {
+    clearTimeout(this.tt);
+    this.setState({ toast: text });
+    this.tt = setTimeout(() => this.setState({ toast: '' }), 3200);
+  }
+  renderVals() {
+    const s = this.state;
+    const pref = this.props.theme || 'dark';
+    const dark = pref === 'system' ? !!(this.mq && this.mq.matches) : pref !== 'light';
+    const now = NOW0 + s.el;
+    const ok = (m) => s.filter === 'all' || m.acc === s.filter;
+    const up = UP.filter(ok).filter((m) => now - m.start < m.min * 60);
+    const overlaps = (m) => up.some((o) => o !== m && o.start < m.start + m.min * 60 && m.start < o.start + o.min * 60 && o.acc !== m.acc);
+    const shape = (m) => {
+      const a = ACC[m.acc], rec = !!s.rec[m.id];
+      return {
+        t: m.t, title: m.title, label: a.label, email: a.email, color: a.color,
+        dur: dur(m.min),
+        cd: until(Math.round(m.start - now)),
+        cdColor: m.start - now <= 0 ? 'var(--danger)' : 'var(--accent-text)',
+        clash: overlaps(m),
+        who: m.who,
+        people: m.people.map((p, i) => ({ l: p.charAt(0) === '+' ? p : p.charAt(0), bg: p.charAt(0) === '+' ? 'var(--surface-2)' : PEOPLE_BG[i % PEOPLE_BG.length] })),
+        rec: rec,
+        recLabel: rec ? 'запишу' : 'без записи',
+        recAria: (rec ? 'Не записывать «' : 'Записать «') + m.title + '»',
+        recBg: rec ? 'var(--accent-soft)' : 'transparent',
+        recBorder: rec ? 'transparent' : 'var(--border)',
+        recColor: rec ? 'var(--accent-text)' : 'var(--muted)',
+        recDot: rec ? 'var(--accent)' : 'transparent',
+        recRing: rec ? 'var(--accent)' : 'var(--faint)',
+        toggle: () => { const r = Object.assign({}, s.rec); r[m.id] = !rec; this.setState({ rec: r }); }
+      };
+    };
+    const next = up.length ? shape(up[0]) : null;
+    const later = up.slice(1).map(shape);
+    const past = PAST.filter(ok).map((m) => ({ t: m.t, title: m.title, color: ACC[m.acc].color, note: m.note, proc: !!m.proc, done: !m.proc, href: m.href }));
+    return {
+      accent: this.props.accent || '#7dd3a0',
+      themeAttr: dark ? 'dark' : 'light',
+      s12: 12, s14: 14, s16: 16,
+      nowShort: clock(now),
+      filter: s.filter,
+      setFilter: (v) => this.setState({ filter: v }),
+      filterOptions: [{ value: 'all', label: 'Все' }, { value: 'work', label: 'Рабочий' }, { value: 'home', label: 'Личный' }],
+      showPast: s.showPast,
+      togglePast: () => this.setState({ showPast: !s.showPast }),
+      pastRot: s.showPast ? '90deg' : '0deg',
+      pastCount: past.length + ' ' + wordMeet(past.length) + ', записаны',
+      past: past,
+      hasNext: !!next,
+      next: next || { people: [] },
+      later: later,
+      clashNote: later.some((m) => m.clash),
+      tomorrow: TOMORROW.filter(ok).map((m) => ({ t: m.t, title: m.title, label: ACC[m.acc].label, color: ACC[m.acc].color })),
+      joinOnly: () => this.flash(next ? 'Открыл Meet в ' + next.email + ' — без записи' : ''),
+      toast: !!s.toast,
+      toastText: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

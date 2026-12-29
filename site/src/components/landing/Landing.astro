@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from './Hero.astro';
+import Speech from './Speech.astro';
+import Story from './Story.astro';
+import AppWindow from './AppWindow.astro';
+import Modes from './Modes.astro';
+import Privacy from './Privacy.astro';
+import Questions from './Questions.astro';
+import Download from './Download.astro';
+import { T, type Lang } from '../../lib/i18n';
+import { X } from '../../lib/strings';
+import { getRelease } from '../../lib/release-build';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = T[lang];
+const release = await getRelease();
+const data = {
+  dictations: t.dictations,
+  lines: t.lines,
+  owners: t.owners,
+  agreed: t.agreed,
+};
+---
+<Base lang={lang} title={X[lang].title} description={X[lang].description} paths={{ ru: '/', en: '/en/' }} current={lang} landing>
+  <Hero t={t} release={release} />
+  <Speech t={t} />
+  <Story t={t} />
+  <AppWindow t={t} />
+  <Modes t={t} />
+  <Privacy t={t} />
+  <Questions t={t} />
+  <Download t={t} lang={lang} release={release} />
+  <script type="application/json" id="landing-data" set:html={JSON.stringify(data)} />
+  <script>
+    import '../../scripts/landing/main';
+  </script>
+</Base>

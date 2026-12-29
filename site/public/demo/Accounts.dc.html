@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — Google Meet, аккаунты</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{themeAttr}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+
+  <header class="yc-top">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear" aria-current="page"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div>
+  </header>
+
+  <main class="yc-main">
+    <div class="yc-scroll yc-set">
+    <nav class="yc-side" aria-label="Разделы настроек"><a href="Settings.dc.html" class="yc-snav">Общие</a><a href="SettingsCalls.dc.html" class="yc-snav">Звонки</a><a href="SettingsDictation.dc.html" class="yc-snav">Диктовка</a><a href="Models.dc.html" class="yc-snav">Модели</a><a href="Integrations.dc.html" class="yc-snav" aria-current="page">Подключения</a></nav>
+      <div class="yc-in yc-setbody" style=" display: flex; flex-direction: column; gap: 10px">
+
+        <a href="Integrations.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); text-decoration: none">
+          <x-import component-from-global-scope="Mistgate.Icon" name="back" size="{{s14}}"></x-import>
+          Подключения
+        </a>
+
+        <header style="display: flex; align-items: center; gap: 14px; padding-bottom: 6px">
+          <span aria-hidden="true" style="width: 44px; height: 44px; flex: none; border-radius: 13px; background: var(--accent-soft); color: var(--accent-text); font-size: 19px; font-weight: 650; display: grid; place-items: center">G</span>
+          <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+            <h1 style="margin: 0; font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -0.04em">Google Meet</h1>
+            <span class="yc-pretty" style="font-size: 13px; color: var(--muted)">Встречи из всех аккаунтов — в одном списке. Личный и рабочий живут рядом и не путаются.</span>
+          </span>
+        </header>
+
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <sc-for list="{{accounts}}" as="a" hint-placeholder-count="3">
+            <div class="yc-in" style="display: flex; flex-direction: column; gap: 12px; padding: 14px; border: 1px solid {{a.border}}; border-radius: 16px; background: var(--surface); transition: border-color 0.3s">
+              <div style="display: flex; align-items: center; gap: 12px">
+                <span aria-hidden="true" style="width: 36px; height: 36px; flex: none; border-radius: 50%; background: {{a.color}}; color: #0c0c0e; font-size: 15px; font-weight: 650; display: grid; place-items: center">{{a.letter}}</span>
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+                  <span style="display: flex; align-items: center; gap: 8px; min-width: 0">
+                    <span class="yc-ellipsis" style="font-size: 14px; font-weight: 600">{{a.label}}</span>
+                    <sc-if value="{{a.ws}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="Mistgate.Chip">Workspace</x-import></sc-if>
+                  </span>
+                  <span class="mg-mono yc-ellipsis" style="font-size: 12px; color: var(--muted)">{{a.email}}</span>
+                </span>
+                <sc-if value="{{a.ok}}" hint-placeholder-val="{{ true }}">
+                  <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted)"><x-import component-from-global-scope="Mistgate.StatusDot" kind="ok"></x-import>{{a.week}}</span>
+                </sc-if>
+                <sc-if value="{{a.busy}}" hint-placeholder-val="{{ false }}">
+                  <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted)"><svg class="yc-ic yc-spin" width="12" height="12" viewBox="0 0 24 24" style="color: var(--busy); stroke-width: 3.2"><path d="M12 3a9 9 0 1 0 9 9"></path></svg>жду браузер</span>
+                </sc-if>
+                <sc-if value="{{a.expired}}" hint-placeholder-val="{{ false }}">
+                  <span style="flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--warning-text)"><x-import component-from-global-scope="Mistgate.Icon" name="warn" size="{{s12}}"></x-import>вход истёк</span>
+                </sc-if>
+                <x-import component-from-global-scope="Mistgate.IconButton" variant="flat" aria-label="Отключить аккаунт" on-click="{{a.askRemove}}"><x-import component-from-global-scope="Mistgate.Icon" name="x" size="{{s14}}"></x-import></x-import>
+              </div>
+
+              <sc-if value="{{a.expired}}" hint-placeholder-val="{{ false }}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-left: 48px">
+                  <span class="yc-pretty" style="flex: 1 1 240px; font-size: 12.5px; color: var(--muted)">Google попросил войти снова. Пока не войдёшь, встречи из этого календаря не видны.</span>
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" variant="primary" on-click="{{a.reconnect}}">Войти снова</x-import>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{a.ok}}" hint-placeholder-val="{{ true }}">
+                <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding-left: 48px">
+                  <x-import component-from-global-scope="Mistgate.Segmented" variant="inset" aria-label="{{a.policyLabel}}" value="{{a.policy}}" on-value-change="{{a.setPolicy}}" options="{{policyOptions}}"></x-import>
+                  <span style="flex: 1"></span>
+                  <label style="display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; color: var(--muted)">
+                    Показывать
+                    <x-import component-from-global-scope="Mistgate.Switch" checked="{{a.show}}" on-checked-change="{{a.setShow}}"></x-import>
+                  </label>
+                </div>
+              </sc-if>
+
+              <sc-if value="{{a.confirm}}" hint-placeholder-val="{{ false }}">
+                <div class="yc-in" style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-left: 48px; padding: 10px 12px; border-radius: 12px; background: var(--surface-2)">
+                  <span class="yc-pretty" style="flex: 1 1 220px; font-size: 12.5px">Отключить {{a.email}}? Записи и итоги останутся.</span>
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" variant="ghost" on-click="{{a.cancelRemove}}">Отмена</x-import>
+                  <x-import component-from-global-scope="Mistgate.Button" size="sm" variant="danger" on-click="{{a.remove}}">Отключить</x-import>
+                </div>
+              </sc-if>
+            </div>
+          </sc-for>
+
+          <sc-if value="{{addIdle}}" hint-placeholder-val="{{ true }}">
+            <button type="button" class="yc-press" onClick="{{startAdd}}" style="display: flex; align-items: center; justify-content: center; gap: 8px; height: 48px; border: 1px dashed var(--faint); border-radius: 16px; background: transparent; color: var(--text); font: inherit; font-size: 13.5px; font-weight: 600">
+              <x-import component-from-global-scope="Mistgate.Icon" name="plus" size="{{s14}}"></x-import>
+              Добавить аккаунт Google
+            </button>
+          </sc-if>
+
+          <sc-if value="{{adding}}" hint-placeholder-val="{{ false }}">
+            <div class="yc-in" style="display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; border: 1px solid var(--accent-line); border-radius: 16px; background: var(--surface)">
+              <div style="display: flex; align-items: flex-start; gap: 12px">
+                <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px">
+                  <span style="font-size: 14px; font-weight: 600">Вход через Google</span>
+                  <span class="yc-pretty" style="font-size: 12.5px; color: var(--muted)">Открыл браузер. Выбери аккаунт и разреши читать календарь — сюда вернусь сам.</span>
+                </span>
+                <x-import component-from-global-scope="Mistgate.Button" size="sm" variant="ghost" on-click="{{cancelAdd}}">Отмена</x-import>
+              </div>
+              <div style="display: flex; flex-direction: column; gap: 8px">
+                <sc-for list="{{steps}}" as="st" hint-placeholder-count="3">
+                  <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: {{st.color}}">
+                    <span aria-hidden="true" style="width: 18px; height: 18px; flex: none; border-radius: 50%; background: {{st.dotBg}}; box-shadow: inset 0 0 0 1.5px {{st.ring}}; display: grid; place-items: center; color: var(--ink-on-accent)">
+                      <sc-if value="{{st.done}}" hint-placeholder-val="{{ false }}"><x-import component-from-global-scope="Mistgate.Icon" name="check" size="{{s12}}"></x-import></sc-if>
+                      <sc-if value="{{st.active}}" hint-placeholder-val="{{ false }}"><svg class="yc-ic yc-spin" width="12" height="12" viewBox="0 0 24 24" style="color: var(--accent-text); stroke-width: 3.2"><path d="M12 3a9 9 0 1 0 9 9"></path></svg></sc-if>
+                    </span>
+                    {{st.label}}
+                  </div>
+                </sc-for>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+
+        <div style="padding: 14px 4px 0"><x-import component-from-global-scope="Mistgate.SectionLabel" as="h2">Перед звонком</x-import></div>
+        <div style="border: 1px solid var(--border); border-radius: 16px; background: var(--surface)">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; padding: 12px 16px">
+            <span style="flex: 1 1 180px; min-width: 0; font-size: 14px">Напомнить до начала</span>
+            <x-import component-from-global-scope="Mistgate.Segmented" variant="inset" aria-label="За сколько напомнить" value="{{remind}}" on-value-change="{{setRemind}}" options="{{remindOptions}}"></x-import>
+          </div>
+          <label style="display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--border)">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">Открывать Meet в нужном аккаунте</span><span style="font-size: 12px; color: var(--muted)">Рабочая встреча — под рабочим, личная — под личным, без «Сменить аккаунт»</span></span>
+            <x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import>
+          </label>
+          <label style="display: flex; align-items: center; gap: 16px; padding: 12px 16px; border-top: 1px solid var(--border)">
+            <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px">Замечать звонки не из календаря</span><span style="font-size: 12px; color: var(--muted)">Зашёл в Meet по ссылке из чата — предложу записать</span></span>
+            <x-import component-from-global-scope="Mistgate.Switch" default-checked="{{yes}}"></x-import>
+          </label>
+        </div>
+
+        <div style="padding: 14px 4px 0"><x-import component-from-global-scope="Mistgate.SectionLabel" as="h2">Что видит YadaCall</x-import></div>
+        <div style="display: flex; flex-direction: column; gap: 10px; padding: 14px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface)">
+          <sc-for list="{{seen}}" as="r" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 10px; font-size: 13px; color: {{r.color}}">
+              <span aria-hidden="true" style="width: 20px; height: 20px; flex: none; border-radius: 50%; background: {{r.bg}}; color: {{r.fg}}; display: grid; place-items: center"><x-import component-from-global-scope="Mistgate.Icon" name="{{r.icon}}" size="{{s12}}"></x-import></span>
+              {{r.label}}
+            </div>
+          </sc-for>
+          <span style="display: flex; align-items: flex-start; gap: 8px; padding-top: 4px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted)">
+            <span style="display: inline-flex; padding-top: 6px"><x-import component-from-global-scope="Mistgate.Icon" name="lock" size="{{s12}}"></x-import></span>
+            <span class="yc-pretty" style="padding-top: 4px">Только чтение календаря. Ключи входа лежат в Связке ключей macOS или Диспетчере учётных данных Windows и никуда не уходят.</span>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}">
+      <div style="position: absolute; left: 50%; bottom: 20px; transform: translateX(-50%)">
+        <x-import component-from-global-scope="Mistgate.Toast" message="{{toastText}}"></x-import>
+      </div>
+    </sc-if>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"theme":{"editor":"enum","default":"dark","options":["dark","light","system"]},"$preview":{"width":640,"height":720}}'>
+var START = [
+  { id: 'work', label: 'Рабочий', email: 'work@example.com', color: '#b8acf2', ws: true, st: 'ok', week: 12, policy: 'always', show: true },
+  { id: 'home', label: 'Личный', email: 'me@example.com', color: '#8ec8ea', st: 'ok', week: 4, policy: 'ask', show: true },
+  { id: 'free', label: 'Фриланс', email: 'freelance@example.com', color: '#e6a6b0', st: 'expired', week: 3, policy: 'ask', show: true }
+];
+var NEW_ACC = { id: 'studio', label: 'Студия', email: 'studio@example.com', color: '#dcc68c', st: 'ok', week: 2, policy: 'ask', show: true };
+var STEPS = ['Выбери аккаунт в браузере', 'Разреши читать календарь', 'Забираю встречи на неделю'];
+function weekWord(n) {
+  var d = n % 10, h = n % 100;
+  var w = d === 1 && h !== 11 ? 'встреча' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'встречи' : 'встреч';
+  return n + ' ' + w + ' на неделе';
+}
+
+class Component extends DCLogic {
+  state = { accs: START.map((a) => Object.assign({}, a)), confirm: null, add: 0, remind: '2', toast: '' };
+  componentDidMount() { this.mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null; }
+  componentWillUnmount() { clearTimeout(this.t1); clearTimeout(this.tt); clearTimeout(this.tr); }
+  flash(text) {
+    clearTimeout(this.tt);
+    this.setState({ toast: text });
+    this.tt = setTimeout(() => this.setState({ toast: '' }), 3600);
+  }
+  patch(id, p) { this.setState({ accs: this.state.accs.map((a) => a.id === id ? Object.assign({}, a, p) : a) }); }
+  stepAdd() {
+    const n = this.state.add + 1;
+    if (n > STEPS.length) {
+      const exists = this.state.accs.some((a) => a.id === NEW_ACC.id);
+      this.setState({ add: 0, accs: exists ? this.state.accs : this.state.accs.concat([Object.assign({}, NEW_ACC)]) });
+      this.flash(NEW_ACC.email + ' подключён · ' + weekWord(NEW_ACC.week));
+      return;
+    }
+    this.setState({ add: n });
+    this.t1 = setTimeout(() => this.stepAdd(), 1500);
+  }
+  renderVals() {
+    const s = this.state;
+    const pref = this.props.theme || 'dark';
+    const dark = pref === 'system' ? !!(this.mq && this.mq.matches) : pref !== 'light';
+    const accounts = s.accs.map((a) => ({
+      label: a.label, email: a.email, color: a.color, letter: a.label.charAt(0), ws: !!a.ws,
+      ok: a.st === 'ok', busy: a.st === 'busy', expired: a.st === 'expired',
+      week: weekWord(a.week),
+      border: a.st === 'expired' ? 'var(--warning-line)' : 'var(--border)',
+      policy: a.policy,
+      policyLabel: 'Записывать встречи аккаунта ' + a.email,
+      setPolicy: (v) => this.patch(a.id, { policy: v }),
+      show: a.show,
+      setShow: (v) => this.patch(a.id, { show: v }),
+      confirm: s.confirm === a.id,
+      askRemove: () => this.setState({ confirm: s.confirm === a.id ? null : a.id }),
+      cancelRemove: () => this.setState({ confirm: null }),
+      remove: () => { this.setState({ confirm: null, accs: s.accs.filter((x) => x.id !== a.id) }); this.flash(a.email + ' отключён'); },
+      reconnect: () => {
+        this.patch(a.id, { st: 'busy' });
+        clearTimeout(this.tr);
+        this.tr = setTimeout(() => { this.patch(a.id, { st: 'ok' }); this.flash('Снова вижу календарь ' + a.email); }, 2400);
+      }
+    }));
+    const steps = STEPS.map((label, i) => {
+      const n = i + 1, done = s.add > n, active = s.add === n;
+      return {
+        label: label, done: done, active: active,
+        color: done || active ? 'var(--text)' : 'var(--faint)',
+        dotBg: done ? 'var(--accent)' : 'transparent',
+        ring: done ? 'var(--accent)' : active ? 'var(--accent-line)' : 'var(--border)'
+      };
+    });
+    return {
+      accent: this.props.accent || '#7dd3a0',
+      themeAttr: dark ? 'dark' : 'light',
+      s12: 12, s14: 14, s16: 16, yes: true,
+      accounts: accounts,
+      policyOptions: [{ value: 'ask', label: 'Спросить' }, { value: 'always', label: 'Писать' }, { value: 'never', label: 'Не писать' }],
+      addIdle: s.add === 0,
+      adding: s.add > 0,
+      startAdd: () => { clearTimeout(this.t1); this.setState({ add: 1 }); this.t1 = setTimeout(() => this.stepAdd(), 1500); },
+      cancelAdd: () => { clearTimeout(this.t1); this.setState({ add: 0 }); },
+      steps: steps,
+      remind: s.remind,
+      setRemind: (v) => this.setState({ remind: v }),
+      remindOptions: [{ value: '1', label: '1 мин' }, { value: '2', label: '2 мин' }, { value: '5', label: '5 мин' }],
+      seen: [
+        { label: 'Время, название и ссылка на звонок', icon: 'check', bg: 'var(--accent-soft)', fg: 'var(--accent-text)', color: 'var(--text)' },
+        { label: 'Участники — чтобы подписать голоса в расшифровке', icon: 'check', bg: 'var(--accent-soft)', fg: 'var(--accent-text)', color: 'var(--text)' },
+        { label: 'Почта, файлы и контакты — нет', icon: 'x', bg: 'var(--surface-2)', fg: 'var(--muted)', color: 'var(--muted)' }
+      ],
+      toast: !!s.toast,
+      toastText: s.toast
+    };
+  }
+}
+</script>
+</body>
+</html>

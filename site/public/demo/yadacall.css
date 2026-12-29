@@ -1,0 +1,329 @@
+/*
+ * YadaCall — токены дизайн-системы Mistgate (значения из её tokens.json, тёмная тема первая)
+ * и несколько помощников приложения. Подключать ДО ds/mistgate/components/bundle.css.
+ * Цвета — только через var(--…). Классы приложения — с префиксом yc-.
+ */
+
+:root {
+  color-scheme: dark;
+  --bg: #0c0c0e;
+  --surface: #141417;
+  --surface-2: #1d1d22;
+  --border: #25252b;
+  --text: #f3f3f5;
+  --muted: #8b8b94;
+  --faint: #4a4a52;
+  --them: #d4d4dc;
+  --dock: rgba(24, 24, 28, 0.78);
+  --backdrop: rgba(0, 0, 0, 0.5);
+  --ink-on-accent: #0c0c0e;
+  --accent: #7dd3a0;
+  --accent-soft: color-mix(in oklch, #7dd3a0 14%, #0c0c0e);
+  --accent-line: color-mix(in oklch, #7dd3a0 50%, #25252b);
+  --accent-text: #7dd3a0;
+  --accent-fill: #6e50c0;
+  --accent-fill-hover: #6040af;
+  --focus: #7dd3a0;
+  --accent-mint: #7dd3a0;
+  --accent-lavender: #b8acf2;
+  --accent-sky: #8ec8ea;
+  --accent-sand: #dcc68c;
+  --accent-rose: #e6a6b0;
+  --accent-sage: #b0cc90;
+  --ok: #7dd3a0;
+  --busy: #8ec8ea;
+  --blip: #89a5b5;
+  --warning: #febc2e;
+  --warning-soft: rgba(254, 188, 46, 0.12);
+  --warning-line: rgba(254, 188, 46, 0.35);
+  --warning-text: #febc2e;
+  --danger: #ff5a5f;
+  --danger-soft: rgba(255, 90, 95, 0.14);
+  --danger-line: #853f3e;
+  --danger-text: #ff5a5f;
+  --tone-lavender: #b8acf2;
+  --tone-lavender-bg: #2d2b38;
+  --tone-sky: #8ec8ea;
+  --tone-sky-bg: #263037;
+  --tone-sand: #dcc68c;
+  --tone-sand-bg: #332f25;
+  --tone-sage: #b0cc90;
+  --tone-sage-bg: #2c3126;
+  --tone-mint: #7dd3a0;
+  --tone-mint-bg: #243229;
+  --tone-rose: #e6a6b0;
+  --tone-rose-bg: #362a2c;
+  --chart-line: #7dd3a0;
+  --avatar-7: #c9b8e8;
+  --avatar-8: #9fd6cf;
+  --avatar-9: #e8b98f;
+
+  --font-sans: "Onest", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --space-1: 4px;
+  --space-1-5: 6px;
+  --space-2: 8px;
+  --space-2-5: 10px;
+  --space-3: 12px;
+  --space-3-5: 14px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-10: 40px;
+
+  --radius-id-chip: 7px;
+  --radius-inner: 9px;
+  --radius-chip: 11px;
+  --radius-ctl: 11px;
+  --radius-field: 14px;
+  --radius-card: 16px;
+  --radius-card-lg: 18px;
+  --radius-dock: 20px;
+  --radius-sheet: 22px;
+
+  --shadow-dock: 0 12px 30px -12px rgba(0, 0, 0, 0.5);
+  --shadow-toast: 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+  --shadow-pop: 0 14px 30px -10px rgba(0, 0, 0, 0.5);
+
+  --ease-out-soft: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-spring: cubic-bezier(0.3, 1.5, 0.5, 1);
+  --ease-spring-strong: cubic-bezier(0.3, 1.6, 0.5, 1);
+  --ease-segment: cubic-bezier(0.3, 1.4, 0.5, 1);
+  --opacity-disabled: 0.35;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f8f8f6;
+  --surface: #ffffff;
+  --surface-2: #efefec;
+  --border: #e3e3df;
+  --text: #16161a;
+  --muted: #6b6b73;
+  --faint: #c4c4c8;
+  --them: #a4a4ac;
+  --dock: rgba(255, 255, 255, 0.82);
+  --accent-soft: color-mix(in oklch, #7dd3a0 24%, #f8f8f6);
+  --accent-line: color-mix(in oklch, #7dd3a0 65%, #e3e3df);
+  --accent-text: color-mix(in oklch, #7dd3a0 50%, #000);
+  --focus: #00582f;
+  --blip: #7691a0;
+  --warning-text: #63470b;
+  --danger-line: #f9aaa6;
+  --danger-text: #631e20;
+  --tone-lavender: #473a73;
+  --tone-lavender-bg: #eae8fc;
+  --tone-sky: #174e6a;
+  --tone-sky-bg: #e0f0fa;
+  --tone-sand: #5c4a12;
+  --tone-sand-bg: #f5efdf;
+  --tone-sage: #3b511d;
+  --tone-sage-bg: #e8f1e0;
+  --tone-mint: #00582f;
+  --tone-mint-bg: #dcf3e4;
+  --tone-rose: #67343e;
+  --tone-rose-bg: #f9e6e8;
+  --chart-line: #897fc7;
+  --shadow-dock: none;
+  --shadow-toast: none;
+  --shadow-pop: 0 12px 40px -12px rgba(20, 20, 30, 0.25);
+}
+
+/* ---------- оболочка окна ---------- */
+.yc-app { height: var(--app-h, 100vh); position: relative; display: flex; flex-direction: column; overflow: hidden; }
+.yc-top > div:first-child { padding-left: var(--tl, 0px); }
+.mg .mg-label { font-size: 13px; font-weight: 600; letter-spacing: 0; text-transform: none; }
+.yc-scroll { overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+.yc-scroll::-webkit-scrollbar { display: none; }
+
+
+/* ---------- шапка: два режима, настройки, запись ---------- */
+.yc-top { flex: none; position: relative; z-index: 6; display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 12px; height: 60px; box-sizing: border-box; padding: 0 16px; }
+.yc-main { flex: 1; min-width: 0; min-height: 0; position: relative; display: flex; flex-direction: column; }
+.yc-logo { display: inline-flex; align-items: center; gap: 8px; color: var(--text); text-decoration: none; }
+.yc-tabs { display: flex; gap: 2px; padding: 3px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--border); }
+.yc-tab { display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 14px; border-radius: 11px; color: var(--muted); font-size: 13px; font-weight: 600; text-decoration: none; transition: color 0.16s, background-color 0.16s; }
+.yc-tab:hover { color: var(--text); }
+.yc-tab[aria-current] { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.yc-tab[aria-current] svg { color: var(--accent-text); }
+.yc-gear { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 11px; color: var(--muted); transition: color 0.16s, background-color 0.16s; }
+.yc-gear:hover, .yc-gear[aria-current] { background: var(--surface-2); color: var(--text); }
+.yc-cta { display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border-radius: 12px; background: var(--accent); color: var(--ink-on-accent); font-size: 13px; font-weight: 650; text-decoration: none; white-space: nowrap; }
+.yc-back { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 28px; font-size: 13px; color: var(--muted); text-decoration: none; }
+.yc-back:hover { color: var(--text); }
+
+/* ---------- настройки: список слева, один экран справа ---------- */
+.yc-set { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 10px; box-sizing: border-box; padding: 0 24px 32px; }
+.yc-set > .yc-side { position: sticky; top: 0; z-index: 4; display: flex; gap: 4px; padding: 12px 0; background: var(--bg); }
+.yc-setbody { min-width: 0; display: flex; }
+.yc-snav { display: flex; align-items: center; height: 32px; padding: 0 11px; border-radius: 10px; color: var(--muted); font-size: 13px; white-space: nowrap; font-weight: 500; text-decoration: none; transition: color 0.16s, background-color 0.16s; }
+.yc-snav:hover { color: var(--text); }
+.yc-snav[aria-current="page"] { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.yc-h { margin: 0; padding: 2px 0 6px; font-size: 24px; line-height: 1.2; font-weight: 650; letter-spacing: -0.035em; }
+.yc-sub { margin: 0 4px 2px; font-size: 13px; color: var(--muted); }
+.yc-lab { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 4px 0; }
+.yc-lab h2 { margin: 0; font-size: 13px; font-weight: 600; color: var(--muted); }
+.yc-box { border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
+.yc-opt { display: flex; align-items: center; gap: 16px; min-height: 52px; box-sizing: border-box; padding: 9px 16px; }
+.yc-opt + .yc-opt { border-top: 1px solid var(--border); }
+.yc-optt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; font-size: 14px; }
+.yc-optt small { font-size: 12px; color: var(--muted); }
+.yc-dict { display: inline-flex; align-items: center; gap: 7px; height: 30px; padding: 0 5px 0 11px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); font-size: 12.5px; }
+.yc-dict button { width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; }
+.yc-dict button:hover { background: var(--surface-2); color: var(--text); }
+
+/* ---------- круглая кнопка записи: котик сидит, ныряет, читает ---------- */
+.yc-stage { position: relative; align-self: center; flex: none; width: 260px; height: 226px; transition: height 0.32s var(--ease-out-soft); }
+.yc-stage[data-rest="1"] { height: 196px; }
+.yc-stage canvas { position: absolute; left: 0; top: -4px; width: 260px; height: 264px; pointer-events: none; }
+.yc-stage .yc-dive { position: absolute; z-index: 1; left: 86px; top: 6px; width: 88px; height: 88px; pointer-events: none; }
+.yc-orb { position: absolute; left: 72px; top: 78px; width: 116px; height: 88px; padding: 0; border: 1px solid var(--border); border-radius: 20px; background: linear-gradient(var(--surface-2), var(--surface)); box-shadow: 0 7px 0 var(--surface-2), 0 8px 0 var(--border); transition: transform 0.16s var(--ease-out-soft), box-shadow 0.16s var(--ease-out-soft), left 0.34s var(--ease-out-soft), top 0.34s var(--ease-out-soft), width 0.34s var(--ease-out-soft), height 0.34s var(--ease-out-soft), border-radius 0.34s var(--ease-out-soft); }
+.yc-orb[data-on="1"] { left: 78px; top: 74px; width: 104px; height: 104px; border-radius: 52px; transition-delay: 0s, 0s, 0.16s, 0.16s, 0.16s, 0.16s, 0.16s; transform: translateY(6px); border-color: transparent; box-shadow: 0 1px 0 var(--border); }
+.yc-orb:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+.yc-orb .yc-fill { border-radius: inherit; }
+.yc-orb[data-on="1"] .yc-fill { clip-path: circle(140% at 50% 0%); transition: clip-path 0.42s var(--ease-out-soft) 0.16s; }
+.yc-orb .yc-dot { position: absolute; right: 16px; top: 24px; width: 14px; height: 14px; border-radius: 50%; background: var(--danger); transition: opacity 0.12s linear 0.1s; }
+.yc-orb[data-on="1"] .yc-dot, .yc-orb[data-on="1"] .yc-glyph { opacity: 0; }
+.yc-orb[data-on="1"] .yc-eyes { opacity: 1; transform: none; transition: transform 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) 0.26s, opacity 0.12s linear 0.26s; }
+.yc-orb .yc-eyes i { width: 12px; height: 26px; }
+.yc-orb[data-calm="1"] .yc-eyes i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .yc-orb .yc-fill, .yc-orb .yc-eyes { transition: opacity 0.15s linear !important; } }
+
+/* ---------- список звонков и диктовок ---------- */
+.yc-day { padding: 16px 12px 4px; font-size: 12.5px; font-weight: 600; color: var(--muted); }
+.yc-item { display: grid; grid-template-columns: 46px minmax(0, 1fr) auto; align-items: baseline; gap: 2px 12px; padding: 10px 12px; border-radius: 14px; color: var(--text); text-decoration: none; transition: background-color 0.16s; }
+.yc-item:hover { background: var(--surface); }
+.yc-item .yc-acts { display: flex; align-self: start; gap: 2px; margin: -4px -4px 0 0; opacity: 0.6; transition: opacity 0.16s; }
+.yc-item:hover .yc-acts, .yc-item:focus-within .yc-acts { opacity: 1; }
+.yc-act { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 9px; background: transparent; color: var(--muted); display: grid; place-items: center; cursor: pointer; transition: color 0.16s, background-color 0.16s; }
+.yc-act:hover { background: var(--surface-2); color: var(--text); }
+.yc-tlink { padding: 0; border: 0; background: none; font: inherit; font-size: 14px; cursor: pointer; }
+
+/* ---------- клавиша диктовки ---------- */
+.yc-key { position: relative; width: 116px; height: 88px; padding: 0; border: 1px solid var(--border); border-radius: 20px; background: linear-gradient(var(--surface-2), var(--surface)); box-shadow: 0 7px 0 var(--surface-2), 0 8px 0 var(--border); color: var(--text); cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; transition: transform 0.16s var(--ease-out-soft), box-shadow 0.16s var(--ease-out-soft); }
+.yc-key[aria-pressed="true"] { transform: translateY(6px); border-color: transparent; box-shadow: 0 1px 0 var(--border); }
+/* слияние: котик ныряет в клавишу, она заливается от места касания, на ней остаются глаза */
+.yc-dive { transform-origin: 50% 100%; transition: transform 0.5s cubic-bezier(0.3, 1.55, 0.5, 1) 0.06s, opacity 0.12s linear 0.06s; }
+.yc-dive[data-in="1"] { transform: translateY(38px) scale(0.62, 0.3); opacity: 0; transition: transform 0.34s cubic-bezier(0.55, -0.45, 0.6, 1), opacity 0.12s linear 0.2s; }
+.yc-fill { position: absolute; inset: -1px; border-radius: 20px; background: var(--accent); clip-path: circle(0% at 50% 0%); transition: clip-path 0.3s var(--ease-out-soft); }
+.yc-key[aria-pressed="true"] .yc-fill { clip-path: circle(140% at 50% 0%); transition: clip-path 0.42s var(--ease-out-soft) 0.16s; }
+.yc-glyph { position: absolute; font-weight: 600; transition: opacity 0.2s linear 0.12s; }
+.yc-key[aria-pressed="true"] .yc-glyph { opacity: 0; transition: opacity 0.12s linear 0.1s; }
+.yc-eyes { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 18px; opacity: 0; transform: translateY(-22px) scaleY(0.2); transition: transform 0.16s ease-in, opacity 0.1s linear; }
+.yc-eyes i { display: block; width: 11px; height: 24px; border-radius: 6px; background: var(--ink-on-accent); animation: ycmBlink 3.2s ease-in-out infinite; }
+.yc-key[aria-pressed="true"] .yc-eyes { opacity: 1; transform: none; transition: transform 0.42s cubic-bezier(0.3, 1.5, 0.5, 1) 0.26s, opacity 0.12s linear 0.26s; }
+@media (prefers-reduced-motion: reduce) {
+  .yc-dive, .yc-dive[data-in="1"], .yc-eyes, .yc-key .yc-eyes, .yc-fill, .yc-key .yc-fill { transition: opacity 0.15s linear !important; }
+  .yc-dive[data-in="1"] { transform: none; }
+  .yc-eyes i { animation: none; }
+}
+.yc-key:focus-visible { outline: 2px solid var(--focus); outline-offset: 5px; }
+.yc-cat { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+.yc-cat > span:first-child { position: relative; z-index: 1; display: block; width: 32px; height: 32px; margin-bottom: -6px; pointer-events: none; }
+.yc-cap { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 80px; height: 26px; box-sizing: border-box; padding: 0 10px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); box-shadow: 0 2px 0 var(--surface), 0 3px 0 var(--border), 0 12px 20px -12px rgba(0, 0, 0, 0.6); font-size: 12px; font-weight: 600; white-space: nowrap; }
+.yc-cap .yc-wave { height: 14px; gap: 2px; }
+.yc-cap .yc-wave i { width: 2px; border-radius: 1px; }
+.yc-cap .yc-dots { gap: 4px; }
+.yc-cap .yc-dots i { width: 4px; height: 4px; }
+.yc-cat[data-off] > span:first-child { filter: grayscale(1) brightness(0.75); }
+.yc-wave { display: inline-flex; align-items: center; gap: 2px; height: 20px; }
+.yc-dots { display: inline-flex; gap: 6px; }
+.yc-dots i { display: block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: yc-blink 0.9s ease-in-out infinite; }
+.yc-dots i:nth-child(2) { animation-delay: 0.15s; }
+.yc-dots i:nth-child(3) { animation-delay: 0.3s; }
+@media (prefers-reduced-motion: reduce) { .yc-dots i { animation: none; } }
+.yc-wave i { display: block; width: 3px; height: 18px; border-radius: 2px; background: var(--accent); transform-origin: center; }
+.yc-hist { position: relative; border: 1px solid var(--border); border-bottom: 0; border-radius: 24px 24px 0 0; background: var(--surface); }
+.yc-hrow { position: relative; display: flex; align-items: flex-start; gap: 10px; padding: 12px 8px 12px 16px; border-radius: 16px; transition: background-color 0.16s; }
+.yc-hrow:hover { background: var(--surface-2); }
+.yc-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.yc-more { opacity: 0; }
+.yc-hrow:hover .yc-more, .yc-hrow:has(:focus-visible) .yc-more, .yc-more[aria-pressed="true"] { opacity: 1; }
+.yc-clear { height: 30px; padding: 0 10px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; transition: color 0.16s, background-color 0.16s; }
+.yc-clear:hover { background: var(--surface-2); color: var(--text); }
+.yc-hrow .yc-act:hover { background: var(--bg); }
+@media (hover: none) { .yc-more { opacity: 1; } }
+
+/* ---------- состояния: ховер, нажатие, появление ---------- */
+.yc-nav { transition: background-color 0.16s, color 0.16s; }
+.yc-nav:hover { background: var(--surface-2) !important; }
+.yc-row { transition: background-color 0.16s, border-color 0.2s, transform 0.35s var(--ease-spring); }
+.yc-row:hover { background: var(--surface-2) !important; }
+.yc-lift { transition: border-color 0.2s, background-color 0.2s; }
+.yc-lift:hover { border-color: var(--accent-line) !important; }
+.yc-tc { transition: background-color 0.16s, color 0.16s, border-color 0.16s; cursor: pointer; }
+.yc-tc:hover { background: var(--accent-soft) !important; color: var(--accent-text) !important; border-color: var(--accent-line) !important; }
+.yc-press { transition: transform 0.18s var(--ease-spring), background-color 0.16s; }
+.yc-press:active { transform: scale(0.97); }
+.yc-chipbtn { transition: background-color 0.16s, border-color 0.16s, color 0.16s; cursor: pointer; }
+.yc-chipbtn:hover { border-color: var(--accent-line) !important; color: var(--text) !important; }
+
+.yc-in { animation: yc-in 0.45s var(--ease-out-soft) both; }
+.yc-in-2 { animation: yc-in 0.45s var(--ease-out-soft) 0.07s both; }
+.yc-in-3 { animation: yc-in 0.45s var(--ease-out-soft) 0.14s both; }
+@keyframes yc-in { from { opacity: 0; transform: translateY(10px) scale(0.985); } }
+
+/* запись: точка мигает раз в секунду, живые столбики дышат */
+.yc-rec { animation: yc-blink 1s steps(1) infinite; }
+@keyframes yc-blink { 50% { opacity: 0.25; } }
+.yc-live { transform-origin: center; animation: yc-live 0.9s ease-in-out infinite alternate; }
+@keyframes yc-live { from { transform: scaleY(0.3); } to { transform: scaleY(1); } }
+.yc-caret::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -2px; border-radius: 1px; background: var(--accent); animation: yc-blink 1s steps(1) infinite; }
+.yc-spin { animation: yc-spin 1s linear infinite; }
+@keyframes yc-spin { to { transform: rotate(360deg); } }
+
+/* ---------- иконки, которых нет в наборе: сетка 24, обводка 2.2, скругления ---------- */
+.yc-ic { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.yc-icf { fill: currentColor; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; }
+
+/* ---------- чекбокс задачи ---------- */
+.yc-check { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; margin: 0; border-radius: 6px; border: 1.5px solid var(--faint); background: var(--surface); display: inline-grid; place-content: center; cursor: pointer; flex: none; transition: background-color 0.16s, border-color 0.16s; }
+.yc-check::after { content: ""; width: 8px; height: 4px; border-left: 2.2px solid var(--ink-on-accent); border-bottom: 2.2px solid var(--ink-on-accent); transform: translate(0, -1px) rotate(-45deg) scale(0); transition: transform 0.3s var(--ease-spring-strong); }
+.yc-check:checked { background: var(--accent); border-color: var(--accent); }
+.yc-check:checked::after { transform: translate(0, -1px) rotate(-45deg) scale(1); }
+.yc-check:hover { border-color: var(--accent-line); }
+.yc-task-done { color: var(--muted) !important; text-decoration: line-through; text-decoration-color: var(--faint); }
+
+/* ---------- расшифровка ---------- */
+.yc-tb { display: grid; grid-template-columns: 58px minmax(0, 1fr); gap: 10px; padding: 12px 14px 12px 8px; border-radius: 14px; border: 1px solid transparent; transition: background-color 0.2s, border-color 0.2s; }
+.yc-tb-on { background: var(--accent-soft); border-color: var(--accent-line); }
+.yc-tb-on .yc-tcx { color: var(--accent-text) !important; }
+mark.yc-hit { background: var(--accent-soft); color: var(--text); border-bottom: 2px solid var(--accent-line); border-radius: 4px; padding: 0 2px; }
+.yc-tb-on mark.yc-hit { background: var(--bg); }
+
+/* ---------- реплики-пузыри, ссылки-пунктиры, меню ---------- */
+.yc-bub-on { border-color: var(--accent-line) !important; background: var(--accent-soft) !important; }
+.yc-bub-on .yc-tcx { color: var(--accent-text) !important; }
+.yc-dash { margin: 0; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; text-decoration: underline dashed var(--faint); text-decoration-thickness: 1px; text-underline-offset: 4px; transition: text-decoration-color 0.16s, color 0.16s; }
+.yc-dash:hover { text-decoration-color: var(--accent-text); color: var(--text); }
+.yc-mi { transition: background-color 0.16s; }
+.yc-mi:hover { background: var(--surface-2) !important; }
+.yc-pop { animation: yc-pop 0.22s var(--ease-out-soft) both; transform-origin: top right; }
+@keyframes yc-pop { from { opacity: 0; transform: translateY(-4px) scale(0.97); } }
+.yc-sheet { animation: yc-sheet 0.5s var(--ease-out-soft) both; }
+@keyframes yc-sheet { from { transform: translateY(24px); opacity: 0.6; } }
+
+/* ---------- маскот: моргает, оглядывается, наушники покачиваются ---------- */
+@keyframes ycmBlink { 0%, 90%, 100% { transform: scaleY(1); } 93% { transform: scaleY(0.08); } 96% { transform: scaleY(1); } }
+@keyframes ycmLook { 0%, 18% { transform: translate(0, 0); } 24%, 40% { transform: translate(2.6%, -1%); } 46%, 62% { transform: translate(-2.2%, 0.6%); } 68%, 80% { transform: translate(0.8%, 1.4%); } 86%, 100% { transform: translate(0, 0); } }
+@keyframes ycmCup { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.2%); } }
+@keyframes ycmBand { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(-1.5deg); } }
+@keyframes ycFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes ycPopIn { 0% { opacity: 0; transform: scale(0.6); } 60% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+@keyframes ycEq { 0%, 100% { height: 3px; } 50% { height: 10px; } }
+@keyframes ycShimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+.yc-float { animation: ycFloat 3.4s ease-in-out infinite; }
+.yc-popin { animation: ycPopIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both; }
+
+/* ---------- текст ---------- */
+.yc-pretty { text-wrap: pretty; }
+.yc-balance { text-wrap: balance; }
+.yc-ellipsis { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.yc-num { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  .yc-in, .yc-in-2, .yc-in-3, .yc-rec, .yc-live, .yc-spin, .yc-pop, .yc-sheet, .yc-float, .yc-popin, .yc-caret::after, .ycm-anim, .ycm-anim * { animation: none !important; }
+  .yc-lift:hover { transform: none; }
+}

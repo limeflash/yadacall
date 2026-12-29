@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — вопрос ко всем встречам</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{theme}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+
+  <header class="yc-top">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab" aria-current="page">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a><a href="RecordIdle.dc.html" aria-label="Записать звонок" class="yc-cta yc-press"><span aria-hidden="true" style="width: 9px; height: 9px; border-radius: 50%; background: var(--ink-on-accent)"></span><span class="yc-hide-xs">Записать</span></a></div>
+  </header>
+
+  <main class="yc-main">
+    <div class="yc-scroll" style="flex: 1; min-height: 0">
+      <div class="yc-in" style="max-width: 640px; box-sizing: border-box; margin: 0 auto; padding: 8px 28px 130px; display: flex; flex-direction: column; gap: 20px">
+
+        <a href="Library.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); text-decoration: none">
+          <x-import component-from-global-scope="Mistgate.Icon" name="back" size="{{s14}}"></x-import>
+          Звонки
+        </a>
+
+        <div style="display: flex; justify-content: flex-end; padding-left: 64px">
+          <div style="padding: 10px 14px; border-radius: 18px 18px 6px 18px; background: var(--accent-soft); font-size: 15px; line-height: 1.5">Что мы решили про экран разрешений за последний месяц?</div>
+        </div>
+
+        <article style="display: flex; flex-direction: column; gap: 14px">
+          <p class="yc-pretty" style="margin: 0; font-size: 15px; line-height: 1.7">Решение менялось дважды. 28 сентября договорились спрашивать микрофон сразу на старте <button type="button" class="yc-tc mg-mono" onClick="{{pick.c1}}" aria-label="Источник 1" style="display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 1px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); color: var(--accent-text); font-size: 10px; font-weight: 600; vertical-align: 2px">1</button>. 12 октября передумали: экран разрешений теперь после первого звонка — людей пугал запрос до того, как они кому-то позвонили <button type="button" class="yc-tc mg-mono" onClick="{{pick.c2}}" aria-label="Источник 2" style="display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 1px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); color: var(--accent-text); font-size: 10px; font-weight: 600; vertical-align: 2px">2</button>. Макеты обновляешь ты, до 15 октября <button type="button" class="yc-tc mg-mono" onClick="{{pick.c3}}" aria-label="Источник 3" style="display: inline-grid; place-items: center; min-width: 18px; height: 18px; padding: 0 4px; margin: 0 1px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-2); color: var(--accent-text); font-size: 10px; font-weight: 600; vertical-align: 2px">3</button>.</p>
+
+          <div style="display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden">
+            <a href="Main.dc.html" class="yc-row {{src.c1}}" style="display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1px solid transparent; color: var(--text); text-decoration: none">
+              <span class="mg-mono" style="flex: none; font-size: 11px; font-weight: 600; color: var(--muted)">1</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 13px; font-weight: 600">Планирование онбординга <span class="mg-mono" style="font-weight: 500; color: var(--muted)">· 28 сент</span></span>
+                <span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Борис: «Микрофон спрашиваем сразу, иначе первый звонок сломается»</span>
+              </span>
+              <span class="mg-mono" style="flex: none; font-size: 11px; color: var(--accent-text)">▸ 18:22</span>
+            </a>
+            <a href="Main.dc.html" class="yc-row {{src.c2}}" style="display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1px solid transparent; border-top-color: var(--border); color: var(--text); text-decoration: none">
+              <span class="mg-mono" style="flex: none; font-size: 11px; font-weight: 600; color: var(--muted)">2</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 13px; font-weight: 600">Синк по запуску онбординга <span class="mg-mono" style="font-weight: 500; color: var(--muted)">· 12 окт</span></span>
+                <span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Аня: «Людей пугает микрофон до того, как они вообще позвонили»</span>
+              </span>
+              <span class="mg-mono" style="flex: none; font-size: 11px; color: var(--accent-text)">▸ 12:40</span>
+            </a>
+            <a href="Main.dc.html" class="yc-row {{src.c3}}" style="display: flex; gap: 12px; align-items: baseline; padding: 11px 14px; border: 1px solid transparent; border-top-color: var(--border); color: var(--text); text-decoration: none">
+              <span class="mg-mono" style="flex: none; font-size: 11px; font-weight: 600; color: var(--muted)">3</span>
+              <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px">
+                <span style="font-size: 13px; font-weight: 600">Синк по запуску онбординга <span class="mg-mono" style="font-weight: 500; color: var(--muted)">· 12 окт</span></span>
+                <span class="yc-ellipsis" style="font-size: 13px; color: var(--muted)">Вы: «Показываем после первого звонка — макеты обновлю я»</span>
+              </span>
+              <span class="mg-mono" style="flex: none; font-size: 11px; color: var(--accent-text)">▸ 13:05</span>
+            </a>
+          </div>
+
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px">
+            <x-import component-from-global-scope="Mistgate.CopyButton" value="{{answerText}}" label="Копировать"></x-import>
+            <span style="flex: 1"></span>
+            <span style="display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted)">
+              <x-import component-from-global-scope="Mistgate.Icon" name="lock" size="{{s12}}"></x-import>
+              Посчитано на этом компьютере
+            </span>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <div aria-hidden="true" style="position: absolute; left: 0; right: 10px; bottom: 0; height: 110px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--bg) 60%)"></div>
+    <form style="position: absolute; left: 28px; right: 28px; bottom: 18px; max-width: 584px; margin: 0 auto; display: flex; align-items: center; gap: 10px; height: 48px; box-sizing: border-box; padding: 0 5px 0 18px; border: 1px solid var(--border); border-radius: 24px; background: var(--dock); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); box-shadow: var(--shadow-dock)">
+      <label style="flex: 1; min-width: 0; display: flex">
+        <span class="mg-sr">Уточнить вопрос</span>
+        <input type="text" placeholder="А что на это сказал Борис?" style="flex: 1; min-width: 0; height: 36px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text); font: inherit; font-size: 14px; outline-offset: 6px">
+      </label>
+      <button type="button" aria-label="Спросить" class="yc-press" style="flex: none; width: 36px; height: 36px; border: 0; border-radius: 50%; background: var(--surface-2); color: var(--muted); display: grid; place-items: center">
+        <x-import component-from-global-scope="Mistgate.Icon" name="arrowUp" size="{{s16}}"></x-import>
+      </button>
+    </form>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"theme":{"editor":"enum","default":"dark","options":["dark","light","system"]},"$preview":{"width":640,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this;
+    var s = this.state || {};
+    var picked = s.picked || '';
+    var pick = {}, src = {};
+    ['c1', 'c2', 'c3'].forEach(function (k) {
+      pick[k] = function () { self.setState({ picked: picked === k ? '' : k }); };
+      src[k] = picked === k ? 'yc-bub-on' : '';
+    });
+    return {
+      accent: this.props.accent || '#7dd3a0',
+      theme: this.props.theme === 'system' ? ((window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light') : (this.props.theme || 'dark'),
+      s12: 12, s14: 14, s16: 16,
+      pick: pick,
+      src: src,
+      answerText: 'Решение менялось дважды. 28 сентября договорились спрашивать микрофон сразу на старте. 12 октября передумали: экран разрешений — после первого звонка. Макеты обновляешь ты, до 15 октября.'
+    };
+  }
+}
+</script>
+</body>
+</html>

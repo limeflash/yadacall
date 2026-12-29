@@ -1,0 +1,17 @@
+---
+import type { Dict } from '../../lib/i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+<section class="cln" id="speech" aria-label={t.speechLabel}>
+  <div class="cpin">
+    <div class="wrap">
+      <div class="chd lead" aria-hidden="true"><span data-h="1" data-speech="raw">{t.speechRaw}</span><span data-h="0" data-speech="clean">{t.speechClean}</span></div>
+      <p class="sr">{t.speechLabel}</p>
+      <div class="cs" aria-hidden="true">{t.speech.map((w) => <span class={w.filler ? 'dr' : 'fx'} data-raw={w.raw} data-clean={w.clean}>{`${w.raw} `}</span>)}</div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,23 @@
+---
+import type { Dict } from '../../lib/i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+<section id="modes" class="sec sec-next">
+  <div class="wrap">
+    <div class="rv modes-h"><h2>{t.modesTitle}</h2><p class="lead">{t.modesLead}</p></div>
+    <div class="modes">
+      {t.modes.map((mode) => (
+        <div class="rv">
+          <button type="button" class="mk" aria-pressed="true" data-on={t.on} data-off={t.off}>{mode.title}<small>{t.on}</small></button>
+          <ul class="fl" data-off="0">
+            {mode.features.map((f) => <li><h3>{f.title}</h3><p>{f.text}</p></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
