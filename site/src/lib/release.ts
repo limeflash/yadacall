@@ -24,7 +24,7 @@ export interface ReleaseData {
 
 /** Used when the API is unreachable. */
 export const FALLBACK: ReleaseData = {
-  version: '0.2.1',
+  version: '0.2.2',
   url: 'https://github.com/limeflash/yadacall/releases/latest',
 };
 
