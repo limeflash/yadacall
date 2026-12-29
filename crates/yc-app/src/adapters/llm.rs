@@ -9,6 +9,7 @@ use std::time::Duration;
 
 use async_trait::async_trait;
 use tokio::sync::mpsc;
+use yc_core::memory::Memo;
 use yc_core::summary::Summary;
 use yc_core::{Error, Result};
 use yc_engine::ports::{
@@ -22,6 +23,7 @@ use yc_llm::{
     OllamaProvider, ProviderConfig, SummaryInput, SummaryOptions, SummaryTemplate, SummaryTurn,
     answer_question,
 };
+use yc_text::hide_card_numbers;
 
 use super::hub::{Insights, ModelHub};
 use super::runtime_keeper::RuntimeKeeper;
@@ -36,6 +38,8 @@ pub const KEY_ANTHROPIC: &str = "anthropic";
 pub const KEY_OPENAI: &str = "openai";
 /// Keychain account of the OpenRouter key.
 pub const KEY_OPENROUTER: &str = "openrouter";
+/// Names the place of a model on this computer.
+const LOCAL: &str = "local";
 /// A local server unused for this long is stopped (it restarts on the next use).
 const SERVER_IDLE: Duration = Duration::from_secs(15 * 60);
 
@@ -177,12 +181,12 @@ impl Llm {
     /// Label for the "what left the device" note. `"local"` means nothing left the computer.
     pub async fn egress_label(&self) -> String {
         match self.mode() {
-            SummaryMode::Off | SummaryMode::Local { .. } => "local".to_owned(),
+            SummaryMode::Off | SummaryMode::Local { .. } => LOCAL.to_owned(),
             SummaryMode::Ollama { base, model } => {
                 if base == OllamaBase::Cloud || self.daemon_runs_in_cloud(&model).await {
                     "Ollama Cloud".to_owned()
                 } else {
-                    "local".to_owned()
+                    LOCAL.to_owned()
                 }
             }
             SummaryMode::Api {
@@ -197,14 +201,18 @@ impl Llm {
                         "OpenAI"
                     };
                     match base_url {
-                        Some(u) if is_loopback(&u) => "local".to_owned(),
+                        Some(u) if is_loopback(&u) => LOCAL.to_owned(),
                         Some(u) => host_of(&u).unwrap_or_else(|| default_name.to_owned()),
-                        None if provider == ApiProvider::LmStudio => "local".to_owned(),
+                        None if provider == ApiProvider::LmStudio => LOCAL.to_owned(),
                         None => default_name.to_owned(),
                     }
                 }
             },
         }
+    }
+
+    async fn leaves_computer(&self) -> bool {
+        self.egress_label().await != LOCAL
     }
 
     /// Whether the local daemon forwards `model` to Ollama's servers (a `:cloud` model of the account).
@@ -437,6 +445,11 @@ impl Llm {
 
     /// One answer in the form of `schema`, a JSON schema as text.
     pub async fn fill_form(&self, system: &str, user: &str, schema: &str) -> Result<ChatResponse> {
+        let user = if self.leaves_computer().await {
+            without_cards(user)
+        } else {
+            user.to_owned()
+        };
         // Held to a form, a small model can go on adding to a list without end.
         let limit = match self.mode() {
             SummaryMode::Local { .. } => 1000,
@@ -476,7 +489,10 @@ impl Summarizer for Llm {
         progress: &(dyn Fn(f32) + Send + Sync),
     ) -> Result<Summary> {
         let provider = self.provider().await?;
-        let converted = to_llm_input(&input);
+        let mut converted = to_llm_input(&input);
+        if self.leaves_computer().await {
+            hide_cards_in_turns(&mut converted.turns);
+        }
         let report = |p: yc_llm::SummaryProgress| {
             progress(if p.total_windows == 0 {
                 0.0
@@ -510,12 +526,12 @@ impl Answerer for Llm {
         let provider = self.provider().await?;
         let label = self.egress_label().await;
         let note = if request.language.to_ascii_lowercase().starts_with("en") {
-            if label == "local" {
+            if label == LOCAL {
                 "Nothing left this computer".to_owned()
             } else {
                 format!("{n} text excerpts sent to {label}, no audio")
             }
-        } else if label == "local" {
+        } else if label == LOCAL {
             "Ничего не покинуло компьютер".to_owned()
         } else {
             format!("{n} фрагментов текста отправлено в {label}, аудио — нет")
@@ -523,6 +539,13 @@ impl Answerer for Llm {
         if out.send(AnswerEvent::Egress(note)).await.is_err() {
             return Ok(());
         }
+        let sent = |text: &str| {
+            if label == LOCAL {
+                text.to_owned()
+            } else {
+                without_cards(text)
+            }
+        };
         let hits = request
             .excerpts
             .iter()
@@ -532,19 +555,18 @@ impl Answerer for Llm {
                 date: e.started_at.chars().take(10).collect(),
                 speaker: e.speakers.join(", "),
                 start_ms: e.start_ms,
-                text: e.text.clone(),
+                text: sent(&e.text),
             })
             .collect::<Vec<_>>();
         let (delta_tx, mut delta_rx) = mpsc::unbounded_channel::<String>();
-        let ask = answer_question(
-            &*provider,
-            &request.question,
-            hits,
-            &request.memo,
-            move |d| {
-                let _ = delta_tx.send(d.to_owned());
-            },
-        );
+        let question = sent(&request.question);
+        let memo = Memo {
+            notes: request.memo.notes.iter().map(|note| sent(note)).collect(),
+            ..request.memo.clone()
+        };
+        let ask = answer_question(&*provider, &question, hits, &memo, move |d| {
+            let _ = delta_tx.send(d.to_owned());
+        });
         let forward = async {
             while let Some(d) = delta_rx.recv().await {
                 if out.send(AnswerEvent::Token(d)).await.is_err() {
@@ -603,6 +625,39 @@ pub fn to_llm_input(input: &EngineSummaryInput) -> SummaryInput {
         template: SummaryTemplate::Standard,
         meeting_language: input.language.clone(),
     }
+}
+
+fn hide_cards_in_turns(turns: &mut [SummaryTurn]) {
+    let mut lines: Vec<String> = turns
+        .iter_mut()
+        .map(|turn| std::mem::take(&mut turn.text))
+        .collect();
+    hide_card_numbers(&mut lines);
+    for (turn, text) in turns.iter_mut().zip(lines) {
+        turn.text = text;
+    }
+}
+
+/// `text` with card numbers hidden. Its lines may begin with the name of the speaker, which can
+/// have a number of its own.
+fn without_cards(text: &str) -> String {
+    let (names, mut lines): (Vec<&str>, Vec<String>) = text
+        .split('\n')
+        .map(|line| match line.split_once(": ") {
+            Some((name, _)) if name.chars().filter(char::is_ascii_digit).count() <= 2 => {
+                let (name, said) = line.split_at(name.len() + 2);
+                (name, said.to_owned())
+            }
+            _ => ("", line.to_owned()),
+        })
+        .unzip();
+    hide_card_numbers(&mut lines);
+    let lines: Vec<String> = names
+        .iter()
+        .zip(lines)
+        .map(|(name, said)| format!("{name}{said}"))
+        .collect();
+    lines.join("\n")
 }
 
 async fn server_alive(server: &LocalServer) -> bool {

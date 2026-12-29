@@ -139,7 +139,7 @@ The next call from your calendar on top, then everything recorded, by day, and y
 | **Via API** | Claude, OpenRouter, Ollama Cloud, LM Studio or any OpenAI-compatible server |
 | **No summaries** | Transcript only |
 
-Only text goes to the cloud — and only if you pick a cloud provider. Audio never does.
+Only text goes to the cloud — and only if you pick a cloud provider. Audio never does. Bank card numbers read out in digits are hidden first.
 
 ### “Will it run?” — before you download
 

@@ -6854,7 +6854,7 @@ dependencies = [
 
 [[package]]
 name = "yc-memory"
-version = "0.1.7"
+version = "0.2.0"
 dependencies = [
  "quipu-embed",
  "rusqlite",
