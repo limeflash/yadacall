@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://limeflash.github.io/yadacall/en/"><img src="docs/assets/hero-en.svg" alt="YadaCall: calls into text while you're still talking" width="100%"></a>
+<a href="https://limeflash.github.io/yadacall/en/"><img src="docs/assets/hero-en.svg" alt="YadaCall: you talk, the cat types" width="100%"></a>
 
 YadaCall records your call, transcribes it as you talk and collects the tasks.<br>
 The audio never leaves your computer.

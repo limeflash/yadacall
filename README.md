@@ -1,6 +1,6 @@
 <div align="center">
 
-<a href="https://limeflash.github.io/yadacall/"><img src="docs/assets/hero.svg" alt="YadaCall: созвоны в текст прямо во время звонка" width="100%"></a>
+<a href="https://limeflash.github.io/yadacall/"><img src="docs/assets/hero.svg" alt="YadaCall: говоришь ты, пишет котик" width="100%"></a>
 
 YadaCall записывает созвон, расшифровывает его по ходу разговора и собирает задачи.<br>
 Звук не покидает твой компьютер.
