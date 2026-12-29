@@ -1,283 +1,160 @@
-<div align="center"><a href="README.md">Русский</a> · <b>English</b></div>
-
-<br>
-
 <div align="center">
 
-<a href="https://limeflash.github.io/yadacall/en/"><img src="docs/assets/banner-en.png" alt="YadaCall — turn calls into text while you're still talking" width="820"></a>
+<a href="https://limeflash.github.io/yadacall/en/"><img src="docs/assets/hero-en.svg" alt="YadaCall: you talk, the cat types" width="100%"></a>
 
-<br>
+YadaCall records your call, transcribes it as you talk and collects the tasks.<br>
+The audio never leaves your computer.
 
-**Records calls on two separate tracks and transcribes them while you're still talking.**<br>
-And types what you dictate in any app.<br>
-All on your computer: audio never leaves it — no bot in the call, no account, no telemetry.
+<b>A native app built with <a href="https://github.com/anomalyco/rune">Rune</a> and Rust, with no browser inside.</b>
 
-<br>
+<a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/github/v/release/limeflash/yadacall?style=for-the-badge&label=Download&labelColor=1d1d22&color=7dd3a0" alt="Download the latest version"></a>&nbsp;
+<a href="https://limeflash.github.io/yadacall/en/"><img src="https://img.shields.io/badge/Website-1d1d22?style=for-the-badge" alt="Open the website"></a>&nbsp;
+<a href="https://github.com/anomalyco/rune"><img src="https://img.shields.io/badge/Rune%20%2B%20Rust-1d1d22?style=for-the-badge" alt="Built with Rune and Rust"></a>&nbsp;
+<a href="README.md"><img src="https://img.shields.io/badge/%D0%A0%D1%83%D1%81%D1%81%D0%BA%D0%B8%D0%B9-1d1d22?style=for-the-badge" alt="Читать по-русски"></a>
 
-<a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/badge/Download-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-7dd3a0?style=for-the-badge&labelColor=1d1d22" alt="Download"></a>&nbsp;<a href="https://limeflash.github.io/yadacall/en/"><img src="https://img.shields.io/badge/Website-limeflash.github.io%2Fyadacall-2a2a31?style=for-the-badge&labelColor=1d1d22" alt="Website"></a>
-
-<br>
-
-<a href="https://github.com/limeflash/yadacall/releases/latest"><img src="https://img.shields.io/github/v/release/limeflash/yadacall?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=release" alt="Latest release"></a> <a href="https://github.com/limeflash/yadacall/releases"><img src="https://img.shields.io/github/downloads/limeflash/yadacall/total?style=flat-square&labelColor=1d1d22&color=7dd3a0&label=downloads" alt="Downloads"></a> <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-7dd3a0?style=flat-square&labelColor=1d1d22" alt="MIT license"></a> <img src="https://img.shields.io/badge/platforms-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-7dd3a0?style=flat-square&labelColor=1d1d22" alt="Platforms: macOS, Windows, Linux"> <img src="https://img.shields.io/badge/Rust%20%2B%20Rune-7dd3a0?style=flat-square&labelColor=1d1d22&logo=rust&logoColor=white" alt="Rust and Rune">
-
-<br>
-
-[Features](#features) &nbsp;·&nbsp; [How it works](#how-it-works) &nbsp;·&nbsp; [Install](#install) &nbsp;·&nbsp; [Under the hood](#under-the-hood) &nbsp;·&nbsp; [Privacy](#privacy) &nbsp;·&nbsp; [Build](#build-from-source)
+<sub>macOS · Windows · Linux &nbsp;·&nbsp; free, MIT &nbsp;·&nbsp; no account, no telemetry</sub>
 
 </div>
 
 <br>
 
-<p align="center">
-  <img src="docs/assets/shot-recording.webp" alt="YadaCall during a call: timer, two tracks — microphone and Zoom audio, bookmarks and a live transcript" width="620">
-  <br>
-  <sub>Screenshots show the Russian interface; the app is available in English too.</sub>
-</p>
+## How a call goes
 
-## Why YadaCall
+<img align="right" width="430" src="docs/assets/step-join.webp" alt="The next call from the calendar with a Join and record button">
 
-<table>
-<tr>
-<td width="33%" valign="top">
+### 1. You join
 
-**Text appears while you talk**<br>
-Lines show up as the conversation goes. Hit Stop and the transcript is ready in seconds, not minutes. No internet needed.
+YadaCall reminds you of a call from your calendar, opens it and starts recording.
 
-</td>
-<td width="33%" valign="top">
+Any service works: Meet, Zoom, Telegram, Discord, Teams. No bot joins the call.
 
-**Audio stays with you**<br>
-No account, no telemetry, no bot in your call. The other side sees nothing — nothing joins the call.
+<br clear="both"><br>
 
-</td>
-<td width="33%" valign="top">
+<img align="right" width="430" src="docs/assets/step-live.webp" alt="Transcript: what each person said, with names and times">
 
-**Light and open**<br>
-All Rust, with the interface drawn by the GPU — no browser inside, no Electron, ffmpeg or Python. Every meeting is a plain folder of files. Free, MIT.
+### 2. You talk
 
-</td>
-</tr>
-</table>
+Lines appear on the screen right away, even offline.
 
-<table align="center">
-<tr align="center">
-<td><b>83&nbsp;MB</b><br><sub>macOS installer, speech model included</sub></td>
-<td><b>20–26×</b><br><sub>faster than real time (Russian)</sub></td>
-<td><b>25</b><br><sub>languages, offline</sub></td>
-<td><b>0</b><br><sub>accounts, telemetry or bots</sub></td>
-</tr>
-</table>
+You and the others are recorded on separate tracks, so you can see who said what.
 
-<p align="center"><sub>Works with any call — Google Meet, Zoom, Telegram, Teams, Slack, Discord, Telemost — in the browser or in an app. Speeds measured on a MacBook Pro M1 Pro, 16 GB.</sub></p>
+<br clear="both"><br>
 
-## Features
+<img align="right" width="430" src="docs/assets/step-summary.webp" alt="Meeting summary: the topic and the decisions with their times">
+
+### 3. You get the summary
+
+What you discussed, what you decided, who does what. Click an item to open that moment of the call.
+
+A model on your computer or in the cloud writes the summary. You choose.
+
+<br clear="both">
+
+<sub>The screenshots show the Russian interface. The app is in English too.</sub>
+
+## Also
 
 <table>
 <tr>
 <td width="50%" valign="top">
-<img src="docs/assets/shot-transcript.webp" alt="Meeting transcript: lines grouped by speaker, each with a timestamp">
-<br><b>Two tracks — see who said what at a glance</b><br>
-You and the others are on separate tracks, so one-on-one calls never get mixed up. In group calls voices are labeled on-device, familiar voices are recognized from past meetings, and names come from the calendar invite.
+<img src="docs/assets/ask.webp" alt="An answer from all meetings with links to the lines it came from">
+
+**Ask all your meetings at once.** Every answer links to the lines it came from.
+
 </td>
 <td width="50%" valign="top">
-<img src="docs/assets/shot-summary.webp" alt="Meeting summary: overview, decisions with recording times and tasks with owners">
-<br><b>Decisions and tasks — each with a timestamp</b><br>
-What the meeting was about, who does what by when, what's still open. Click any item to jump to that moment. Templates for regular meetings, stand-ups, 1:1s and interviews.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="docs/assets/shot-ask.webp" alt="Question to all meetings: an answer with numbered sources">
-<br><b>Ask all your meetings at once</b><br>
-Answers come with citations [1][2], each linking to the right meeting and moment. Search understands meaning and Russian word forms; tasks from every meeting live on one screen. The app shows exactly what went out: “6 text fragments to Claude, no audio.”
-</td>
-<td width="50%" valign="top">
-<img src="docs/assets/shot-calendar.webp" alt="Calendar: the next call with a countdown and a Join and record button">
-<br><b>Join and record — one button</b><br>
-Several Google accounts at once — work and personal. A reminder 1, 2 or 5 minutes ahead opens Meet in the right account and starts recording. Any other calendar via an ICS link: Yandex, Outlook, iCloud.
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<img src="docs/assets/shot-dictation.webp" alt="Dictation: a held key, the voice waveform and recognized words, with the dictation history below">
-<br><b>Dictation in any app</b><br>
-Hold a key, speak, and the text lands at the cursor in a chat, an email or a code editor. It works offline, the sound is never stored, and earlier dictations are there to search and copy again.
-</td>
-<td width="50%" valign="top">
-<img src="docs/assets/shot-calls.webp" alt="Main screen: the next call on top, all recorded calls by day below">
-<br><b>All your calls on one screen</b><br>
-The next call from your calendar on top, then everything recorded, by day, and your tasks. The single field at the bottom both searches and answers questions.
+<img src="docs/assets/dictation.webp" alt="Dictation: the voice wave and the recognised text">
+
+**Dictate in any app.** Hold a key, speak and let go: the text appears at the cursor. On Linux it goes to the clipboard.
+
 </td>
 </tr>
 </table>
+
+## Install
+
+**Mac** with Apple Silicon, macOS 14.2 or newer. Paste into Terminal:
+
+```sh
+curl -fsSL https://limeflash.github.io/yadacall/install.sh | sh
+```
+
+**Windows and Linux:** [download the installer](https://github.com/limeflash/yadacall/releases/latest). You need Windows 10/11 x64, or Ubuntu 24.04 or newer.
+
+A speech model for English, Russian and Ukrainian is included.
+
+<details>
+<summary>Moving from 0.1.x, system warnings and Google Calendar</summary>
+
+<br>
+
+- **Still on 0.1.x?** Install the new version over it once, later updates come by themselves. Your calls and settings stay. On Windows and Linux remove the old version afterwards, but don't agree to erase the app data.
+- **Mac, installing from the `.dmg`.** The build is not notarised by Apple. After the first launch, allow it in System Settings → Privacy & Security. The command above avoids this step.
+- **Windows.** SmartScreen says the publisher is unknown. Choose “More info” → “Run anyway”.
+- **Linux.** PulseAudio or PipeWire is needed. Only the `.AppImage` updates itself.
+- **Google Calendar** sign-in is open to a limited set of accounts for now. An ICS link works for everyone: Google, Yandex, Outlook, iCloud.
+
+</details>
+
+## What stays with you
+
+| On your computer | Goes online |
+|---|---|
+| Audio, always | Model and update downloads |
+| Transcripts, summaries and search | Calendar requests, if you connect one |
+| Keys, in the system password store | Transcript text, if you choose a cloud model for summaries or answers. Bank card numbers read out in digits are hidden |
+
+Each meeting is a plain folder with the text, the summary and the audio. You can open it without YadaCall. [Privacy policy](https://limeflash.github.io/yadacall/en/privacy/)
+
+## Built with Rune
+
+[Rune](https://github.com/anomalyco/rune) is a native UI framework for Rust. Everything you see in YadaCall is made with it: the windows, the screens, the mini player, the cat's animations and the voice waves drawn by shaders. There is no Electron, WebView or JavaScript in the app.
+
+Transcription, search and audio recording are written in Rust too. If you are considering Rune, look at the code of a real app: the interface is in [`apps/desktop`](apps/desktop), and the [architecture](docs/ARCHITECTURE.md) explains how it all fits together.
+
+## More
 
 <details>
 <summary><b>All features</b></summary>
 
 <br>
 
-- **On-device transcription during the call** — TinyASR is built in and works right away; add GigaAM v3 for Russian (≈ 20–26× faster than real time on an M1 Pro), or Parakeet and Fluid Speech Pro for 25 languages. Hit Stop and the text is ready in seconds; an hour of audio transcribed afterwards takes 2–3 minutes.
-- **Two tracks, no virtual drivers** — Core Audio taps on macOS, WASAPI loopback on Windows, PulseAudio/PipeWire on Linux. A recording survives an app crash (a couple of seconds lost at most) and swapping headphones mid-call. With Bluetooth headphones it records the built-in mic, so the call doesn't drop into low-quality headset mode.
-- **Term dictionary** — “Google Mit” → “Google Meet”, “jira” → “Jira”: a built-in list plus your own words. Filters for recognition “hallucinations” and echo.
-- **Warns about a silent track** — wrong mic, or the call moved to your phone.
-- **Speaker labeling** in group calls and recognition of familiar voices from past meetings; names come from the calendar invite.
-- **Summaries, decisions and tasks** linked to the moment in the conversation — your choice: local (Gemma 4 via llama.cpp), Ollama (including cloud models with a subscription), Claude, any OpenAI-compatible API — or no summaries at all.
-- **Ask all your meetings** — hybrid search (full-text + meaning) and an answer with citations; you can see what went to the cloud.
-- **Google Calendar** (several accounts) — a reminder before the call, “Join and record” in the right account; notices calls that aren't in the calendar; ICS links for Yandex, Outlook, iCloud.
-- **“Will it run?” before you download** — a forecast for your hardware for every model (“≈ 39 tok/s · 3.5 of 16 GB”), multi-stream downloads that resume and verify sha256.
-- **Plain files** — each meeting is a folder with `transcript.md`, `transcript.json`, a summary and audio (FLAC). Keep audio: don't keep / 7 / 30 days / forever — text and summaries stay. Export to Markdown and JSON.
-- **Everything at hand** — record from the tray, a mini player on top of windows, pause and bookmarks during a call, import of existing audio and video, dark and light themes, English and Russian UI, auto-update.
+- **Recording.** No virtual drivers. Survives an app crash and a change of headphones, warns you about a silent track. Pause, bookmarks, a mini player, import of audio and video files.
+- **Voices.** Group calls are split by speaker, and familiar voices are recognised from past meetings.
+- **Dictionary.** “jira” becomes “Jira”. You can add your own words.
+- **Assistant memory.** It remembers what you write to it about yourself and shows what it noted. You can delete the notes or switch memory off. It learns nothing from calls. A cloud model gets the notes along with your question.
+- **Calendar.** Several Google accounts, a reminder 1, 2 or 5 minutes ahead.
+- **Summaries.** Templates for a regular meeting, a stand-up, a 1:1 and an interview. Tasks from all meetings are on one screen.
+- **Files.** Export to Markdown and JSON. Keep the audio for 7 days, 30 days, always or not at all.
+- **Interface.** English and Russian, dark and light.
 
 </details>
 
-### Summaries — you choose where they're made
-
-| Option | How it works |
-|---|---|
-| **On your computer** | Gemma 4 via llama.cpp — a short meeting's summary in about 40 seconds, offline |
-| **Via Ollama** | Local models, or cloud models with an Ollama subscription — 6–10 seconds, no keys |
-| **Via API** | Claude, OpenRouter, Ollama Cloud, LM Studio or any OpenAI-compatible server |
-| **No summaries** | Transcript only |
-
-Only text goes to the cloud — and only if you pick a cloud provider. Audio never does. Bank card numbers read out in digits are hidden first.
-
-### “Will it run?” — before you download
-
-YadaCall measures your CPU, memory and Neural Engine and predicts how each model will run on your hardware. After download it runs a real benchmark and refines the forecast.
-
-| Model | Purpose | Forecast |
-|---|---|---|
-| TinyASR · 40 MB | Russian, Ukrainian, English | built in |
-| GigaAM v3 · ~230 MB | Russian transcription | ≈ 26× real time |
-| Parakeet TDT v3 | 25 languages | ≈ 22× real time |
-| Gemma 4 E2B · ~2.8 GB | summaries on your computer | ≈ 39 tok/s · 3.5 of 16 GB |
-| A bigger model | when memory runs short | Won't fit |
-
-<sub>Measured on a MacBook Pro M1 Pro, 16 GB. 6-stream downloads, resume after drops, sha256 check, hf-mirror.</sub>
-
-## How it works
-
-Everything inside the “Your computer” box happens locally. Only text can go out — and only if you chose a cloud summary provider.
-
-```mermaid
-flowchart LR
-    subgraph PC["Your computer — all of this happens locally"]
-        direction LR
-        REC["Two tracks<br/>microphone: me<br/>call audio: others"] --> ASR["Live transcription<br/>Silero VAD +<br/>TinyASR / GigaAM v3 / Parakeet"]
-        ASR --> SPK["Who is speaking<br/>CAM++"]
-        SPK --> SUM["Summary, decisions, tasks<br/>Gemma 4 · llama.cpp"]
-        SUM --> FILES["Meeting folder<br/>text · summary · audio<br/>+ search across all meetings"]
-        SPK --> FILES
-    end
-    SUM -. "text only — and only if<br/>you choose the cloud" .-> CLOUD["Cloud summary provider<br/>Claude · Ollama Cloud · API"]
-    style CLOUD stroke-dasharray: 5 5
-```
-
-Every meeting is a plain folder — take it and open it in any editor, no YadaCall needed:
-
-```text
-~/YadaCall/2026-10-12 14-30 Onboarding launch sync/
-├── meeting.json       title, time, bookmarks, participants
-├── transcript.md      transcript with timestamps — readable by people and by Claude
-├── transcript.json    lines: time, speaker, track, text
-├── summary.json       summary, decisions, tasks, open questions
-└── audio/             mic.flac and them.flac — per your audio retention setting
-```
-
-<sub>The library folder is configurable and the search index (SQLite) can be rebuilt from the files. Details in <a href="docs/ARCHITECTURE.md">docs/ARCHITECTURE.md</a>.</sub>
-
-## Install
-
-Download the file for your system from the [Releases](https://github.com/limeflash/yadacall/releases/latest) page.
-
-| System | File | Notes |
-|---|---|---|
-| **macOS** 14.2+ (Apple Silicon) | `YadaCall_*_aarch64.dmg` | The build isn't signed with an Apple certificate yet: after the first launch, allow it in System Settings → Privacy & Security. The command below skips this step. |
-| **Windows** 10/11 x64 | `YadaCall_*_x64-setup.exe` | SmartScreen will warn about an unknown publisher: “More info” → “Run anyway”. |
-| **Linux** x64 (Ubuntu 24.04+ and similar) | `.AppImage` or `.deb` | Needs PulseAudio or PipeWire. Only the `.AppImage` updates itself; with the `.deb` the app points you to the download. |
-
-On a Mac, one command in Terminal does the same. It downloads the latest version, checks its signature and replaces the earlier one:
-
-```sh
-curl -fsSL https://limeflash.github.io/yadacall/install.sh | sh
-```
-
-Transcription works right after installing, with nothing to download. More accurate models and Gemma 4 E2B for local summaries (≈ 2.8 GB) are optional. Updates arrive inside the app.
-
-> [!IMPORTANT]
-> **Moving from 0.1.x to 0.2 is a manual step, once:** download the installer and install it over the old version. Your calls, settings and models stay. After that, updates arrive by themselves again. On Windows, then remove the previous version in “Installed apps”; on Linux, remove the old `.deb` package. When removing it, do not agree to delete the app data.
-
-> [!NOTE]
-> Google Calendar sign-in is currently in testing mode on Google's side (a limited set of accounts). Everyone else can subscribe to a calendar via an ICS link — that works for everyone.
-
-## Under the hood
-
-**Stack:** Rust · [Rune](https://github.com/anomalyco/rune) · ONNX Runtime · llama.cpp · SQLite (FTS5 + sqlite-vec). Builds for all three OSes run in GitHub Actions.
-
-| Job | Model | Author |
-|---|---|---|
-| Transcription out of the box | **[TinyASR](https://github.com/dkaraush/tinyasr)** | dkaraush |
-| Russian transcription | **GigaAM v3** | Sber |
-| Transcription, 25 European languages | **Parakeet TDT v3**, Parakeet Ultra | NVIDIA, Moondream |
-| Transcription, 25 European languages | **Fluid Speech Pro** | FluidVoice |
-| Speech boundaries | **Silero VAD** | Silero |
-| Who is speaking | **CAM++** | 3D-Speaker |
-| Search by meaning | **multilingual-E5** | Microsoft |
-| Summaries on your computer | **Gemma 4** | Google |
-
-<sub>Model licenses are listed in <a href="catalog/models.json">catalog/models.json</a>. Models are downloaded on first launch rather than shipped in the installer.</sub>
-
 <details>
-<summary><b>Repository layout</b></summary>
+<summary><b>Models and speed</b></summary>
 
 <br>
 
-| Path | What's inside |
-|---|---|
-| `apps/desktop` | the app and its interface, on Rune |
-| `apps/cli` | command-line version on the same engine |
-| `crates/yc-audio` | audio capture, resampling, crash-safe recording |
-| `crates/yc-ml` | ONNX adapters: VAD, transcription, speakers, embeddings |
-| `crates/yc-llm` | summary providers, prompts, answers with citations |
-| `crates/yc-store` | SQLite index: full-text and vectors |
-| `crates/yc-hub` | model catalog, hardware probe, downloader |
-| `crates/yc-engine` | orchestration: recording, live transcription, job queue |
-| `crates/yc-memory` | what the assistant remembers of the user, from their questions |
-| `crates/yc-dictation` | dictation: the key, short recordings, pasting text |
-| `crates/yc-app` | the layer between the engine and the interface |
-| `tools/tinyasr-helper` | the separate TinyASR program (GPL-3.0) |
-| `site/` | Astro landing page ([limeflash.github.io/yadacall](https://limeflash.github.io/yadacall/en/)) |
+Before you download a model, YadaCall measures your computer and tells you whether it can run it.
+
+| Model | Used for | Speed on an M1 Pro, 16 GB |
+|---|---|---|
+| [TinyASR](https://github.com/dkaraush/tinyasr), 40 MB | English, Russian, Ukrainian | included |
+| GigaAM v3, ~230 MB | Russian | ≈ 26× real time |
+| Parakeet TDT v3 | 25 languages | ≈ 22× real time |
+| Fluid Speech Pro | 25 languages | |
+| Gemma 4 E2B, ~2.8 GB | Summaries on your computer | ≈ 39 tokens per second |
+
+Ollama, Claude, OpenRouter, LM Studio and any OpenAI-compatible server can write summaries too. You can also turn summaries off.
+
+Silero VAD (speech boundaries), CAM++ (voices) and multilingual-E5 (search by meaning) work inside as well. Licences of all models: [catalog/models.json](catalog/models.json).
 
 </details>
 
-## Privacy
+<details>
+<summary><b>Build from source</b></summary>
 
-<table>
-<tr>
-<th width="50%" align="left">Stays with you</th>
-<th width="50%" align="left">Goes online — and only this</th>
-</tr>
-<tr>
-<td valign="top">
-
-- Audio from both tracks — processed only on your computer
-- Meetings — as plain files: transcript, summary and audio
-- API keys and tokens — in Keychain / Credential Manager
-
-</td>
-<td valign="top">
-
-- Model and app update downloads
-- Calendar requests — if connected, read-only
-- Transcript text — only with a cloud summary provider
-
-</td>
-</tr>
-</table>
-
-No telemetry, no analytics, no account. More in the [privacy policy](https://limeflash.github.io/yadacall/en/privacy/).
-
-## Build from source
+<br>
 
 ```bash
 git clone https://github.com/limeflash/yadacall && cd yadacall
@@ -285,22 +162,14 @@ git clone https://github.com/limeflash/yadacall && cd yadacall
 cargo run --release -p yadacall-desktop
 ```
 
-You only need Rust (the version is pinned in `rust-toolchain.toml`). On Linux, also `libasound2-dev libpulse-dev libxkbcommon-dev libwayland-dev`. Building an installer is described in [docs/RELEASING.md](docs/RELEASING.md).
+You need Rust. On Linux also `libasound2-dev libpulse-dev libxkbcommon-dev libwayland-dev`.
 
-**CLI** for experiments:
+Read on: [architecture](docs/ARCHITECTURE.md), [releasing](docs/RELEASING.md), [your own Google OAuth client](docs/GOOGLE_OAUTH.md).
 
-```bash
-cargo run -p yadacall-cli -- --help
-```
-
-Commands: `transcribe`, `bench-asr`, `models`, `hw`, `summarize`, `record`, `google`, `detect-call`.
-
-## Docs
-
-[Architecture](docs/ARCHITECTURE.md) &nbsp;·&nbsp; [Releasing](docs/RELEASING.md) &nbsp;·&nbsp; [Your own Google OAuth client](docs/GOOGLE_OAUTH.md) &nbsp;·&nbsp; [Privacy policy](https://limeflash.github.io/yadacall/en/privacy/)
+</details>
 
 ## License
 
-[MIT](LICENSE) — free and open source. The app ships with a separate program, `yadacall-tinyasr`, that runs the TinyASR model under GPL-3.0; its source is in [`tools/tinyasr-helper`](tools/tinyasr-helper).
+[MIT](LICENSE). The separate program `yadacall-tinyasr` is under GPL-3.0, its source is in [`tools/tinyasr-helper`](tools/tinyasr-helper).
 
-Fluid Speech Pro by FluidVoice. Built on NVIDIA Parakeet TDT 0.6B v3 and Moondream Parakeet Ultra (CC BY 4.0).
+<sub>Fluid Speech Pro by FluidVoice. Built on NVIDIA Parakeet TDT 0.6B v3 and Moondream Parakeet Ultra (CC BY 4.0).</sub>

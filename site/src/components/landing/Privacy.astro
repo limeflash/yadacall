@@ -1,0 +1,40 @@
+---
+import Cat from '../Cat.astro';
+import Icon from '../Icon.astro';
+import type { Dict } from '../../lib/i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+<section id="privacy" class="sec sec-next">
+  <div class="wrap">
+    <div class="pg ph rv"><h2>{t.privacyTitle}</h2><p class="lead">{t.privacyLead}</p></div>
+    <div class="pg room rv" id="room">
+      <div class="air">
+        <div class="tt2"><h3>{t.computer}</h3>{t.computerNote}</div>
+        <ol class="tx">
+          {t.lines.slice(0, 3).map((line) => (
+            <li data-h="0" data-m={line.me ? '1' : '0'}><span class="who">{line.me ? t.speakers.me : t.speakers.them}</span>{line.text}</li>
+          ))}
+        </ol>
+        <span class="rcat" aria-hidden="true"><Cat /></span>
+      </div>
+      <div class="out">
+        <div class="tt2" aria-live="polite"><h3>{t.internet}</h3><span id="net-note" data-quiet={t.internetQuiet} data-text={t.internetText}>{t.internetQuiet}</span></div>
+        <div class="fly" data-off="1" aria-hidden="true"><Icon name="text" />{t.text}</div>
+      </div>
+      <ul class="three">
+        <li><b><Icon name="pulse" />{t.sound}</b><span class="n">{t.soundNote}</span></li>
+        <li><b><Icon name="text" />{t.text}</b><span class="n">{t.textNote}</span></li>
+        <li><b><Icon name="list" />{t.summary}</b><span class="n" id="summary-note" data-local={t.summaryNote} data-cloud={t.summaryCloudNote}>{t.summaryNote}</span></li>
+      </ul>
+      <div class="swb">
+        <label class="sw"><button type="button" role="switch" class="mg-switch" id="cloud-switch" aria-checked="false"><span class="mg-switch__thumb"></span></button>{t.cloudSwitch}</label>
+        <span class="n">{t.cloudNote}</span>
+      </div>
+      <canvas aria-hidden="true"></canvas>
+    </div>
+  </div>
+</section>

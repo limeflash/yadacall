@@ -1,0 +1,21 @@
+---
+import type { Dict } from '../../lib/i18n';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+<section class="story" id="story" aria-label={t.storyLabel}>
+  <div class="pin">
+    <div class="caps">
+      {t.story.map((step, i) => (
+        <div class="capt" data-s={i === 0 ? 'now' : 'next'}>
+          <h2>{step.title}</h2>
+          <p class="lead">{step.text}</p>
+        </div>
+      ))}
+    </div>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+</section>

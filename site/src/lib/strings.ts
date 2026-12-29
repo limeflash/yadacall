@@ -1,4 +1,3 @@
-// Strings that are NOT in the Claude Design export: SEO, the "What's new" pill, 404, privacy pages.
 import type { Lang } from './i18n';
 
 export interface Extra {
@@ -7,8 +6,6 @@ export interface Extra {
   siteName: string;
   title: string;
   description: string;
-  whatsNew: string;
-  ossLink: string;
   skip: string;
   privacyTitle: string;
   privacyDescription: string;
@@ -23,11 +20,9 @@ export const X: Record<Lang, Extra> = {
     locale: 'ru',
     ogLocale: 'ru_RU',
     siteName: 'YadaCall',
-    title: 'YadaCall — созвоны в текст прямо на компьютере',
+    title: 'YadaCall — говоришь ты, пишет котик',
     description:
-      'YadaCall пишет тебя и собеседников двумя дорожками и расшифровывает на твоём компьютере. Звук никуда не уходит: ни бота в звонке, ни аккаунта, ни телеметрии.',
-    whatsNew: 'Что нового',
-    ossLink: 'Open source',
+      'YadaCall печатает под диктовку в любой программе, а созвоны превращает в текст, итоги и список дел. Всё происходит на твоём компьютере.',
     skip: 'К содержимому',
     privacyTitle: 'Политика конфиденциальности — YadaCall',
     privacyDescription:
@@ -41,11 +36,9 @@ export const X: Record<Lang, Extra> = {
     locale: 'en',
     ogLocale: 'en_US',
     siteName: 'YadaCall',
-    title: 'YadaCall — turn calls into text on your own computer',
+    title: 'YadaCall — you talk, the cat types',
     description:
-      'YadaCall records you and the other side on two separate tracks and transcribes on your own computer. Audio never leaves it: no bot in the call, no account, no telemetry.',
-    whatsNew: 'What’s new',
-    ossLink: 'Open source',
+      'YadaCall types what you say in any app and turns calls into text, summaries and a to-do list. It all happens on your own computer.',
     skip: 'Skip to content',
     privacyTitle: 'Privacy policy — YadaCall',
     privacyDescription:

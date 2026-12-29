@@ -1,0 +1,31 @@
+---
+import type { Dict } from '../../lib/i18n';
+import { href } from '../../lib/site';
+
+interface Props {
+  t: Dict;
+}
+const { t } = Astro.props;
+---
+<section id="app" class="sec">
+  <div class="wrap">
+    <div class="stagew">
+      <div class="rv">
+        <h2>{t.appTitle}</h2>
+        <p class="lead">{t.appLead}</p>
+        <div class="tabs" role="group" aria-label={t.appTitle}>
+          {t.tabs.map((tab, i) => (
+            <button type="button" class="tabk" aria-pressed={i === 0 ? 'true' : 'false'} data-screen={tab.screen} data-text={tab.text}>
+              <span class="tt">{tab.title}</span>
+              <span class="bx"><span><span class="td">{tab.text}</span></span></span>
+            </button>
+          ))}
+        </div>
+        <p class="tabd">{t.tabs[0]!.text}</p>
+      </div>
+      <div class="win rv" style="--d: .12s">
+        <iframe id="app-frame" data-src={href('/demo/index.html')} title={t.appFrame}></iframe>
+      </div>
+    </div>
+  </div>
+</section>

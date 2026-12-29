@@ -4,6 +4,7 @@ export const SITE = 'https://limeflash.github.io';
 export const BASE = '/yadacall';
 
 export const REPO = 'https://github.com/limeflash/yadacall';
+export const RUNE = 'https://github.com/anomalyco/rune';
 export const RELEASES_LATEST = `${REPO}/releases/latest`;
 export const ISSUES = `${REPO}/issues`;
 export const API_LATEST = 'https://api.github.com/repos/limeflash/yadacall/releases/latest';

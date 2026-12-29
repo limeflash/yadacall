@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>YadaCall — подключения</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>body{margin:0}</style>
+</helmet>
+<div class="mg yc-app" data-theme="{{themeAttr}}" style="--accent: {{accent}}; background: var(--bg); color: var(--text); font-family: var(--font-sans); font-size: 14px; line-height: 1.45">
+
+  <header class="yc-top">
+    <div style="display: flex; min-width: 0"><a href="Library.dc.html" class="yc-logo" aria-label="YadaCall"><span style="display: block; width: 32px; height: 32px; flex: none"><dc-import name="Mark" accent="{{accent}}" hint-size="32px,32px"></dc-import></span></a></div>
+    <div style="display: flex; justify-content: center"><nav class="yc-tabs" aria-label="Разделы"><a href="Library.dc.html" class="yc-tab">Звонки</a><a href="Dictation.dc.html" class="yc-tab">Диктовка</a></nav></div>
+    <div style="display: flex; align-items: center; justify-content: flex-end; gap: 8px"><a href="Settings.dc.html" aria-label="Настройки" class="yc-gear" aria-current="page"><svg class="yc-ic" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" style="stroke-width: 1.9"><path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"></path><circle cx="12" cy="12" r="3"></circle></svg></a></div>
+  </header>
+
+  <main class="yc-main">
+    <div class="yc-scroll yc-set">
+    <nav class="yc-side" aria-label="Разделы настроек"><a href="Settings.dc.html" class="yc-snav">Общие</a><a href="SettingsCalls.dc.html" class="yc-snav">Звонки</a><a href="SettingsDictation.dc.html" class="yc-snav">Диктовка</a><a href="Models.dc.html" class="yc-snav">Модели</a><a href="Integrations.dc.html" class="yc-snav" aria-current="page">Подключения</a></nav>
+      <div class="yc-in yc-setbody" style=" display: flex; flex-direction: column; gap: 14px">
+
+<h1 class="mg-sr">Подключения</h1>
+        <a href="Accounts.dc.html" class="yc-lift" style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--accent-line); border-radius: 16px; background: var(--surface); color: var(--text); text-decoration: none">
+          <span aria-hidden="true" style="width: 38px; height: 38px; flex: none; border-radius: 12px; background: var(--accent-soft); color: var(--accent-text); font-size: 16px; font-weight: 650; display: grid; place-items: center">G</span>
+          <span class="yc-optt"><span style="font-weight: 600">Google Meet</span><small>Рабочий и личный · расписание и вход в звонок</small></span>
+          <span style="display: inline-flex; color: var(--muted)"><x-import component-from-global-scope="Mistgate.Icon" name="chevronRight" size="{{s16}}"></x-import></span>
+        </a>
+        <div class="yc-box"><div class="yc-opt"><span class="yc-optt"><span>Другой календарь</span><small>Outlook, Apple или любой другой, по ссылке ICS</small></span><x-import component-from-global-scope="Mistgate.Button" size="sm">Вставить ссылку</x-import></div></div><div class="yc-lab"><h2>Приложения с ИИ</h2></div><div class="yc-box"><label class="yc-opt"><span class="yc-optt"><span>Доступ к звонкам</span><small>Claude и другие смогут читать и искать, через MCP на этом компьютере</small></span><x-import component-from-global-scope="Mistgate.Switch" checked="{{mcp}}" on-checked-change="{{setMcp}}"></x-import></label><sc-if value="{{mcp}}" hint-placeholder-val="{{ false }}"><label class="yc-opt yc-in" style="border-top: 1px solid var(--border)"><span class="yc-optt"><span>Разрешить менять</span><small>Переименовывать, отмечать задачи, начинать запись</small></span><x-import component-from-global-scope="Mistgate.Switch" default-checked="{{no}}"></x-import></label></sc-if></div><div class="yc-lab"><h2>Скоро</h2><span style="font-size: 12.5px; color: var(--muted)">отметь, что нужнее</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <sc-for list="{{cards}}" as="c" hint-placeholder-count="5">
+            <button type="button" class="yc-press" aria-pressed="{{c.want}}" onClick="{{c.toggle}}" style="display: inline-flex; align-items: center; gap: 8px; height: 36px; padding: 0 14px; border: 1px solid {{c.wantBorder}}; border-radius: 12px; background: {{c.wantBg}}; color: {{c.wantColor}}; font: inherit; font-size: 13px; font-weight: 600; cursor: pointer"><x-import component-from-global-scope="Mistgate.Icon" name="{{c.wantIcon}}" size="{{s12}}"></x-import>{{c.name}}</button>
+          </sc-for>
+        </div>
+        <p class="yc-pretty" style="margin: 6px 4px 0; font-size: 12.5px; color: var(--muted)">Записывать можно любой звонок и без подключения</p>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#7dd3a0","options":["#7dd3a0","#b8acf2","#8ec8ea","#e6a6b0"]},"theme":{"editor":"enum","default":"dark","options":["dark","light","system"]},"$preview":{"width":640,"height":720}}'>
+var SERVICES = [
+  { id: 'meet', name: 'Google Meet', mono: 'G', live: true },
+  { id: 'zoom', name: 'Zoom', mono: 'Z' },
+  { id: 'teams', name: 'Microsoft Teams', mono: 'T' },
+  { id: 'discord', name: 'Discord', mono: 'D' },
+  { id: 'telegram', name: 'Telegram', mono: 'T' },
+  { id: 'slack', name: 'Slack', mono: 'S' }
+];
+
+class Component extends DCLogic {
+  state = { want: { discord: true } };
+  componentDidMount() { this.mq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null; }
+  renderVals() {
+    const s = this.state;
+    const pref = this.props.theme || 'dark';
+    const dark = pref === 'system' ? !!(this.mq && this.mq.matches) : pref !== 'light';
+    const list = SERVICES.filter((x) => !x.live);
+    const cards = list.map((x) => {
+      const want = !!s.want[x.id];
+      return {
+        name: x.name, mono: x.mono,
+        live: !!x.live, soon: !x.live,
+        state: x.live ? 'Подключено · 2 аккаунта' : 'Скоро',
+        stateColor: x.live ? 'var(--muted)' : 'var(--faint)',
+        nameColor: x.live ? 'var(--text)' : 'var(--muted)',
+        border: x.live ? 'var(--accent-line)' : 'var(--border)',
+        bg: x.live ? 'var(--surface)' : 'transparent',
+        tileBg: x.live ? 'var(--accent-soft)' : 'var(--surface-2)',
+        tileFg: x.live ? 'var(--accent-text)' : 'var(--muted)',
+        want: want,
+        wantLabel: want ? 'Жду' : 'Хочу такое',
+        wantIcon: want ? 'check' : 'plus',
+        wantBorder: want ? 'var(--accent-line)' : 'var(--border)',
+        wantBg: want ? 'var(--accent-soft)' : 'transparent',
+        wantColor: want ? 'var(--accent-text)' : 'var(--text)',
+        toggle: () => { const w = Object.assign({}, s.want); w[x.id] = !w[x.id]; this.setState({ want: w }); }
+      };
+    });
+    return {
+      accent: this.props.accent || '#7dd3a0',
+      themeAttr: dark ? 'dark' : 'light',
+      s12: 12, s14: 14, s16: 16, yes: true, no: false,
+      mcp: !!s.mcp, setMcp: (v) => this.setState({ mcp: v }),
+      cards: cards
+    };
+  }
+}
+</script>
+</body>
+</html>
